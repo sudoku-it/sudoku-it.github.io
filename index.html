@@ -430,7 +430,9 @@ const THEMES=[['auto','Auto','linear-gradient(135deg,#fff 50%,#0f1218 50%)',null
   ['viola','Viola','#312a3d','dark','t-viola'],['caldo','Luce calda','#f0d9a8','light','t-caldo']];
 function applyTheme(){const r=document.documentElement,T=THEMES.find(t=>t[0]===set.theme)||THEMES[0];
   THEMES.forEach(t=>t[4]&&r.classList.remove(t[4]));r.classList.remove('fl','fd');
-  if(T[4])r.classList.add(T[4]);if(T[3])r.classList.add(T[3]==='light'?'fl':'fd')}
+  if(T[4])r.classList.add(T[4]);if(T[3])r.classList.add(T[3]==='light'?'fl':'fd');
+  requestAnimationFrame(syncBar)}
+function syncBar(){const m=document.querySelector('meta[name=theme-color]'),t=document.querySelector('.top');if(!m||!t)return;m.content=typeof UI!=='undefined'&&UI.home?getComputedStyle(document.documentElement).getPropertyValue('--bg').trim():getComputedStyle(t).backgroundColor}
 function applyLayout(){const r=document.documentElement.style;r.setProperty('--dz',{S:.86,M:1,L:1.16}[set.digitSize]||1);r.setProperty('--dzn',{S:.9,M:1,L:1.15}[set.digitSize]||1);document.body.classList.toggle('bar-top',set.barPortrait==='top');document.body.classList.toggle('bar-left',set.barLandscape==='left');document.body.classList.toggle('noanim',!set.anim)}
 applyTheme();applyLayout();
 let st=load('nove.st')||{};st.lv=st.lv||{};st.daily=st.daily||{};
@@ -587,11 +589,13 @@ const IC={
   pen:'<path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"/>',
   grid:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   gest:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V5.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 7-6 7-2.5 0-4-1.2-5.5-3.5L4 14a1.5 1.5 0 0 1 2.5-1.6L8 14"/>',
+  hl:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 10h18M10 3v18"/><rect x="10" y="10" width="5" height="5" fill="currentColor" stroke="none"/>',
   look:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
   help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>'};
 const SECS=[
   ['ver','Verifica e aiuti','Verifica automatica o manuale, errori, valori corretti, contatore, relax'],
   ['note','Note','Pulsante note auto, pulizia automatica, note completamente automatiche'],
+  ['hl','Evidenziazioni','Riga, colonna e riquadro della casella; cifre uguali'],
   ['pen','Pennino','Modalità pennino, riconoscimento, spessore, gomma, effetti al passaggio'],
   ['gest','Gesti','Zoom e spostamento, note col dito con lo zoom, pressione lunga'],
   ['grid','Griglia e comandi','Posizione del tastierino e degli strumenti, vibrazione'],
@@ -614,8 +618,7 @@ function openSection(id){UI.sec=id;const back=`<button class="back" data-act="se
   if(id==='note')h=`<h2>Note</h2>
   ${R('autoBtn','Pulsante Note auto','Mostra il pulsante che compila tutte le note in un colpo.',set.autoAll)}
   ${R('clean','Elimina automaticamente le note','Inserendo una cifra, sparisce dalle note di riga, colonna e riquadro.')}
-  ${R('autoAll','Note completamente automatiche','Ogni casella vuota mostra sempre da sola i candidati possibili. Le note a mano vengono disattivate.')}
-  ${R('sameNotes','Evidenzia note uguali','Colora le note con la cifra selezionata.')}`;
+  ${R('autoAll','Note completamente automatiche','Ogni casella vuota mostra sempre da sola i candidati possibili. Le note a mano vengono disattivate.')}`;
   if(id==='pen'){const np=personal().length;h=`<h2>Pennino</h2>
   ${R('penOnly','Modalità pennino','Scrivi le cifre a mano dentro le caselle (uno scarabocchio le cancella). Le dita vengono ignorate su griglia e tastierino, ma con due dita puoi ancora fare zoom. Menu e strumenti restano attivi.')}
   ${set.penOnly?`  ${R('penNoteTap','Note toccando la posizione','Tocca col pennino un punto della casella: angolo in alto a destra = nota 3, centro = 5, e così via.')}
@@ -636,6 +639,10 @@ function openSection(id){UI.sec=id;const back=`<button class="back" data-act="se
   ${R('zoom','Zoom e spostamento','Avvicina o allontana due dita per ingrandire la griglia (fino a 3×), trascinale per spostarla.')}
   ${R('zoomNotes','Note col dito con la griglia ingrandita','Con lo zoom attivo e «Note: sì», tocca il punto giusto della casella per mettere o togliere quella nota, come col pennino.',!set.zoom)}
   ${R('lockHold','Pressione lunga su un numero: blocco','Tieni premuto un numero per inserirlo in più caselle di fila.')}`;
+  if(id==='hl')h=`<h2>Evidenziazioni</h2><p class="mut">Cosa si colora quando tocchi una casella o un numero.</p>
+  ${R('peers','Riga, colonna e riquadro','Colora la riga, la colonna e il riquadro della casella selezionata.')}
+  ${R('same','Cifre uguali','Colora tutte le caselle che contengono la stessa cifra.')}
+  ${R('sameNotes','Note uguali','Colora anche le note con la stessa cifra.')}`;
   if(id==='grid')h=`<h2>Griglia e comandi</h2>
   ${O('barPortrait','Posizione dei comandi (in verticale)','Tastierino e strumenti sopra o sotto la griglia.',[['top','In alto'],['bottom','In basso']])}
   ${O('barLandscape','Posizione dei comandi (in orizzontale)','Tastierino e strumenti a sinistra o a destra della griglia.',[['left','Sinistra'],['right','Destra']])}
@@ -646,8 +653,6 @@ function openSection(id){UI.sec=id;const back=`<button class="back" data-act="se
   <div class="swg">${THEMES.map(t=>`<button class="swb${set.theme===t[0]?' on':''}" data-opt="theme" data-v="${t[0]}"><i style="background:${t[2]}"></i>${t[1]}</button>`).join('')}</div></div>
   ${O('digitSize','Dimensione dei numeri','Grandezza delle cifre e delle note nella griglia.',[['S','Piccoli'],['M','Medi'],['L','Grandi']])}
   ${R('anim','Animazioni','Onda quando completi riga, colonna o riquadro. Spegnile sugli schermi E-Ink.')}
-  ${R('same','Evidenzia cifre uguali','Colora tutte le caselle con la cifra selezionata.')}
-  ${R('peers','Evidenzia riga, colonna e riquadro','Colora l\'area della casella selezionata.')}
   ${R('hideDone','Sbiadisci numeri completati','Quando una cifra è stata messa 9 volte, il tasto quasi sparisce.')}`;
   if(id==='help')h=`<h2>Istruzioni</h2><ul class="tips"><li><b>Col pennino</b> (Modalità pennino attiva, senza bisogno di «Note: sì»): scrivi la cifra nella casella. Resta in attesa qualche secondo: uno scarabocchio la annulla. Su una cifra già confermata, uno scarabocchio la cancella. Tocca un punto della casella per mettere o togliere la nota in quella posizione.</li><li><b>Col dito</b>: tocca una casella e poi un numero. I tasti evidenziati mostrano cosa c'è nella casella (in modalità note, tutte le note): toccane uno evidenziato per toglierlo.</li><li><b>Due dita</b>: avvicinale o allontanale per lo zoom, trascinale per spostare la griglia. Con la griglia ingrandita e «Note: sì», tocca il punto della casella per la nota.</li><li><b>Aiuto</b> prima ti dice la tecnica e dove guardare, poi la mostra, poi la applica.</li><li>Da tastiera: cifre, frecce, <b>N</b> note, <b>H</b> aiuto, <b>Backspace</b> cancella, <b>Ctrl+Z</b> annulla, <b>Ctrl+Y</b> ripeti.</li></ul>`;
   const sc=$('#sh').scrollTop,same=!$('#ov').hidden&&$('#sh').dataset.cur===id;openSheet((id==='look'?'':back)+h);UI.sec=id;$('#sh').dataset.cur=id;if(same)$('#sh').scrollTop=sc}
@@ -853,8 +858,8 @@ UI.home=true;
 function homeInfo(){const g=S&&!S.done&&!UI.gen;$('#hCont').hidden=!g;$('#hStart').className=g?'sec':'primary';
   if(g)$('#hContT').textContent=`${LV[S.li].n}${S.daily?' · sfida del giorno':''} · ${fmt(S.time)}`;
   const k=today();$('#hDailyT').textContent=st.daily[k]?'Fatta oggi in '+fmt(st.daily[k]):'Livello '+LV[dailyLv()].n;if($('#hBk'))bkInfo()}
-function showHome(fromPop){if(S&&!S.done)persist();UI.home=true;$('#home').hidden=false;homeInfo();if(!fromPop){try{if(history.state&&history.state.game)history.back()}catch(e){}}render()}
-function enterGame(){if(!UI.home)return;UI.home=false;$('#home').hidden=true;
+function showHome(fromPop){setTimeout(syncBar);if(S&&!S.done)persist();UI.home=true;$('#home').hidden=false;homeInfo();if(!fromPop){try{if(history.state&&history.state.game)history.back()}catch(e){}}render()}
+function enterGame(){if(!UI.home)return;UI.home=false;setTimeout(syncBar);$('#home').hidden=true;
   try{if(history.state&&history.state.sheet)history.replaceState({game:1},'');else history.pushState({game:1},'')}catch(e){}}
 function resumeGame(){enterGame();if(!$('#ov').hidden)closeSheet();UI.userPause=false;UI.paused=false;render()}
 // ---- Backup sul dispositivo ----
