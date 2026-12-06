@@ -76,6 +76,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .noanim .c{transition:none}.noanim .c.fl{animation:none}
 @media(prefers-reduced-motion:reduce){.c.fl{animation:none}.c{transition:none}}
 #ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#alt{position:absolute;z-index:2;display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--bg);box-shadow:0 2px 10px rgba(0,0,0,.25),inset 0 0 0 1.5px var(--you);transform:translateX(-50%)}#alt[hidden]{display:none}
+#alt span{font:500 11px Inter,sans-serif;color:var(--mut);align-self:center;padding:0 4px}
+#alt button{width:calc(var(--bw)/9.5);height:calc(var(--bw)/9.5);min-width:36px;min-height:36px;border-radius:9px;background:var(--btn);color:var(--you);font:500 clamp(18px,calc(var(--bw)/18),28px)/1 Lexend,sans-serif;touch-action:manipulation}
 .c.pend{color:var(--mut);font-style:italic}
 .pbar{position:absolute;left:12%;right:12%;bottom:9%;height:3px;border-radius:2px;background:var(--hint);transform-origin:left;animation:pb linear forwards}
 @keyframes pb{from{transform:scaleX(1)}to{transform:scaleX(0)}}
@@ -130,7 +133,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .lvl{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:13px 16px;border-radius:14px;background:var(--btn);margin-top:8px;gap:12px;min-height:64px}
 .lvl:hover{background:var(--peer)}
 .lvl strong{font:500 18px Lexend,sans-serif;display:flex;align-items:center;gap:10px}.lvl span{font-size:13.5px;color:var(--mut);display:block}
-.lvl em{font-style:normal;font-size:13px;color:var(--mut);white-space:nowrap;text-align:right}
+.lvl em{font-style:normal;font-size:13px;color:var(--mut);white-space:nowrap;text-align:right}.lvl>div{flex:1 1 auto}.lvl em{flex:none}
 .lvl .dots,.dots{display:inline-flex;gap:3px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--ln)}.dots i.f{background:var(--you)}
 .row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln);gap:10px 16px;cursor:pointer;flex-wrap:wrap}
 .row>span:first-child{flex:1 1 220px}
@@ -171,7 +174,30 @@ ul.tips{padding-left:18px;margin:6px 0;color:var(--mut);font-size:14.5px}ul.tips
 /* bordo col colore del tema, per distinguere i pulsanti in tutti i temi */
 .sec,.lvl,.seg button,.secc,#timer,.x,#pad button,#home .ic,#home .bk button{box-shadow:inset 0 0 0 1.5px var(--you)}
 #home .ic{background:var(--btn)}
-html,body{overscroll-behavior:none}</style></head><body>
+html,body{overscroll-behavior:none}
+/* Impara */
+.mb{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:min(100%,440px);aspect-ratio:1;margin:12px auto 6px;border:2px solid var(--ln2);border-radius:6px;overflow:hidden;background:var(--cell);user-select:none;-webkit-user-select:none}
+.mc{position:relative;display:grid;place-items:center;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);font:500 min(5.4vw,25px)/1 Lexend,sans-serif;background:var(--cell);color:var(--ink);touch-action:manipulation}
+.mc:nth-child(9n){border-right:0}.mc:nth-last-child(-n+9){border-bottom:0}
+.mc.r3{border-right:2px solid var(--ln2)}.mc.b3{border-bottom:2px solid var(--ln2)}
+.mc.g{color:var(--given,var(--ink))}.mc.s{color:var(--you);font-weight:400}
+.mc.ha{background:var(--hintBg)}.mc.sel{background:var(--sel)}.mc.hk{box-shadow:inset 0 0 0 3px var(--hint)}
+.mc.ok{color:var(--ok);background:var(--okBg)}.mc.e{color:var(--err);background:var(--errBg)}
+.mn{position:absolute;inset:1px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);font:400 min(2.6vw,12px)/1 Lexend,sans-serif;color:var(--mut)}
+.mn i{font-style:normal;display:grid;place-items:center}
+.mn i.mx,.mn i.del{color:var(--err);text-decoration:line-through;font-weight:700}.mn i.del{background:var(--errBg);border-radius:3px}
+.mpad{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;width:min(100%,440px);margin:8px auto 0}
+.mpad button{height:48px;border-radius:10px;background:var(--btn);font:400 21px Lexend,sans-serif;color:var(--you);box-shadow:inset 0 0 0 1.5px var(--you);touch-action:manipulation}
+.ltools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0 0}
+.ltools button{min-height:44px;padding:0 18px;border-radius:22px;background:var(--btn);font-weight:600;font-size:14.5px;box-shadow:inset 0 0 0 1.5px var(--you)}
+.ltools button:disabled{opacity:.45}.ltools .pri{background:var(--you);color:var(--bg);box-shadow:none}
+.lmsg{border-radius:14px;padding:12px 14px;margin:10px auto 0;font-size:15px;background:var(--btn);width:min(100%,440px)}
+.lmsg.m-ok{background:var(--okBg)}.lmsg.m-err{background:var(--errBg)}.lmsg.m-info{background:var(--hintBg)}
+.lnav{display:flex;align-items:center;justify-content:space-between;gap:10px}.lnav .sec{width:auto;flex:1;margin:0}.lnav .sec:disabled{opacity:.4}.lnav span{color:var(--mut);font-size:14px;white-space:nowrap}
+.lcap{min-height:3em;margin:6px 0 12px}
+.okm{color:var(--ok);font-weight:600}
+.lpb{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px}.lpb small{font-weight:400;font-size:13px;opacity:.8}
+</style></head><body>
 <header class="top">
   <div class="brand"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>Su Do Ku</div>
   <button class="chip" id="bNew">Nuovo</button>
@@ -188,6 +214,7 @@ html,body{overscroll-behavior:none}</style></head><body>
       <div id="zoom">
         <div id="board" role="grid" aria-label="Griglia del sudoku"></div>
         <canvas id="ink"></canvas>
+        <div id="alt" hidden></div>
       </div>
       <button id="zreset" hidden>Zoom 1×</button>
       <div class="cover" id="pauseC" hidden><span>In pausa</span><button class="primary" id="bResume" style="width:auto">Riprendi</button></div>
@@ -214,6 +241,7 @@ html,body{overscroll-behavior:none}</style></head><body>
     <button class="primary" id="hCont" hidden>Continua<small id="hContT"></small></button>
     <button class="primary" id="hStart">Inizia</button>
     <button class="sec" id="hDaily">Sfida del giorno<small id="hDailyT"></small></button>
+    <button class="sec" id="hLearn">Impara<small id="hLearnT"></small></button>
   </div>
   <div class="bk" id="hBk"><span id="hBkT"></span><button id="hBkB">Salva backup</button><label class="rs">Ripristina<input type="file" id="hRsF" accept=".json,application/json,text/plain" hidden></label></div>
   <div class="hi">
@@ -243,6 +271,7 @@ const nel=u=>u<9?`nella riga ${u+1}`:u<18?`nella colonna ${u-8}`:`nel riquadro $
 const del=u=>u<9?`della riga ${u+1}`:u<18?`della colonna ${u-8}`:`del riquadro ${u-17}`;
 const sul=u=>u<9?`sulla riga ${u+1}`:u<18?`sulla colonna ${u-8}`:`sul riquadro ${u-17}`;
 const cap=s=>s[0].toUpperCase()+s.slice(1);
+const il=d=>(d==1||d==8?"l'":'il ')+d,Il=d=>cap(il(d));
 const list=a=>a.length<2?String(a[0]):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
 function combos(arr,k){const out=[];const rec=(s,cur)=>{if(cur.length===k){out.push(cur.slice());return}for(let i=s;i<arr.length;i++){cur.push(arr[i]);rec(i+1,cur);cur.pop()}};rec(0,[]);return out}
 function rng32(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -264,23 +293,24 @@ function initC(g){const c=new Array(81).fill(0);for(let i=0;i<81;i++)if(!g[i]){l
 function placeV(g,c,i,v){g[i]=v;c[i]=0;for(const p of PEERS[i])c[p]&=~B(v)}
 const many=(n,s,p)=>n===1?s:p;
 
-function nakedSub(g,c,n){
+// Ogni tecnica ha un codice (id) usato anche dalle lezioni. Con acc (array) raccolgono tutte le mosse invece della prima.
+function nakedSub(g,c,n,acc){
   for(let u=0;u<27;u++){const e=UNITS[u].filter(i=>!g[i]&&pc(c[i])>=2&&pc(c[i])<=n);if(e.length<n)continue;
     for(const cb of combos(e,n)){let m=0;cb.forEach(i=>m|=c[i]);if(pc(m)!==n)continue;
       const el=[];UNITS[u].forEach(i=>{if(!g[i]&&!cb.includes(i)&&c[i]&m)digs(c[i]&m).forEach(d=>el.push([i,d]))});
-      if(el.length){const ds=list(digs(m));return{t:n===2?'Coppia nuda':'Tripla nuda',lv:n===2?3:4,el,key:cb,area:UNITS[u],
+      if(el.length){const ds=list(digs(m));const s={id:n===2?'np':'nt',t:n===2?'Coppia nuda':'Tripla nuda',lv:n===2?3:4,el,key:cb,area:UNITS[u],
         short:`Cerca ${nel(u)} ${n} caselle che condividono gli stessi ${n} candidati.`,
-        long:`${cap(nel(u))} le caselle evidenziate possono contenere solo ${ds}. Quelle cifre devono stare per forza lì, quindi si possono togliere dalle altre caselle ${del(u)}.`}}}}
+        long:`${cap(nel(u))} le caselle evidenziate possono contenere solo ${ds}. Quelle cifre devono stare per forza lì, quindi si possono togliere dalle altre caselle ${del(u)}.`};if(!acc)return s;acc.push(s)}}}
   return null}
-function hiddenSub(g,c,n){
+function hiddenSub(g,c,n,acc){
   for(let u=0;u<27;u++){const ds=[];for(let d=1;d<=9;d++){const p=UNITS[u].filter(i=>c[i]&B(d)).length;if(p>=2&&p<=n)ds.push(d)}if(ds.length<n)continue;
     for(const cb of combos(ds,n)){const cells=new Set();cb.forEach(d=>UNITS[u].forEach(i=>c[i]&B(d)&&cells.add(i)));if(cells.size!==n)continue;
       let m=0;cb.forEach(d=>m|=B(d));const el=[];cells.forEach(i=>digs(c[i]&~m).forEach(d=>el.push([i,d])));
-      if(el.length)return{t:n===2?'Coppia nascosta':'Tripla nascosta',lv:n===2?4:5,el,key:[...cells],area:UNITS[u],
+      if(el.length){const s={id:n===2?'hp':'ht',t:n===2?'Coppia nascosta':'Tripla nascosta',lv:n===2?4:5,el,key:[...cells],area:UNITS[u],
         short:`${cap(nel(u))} ci sono ${n} cifre che possono andare solo in ${n} caselle.`,
-        long:`${cap(nel(u))} le cifre ${list(cb)} possono stare solo nelle caselle evidenziate. Quelle caselle sono quindi riservate a loro: tutti gli altri candidati lì dentro si eliminano.`}}}
+        long:`${cap(nel(u))} le cifre ${list(cb)} possono stare solo nelle caselle evidenziate. Quelle caselle sono quindi riservate a loro: tutti gli altri candidati lì dentro si eliminano.`};if(!acc)return s;acc.push(s)}}}
   return null}
-function fish(g,c,n){
+function fish(g,c,n,acc){
   for(let d=1;d<=9;d++)for(const rows of[true,false]){const base=[];
     for(let k=0;k<9;k++){const u=rows?k:9+k;const p=UNITS[u].filter(i=>c[i]&B(d)).map(i=>rows?CI[i]:RI[i]);if(p.length>=2&&p.length<=n)base.push([k,p])}
     if(base.length<n)continue;
@@ -288,37 +318,83 @@ function fish(g,c,n){
       const bk=cb.map(x=>x[0]);const el=[],key=[];
       cov.forEach(x=>{const u=rows?9+x:x;UNITS[u].forEach(i=>{const k=rows?RI[i]:CI[i];if(c[i]&B(d)){if(bk.includes(k))key.push(i);else el.push([i,d])}})});
       if(el.length){const A=rows?'righe':'colonne',Z=rows?'colonne':'righe';const cv=[...cov].sort().map(x=>x+1);
-        return{t:n===2?'X-Wing':'Swordfish',lv:n===2?5:6,el,key,area:[].concat(...bk.map(k=>UNITS[rows?k:9+k])),
-        short:`Guarda il ${d}: in ${n} ${A} ha pochissime posizioni possibili.`,
-        long:`Nelle ${A} ${list(bk.map(x=>x+1))} il ${d} può stare solo nelle ${Z} ${list(cv)}. Comunque vada, il ${d} di quelle ${Z} cadrà in queste ${A}: quindi lo togliamo dal resto delle ${Z} ${list(cv)}.`}}}}
+        const s={id:n===2?'xw':'sf',t:n===2?'X-Wing':'Swordfish',lv:n===2?5:6,el,key,area:[].concat(...bk.map(k=>UNITS[rows?k:9+k])),
+        short:`Guarda ${il(d)}: in ${n} ${A} ha pochissime posizioni possibili.`,
+        long:`Nelle ${A} ${list(bk.map(x=>x+1))} ${il(d)} può stare solo nelle ${Z} ${list(cv)}. Comunque vada, ${il(d)} di quelle ${Z} cadrà in queste ${A}: quindi lo togliamo dal resto delle ${Z} ${list(cv)}.`};if(!acc)return s;acc.push(s)}}}
   return null}
-function xyWing(g,c){
+function xyWing(g,c,acc){
   const bi=[];for(let i=0;i<81;i++)if(!g[i]&&pc(c[i])===2)bi.push(i);
   for(const p of bi){const ps=PEERS[p].filter(q=>!g[q]&&pc(c[q])===2&&pc(c[q]&c[p])===1);
     for(const x of ps)for(const y of ps){if(x>=y)continue;const zx=c[x]&~c[p],zy=c[y]&~c[p];
       if(zx!==zy||(c[x]&c[p])===(c[y]&c[p]))continue;const z=digs(zx)[0];
       const el=[];for(let i=0;i<81;i++)if(i!==p&&i!==x&&i!==y&&!g[i]&&c[i]&zx&&ISP[i*81+x]&&ISP[i*81+y])el.push([i,z]);
-      if(el.length){const[a,b]=digs(c[p]);return{t:'XY-Wing',lv:5,el,key:[p,x,y],area:[p,x,y],
+      if(el.length){const[a,b]=digs(c[p]);const s={id:'xy',t:'XY-Wing',lv:5,el,key:[p,x,y],area:[p,x,y],
         short:`C'è una casella con due soli candidati (${a} e ${b}) che fa da perno.`,
-        long:`Il perno può essere solo ${a} o ${b}. In entrambi i casi una delle due "ali" collegate diventa ${z}. Quindi il ${z} non può stare in nessuna casella che vede tutte e due le ali.`}}}}
+        long:`Il perno può essere solo ${a} o ${b}. In entrambi i casi una delle due "ali" collegate diventa ${z}. Quindi ${il(z)} non può stare in nessuna casella che vede tutte e due le ali.`};if(!acc)return s;acc.push(s)}}}
   return null}
-
-function findStep(g,c){
-  for(let u=0;u<27;u++){const e=UNITS[u].filter(i=>!g[i]);if(e.length===1){const i=e[0];let m=511;UNITS[u].forEach(j=>g[j]&&(m&=~B(g[j])));const v=digs(m)[0];
-    return{t:'Ultima casella',lv:1,i,v,area:UNITS[u],short:`Guarda ${uname(u)}: manca una sola cifra.`,long:`${cap(nel(u))} c'è una sola casella vuota e manca solo il ${v}.`}}}
-  for(let k=0;k<27;k++){const u=(k+18)%27;for(let d=1;d<=9;d++){const pos=UNITS[u].filter(i=>c[i]&B(d));if(pos.length===1){const i=pos[0];
-    return{t:'Singolo nascosto',lv:1,i,v:d,area:UNITS[u],short:`Cerca dove può andare il ${d} ${nel(u)}.`,long:`${cap(nel(u))} il ${d} può stare solo qui: tutte le altre caselle libere sono escluse da righe, colonne o riquadri che hanno già un ${d}.`}}}}
+function fullHouse(g,c,acc){
+  for(let u=0;u<27;u++){const e=UNITS[u].filter(i=>!g[i]);if(e.length!==1)continue;const i=e[0];let m=511;UNITS[u].forEach(j=>g[j]&&(m&=~B(g[j])));const v=digs(m)[0];if(!v)continue;
+    const s={id:'fh',t:'Ultima casella',lv:1,i,v,area:UNITS[u],short:`Guarda ${uname(u)}: manca una sola cifra.`,long:`${cap(nel(u))} c'è una sola casella vuota e manca solo ${il(v)}.`};if(!acc)return s;acc.push(s)}
+  return null}
+function hiddenSingle(g,c,acc){
+  for(let k=0;k<27;k++){const u=(k+18)%27;for(let d=1;d<=9;d++){const pos=UNITS[u].filter(i=>c[i]&B(d));if(pos.length!==1)continue;const i=pos[0];
+    const s={id:'hs',t:'Singolo nascosto',lv:1,i,v:d,area:UNITS[u],short:`Cerca dove può andare ${il(d)} ${nel(u)}.`,long:`${cap(nel(u))} ${il(d)} può stare solo qui: tutte le altre caselle libere sono escluse da righe, colonne o riquadri che hanno già un ${d}.`};if(!acc)return s;acc.push(s)}}
+  return null}
+function nakedSingle(g,c,acc){
   for(let i=0;i<81;i++)if(!g[i]&&pc(c[i])===1){const v=digs(c[i])[0];
-    return{t:'Singolo nudo',lv:2,i,v,area:CU[i].flatMap(u=>UNITS[u]),short:'C\'è una casella dove resta una sola cifra possibile.',long:`Questa casella vede già tutte le altre cifre nella sua riga, colonna e riquadro: l'unica rimasta è il ${v}.`}}
+    const s={id:'ns',t:'Singolo nudo',lv:2,i,v,area:CU[i].flatMap(u=>UNITS[u]),short:'C\'è una casella dove resta una sola cifra possibile.',long:`Questa casella vede già tutte le altre cifre nella sua riga, colonna e riquadro: l'unica rimasta è ${il(v)}.`};if(!acc)return s;acc.push(s)}
+  return null}
+function pointing(g,c,acc){
   for(let b=18;b<27;b++)for(let d=1;d<=9;d++){const pos=UNITS[b].filter(i=>c[i]&B(d));if(pos.length<2)continue;
-    for(const[key,off]of[[RI,0],[CI,9]]){if(pos.every(i=>key[i]===key[pos[0]])){const u=off+key[pos[0]];const el=UNITS[u].filter(i=>BI[i]!==b-18&&c[i]&B(d)).map(i=>[i,d]);
-      if(el.length)return{t:'Candidati bloccati',lv:3,el,key:pos,area:UNITS[b].concat(UNITS[u]),short:`Guarda dove può andare il ${d} ${nel(b)}.`,
-        long:`${cap(nel(b))} il ${d} può stare solo ${sul(u)}. Quindi nel resto ${del(u)} il ${d} non può andare: lo togliamo da ${el.length} ${many(el.length,'casella','caselle')}.`}}}}
+    for(const[key,off]of[[RI,0],[CI,9]]){if(!pos.every(i=>key[i]===key[pos[0]]))continue;const u=off+key[pos[0]];const el=UNITS[u].filter(i=>BI[i]!==b-18&&c[i]&B(d)).map(i=>[i,d]);
+      if(el.length){const s={id:'pt',t:'Candidati bloccati',lv:3,el,key:pos,area:UNITS[b].concat(UNITS[u]),short:`Guarda dove può andare ${il(d)} ${nel(b)}.`,
+        long:`${cap(nel(b))} ${il(d)} può stare solo ${sul(u)}. Quindi nel resto ${del(u)} ${il(d)} non può andare: lo togliamo da ${el.length} ${many(el.length,'casella','caselle')}.`};if(!acc)return s;acc.push(s)}}}
+  return null}
+function claiming(g,c,acc){
   for(let u=0;u<18;u++)for(let d=1;d<=9;d++){const pos=UNITS[u].filter(i=>c[i]&B(d));if(pos.length<2)continue;const b=BI[pos[0]];
-    if(pos.every(i=>BI[i]===b)){const el=UNITS[18+b].filter(i=>!UNITS[u].includes(i)&&c[i]&B(d)).map(i=>[i,d]);
-      if(el.length)return{t:'Candidati bloccati',lv:3,el,key:pos,area:UNITS[u].concat(UNITS[18+b]),short:`Guarda dove può andare il ${d} ${nel(u)}.`,
-        long:`${cap(nel(u))} il ${d} può stare solo ${nel(18+b)}. Quindi nel resto ${del(18+b)} il ${d} non può andare.`}}}
-  return nakedSub(g,c,2)||hiddenSub(g,c,2)||nakedSub(g,c,3)||hiddenSub(g,c,3)||fish(g,c,2)||xyWing(g,c)||fish(g,c,3)}
+    if(!pos.every(i=>BI[i]===b))continue;const el=UNITS[18+b].filter(i=>!UNITS[u].includes(i)&&c[i]&B(d)).map(i=>[i,d]);
+    if(el.length){const s={id:'cl',t:'Candidati bloccati',lv:3,el,key:pos,area:UNITS[u].concat(UNITS[18+b]),short:`Guarda dove può andare ${il(d)} ${nel(u)}.`,
+      long:`${cap(nel(u))} ${il(d)} può stare solo ${nel(18+b)}. Quindi nel resto ${del(18+b)} ${il(d)} non può andare.`};if(!acc)return s;acc.push(s)}}
+  return null}
+const seesAll=(i,cs)=>cs.every(j=>j!==i&&ISP[i*81+j]);
+// Grattacielo: due righe (o colonne) con il d in due sole posizioni, allineate da un lato
+function skyscraper(g,c,acc){
+  for(let d=1;d<=9;d++)for(const rows of[true,false]){const L=[];
+    for(let k=0;k<9;k++){const u=rows?k:9+k;const p=UNITS[u].filter(i=>c[i]&B(d));if(p.length===2)L.push([k,p])}
+    for(let a=0;a<L.length;a++)for(let b=a+1;b<L.length;b++){const[ka,pa]=L[a],[kb,pb]=L[b];const cr=i=>rows?CI[i]:RI[i];
+      for(let x=0;x<2;x++)for(let y=0;y<2;y++){if(cr(pa[x])!==cr(pb[y])||cr(pa[1-x])===cr(pb[1-y]))continue;
+        const ea=pa[1-x],eb=pb[1-y];const el=[];for(let i=0;i<81;i++)if(!g[i]&&c[i]&B(d)&&i!==ea&&i!==eb&&ISP[i*81+ea]&&ISP[i*81+eb])el.push([i,d]);
+        if(!el.length)continue;const A=rows?'righe':'colonne',Z1=rows?'colonna':'riga';
+        const s={id:'sk',t:'Grattacielo',lv:7,el,key:[pa[x],pb[y],ea,eb],area:UNITS[rows?ka:9+ka].concat(UNITS[rows?kb:9+kb]),
+          short:`Guarda ${il(d)}: in due ${A} ha solo due posizioni, e due di queste sono sulla stessa ${Z1}.`,
+          long:`Nelle ${A} ${ka+1} e ${kb+1} ${il(d)} ha solo due posizioni. Le due della base stanno sulla stessa ${Z1}, quindi al massimo una è un ${d}: allora almeno una delle due caselle in cima lo è. Le caselle che vedono tutte e due le cime non possono contenere ${il(d)}.`};if(!acc)return s;acc.push(s)}}}
+  return null}
+// Aquilone: una riga e una colonna con il d in due posizioni, collegate dentro un riquadro
+function kite(g,c,acc){
+  for(let d=1;d<=9;d++){const R=[],C=[];
+    for(let k=0;k<9;k++){const r=UNITS[k].filter(i=>c[i]&B(d));if(r.length===2)R.push([k,r]);const q=UNITS[9+k].filter(i=>c[i]&B(d));if(q.length===2)C.push([k,q])}
+    for(const[kr,pr]of R)for(const[kc,pq]of C)for(let x=0;x<2;x++)for(let y=0;y<2;y++){const ra=pr[x],ca=pq[y],rb=pr[1-x],cb=pq[1-y];
+      if(ra===ca||rb===cb||ra===cb||rb===ca||BI[ra]!==BI[ca]||BI[rb]===BI[ra]||BI[cb]===BI[ra])continue;
+      const el=[];for(let i=0;i<81;i++)if(!g[i]&&c[i]&B(d)&&i!==rb&&i!==cb&&ISP[i*81+rb]&&ISP[i*81+cb])el.push([i,d]);
+      if(!el.length)continue;
+      const s={id:'kt',t:'Aquilone',lv:7,el,key:[ra,ca,rb,cb],area:UNITS[kr].concat(UNITS[9+kc]),
+        short:`Guarda ${il(d)}: nella riga ${kr+1} e nella colonna ${kc+1} ha solo due posizioni.`,
+        long:`Nella riga ${kr+1} e nella colonna ${kc+1} ${il(d)} ha due sole posizioni, e due di queste stanno nello stesso riquadro: al massimo una è un ${d}. Allora almeno una delle due estremità lontane è un ${d}, e la casella che le vede entrambe non può averlo.`};if(!acc)return s;acc.push(s)}}
+  return null}
+// XYZ-Wing: perno con tre candidati e due ali da due
+function xyzWing(g,c,acc){
+  for(let p=0;p<81;p++){if(g[p]||pc(c[p])!==3)continue;const W=PEERS[p].filter(q=>!g[q]&&pc(c[q])===2&&(c[q]&~c[p])===0);
+    for(let a=0;a<W.length;a++)for(let b=a+1;b<W.length;b++){const x=W[a],y=W[b];if(c[x]===c[y]||(c[x]|c[y])!==c[p])continue;const zm=c[x]&c[y];if(pc(zm)!==1)continue;const z=digs(zm)[0];
+      const el=[];for(let i=0;i<81;i++)if(!g[i]&&c[i]&zm&&seesAll(i,[p,x,y]))el.push([i,z]);
+      if(!el.length)continue;const ds=list(digs(c[p]));
+      const s={id:'xyz',t:'XYZ-Wing',lv:7,el,key:[p,x,y],area:[p,x,y],
+        short:`C'è una casella con tre candidati (${ds}) collegata a due caselle da due.`,
+        long:`Il perno può essere ${ds}; le due ali contengono ${il(z)} e una delle altre cifre del perno. In ogni caso uno tra perno e ali sarà ${z}: le caselle che vedono tutte e tre non possono contenere ${il(z)}.`};if(!acc)return s;acc.push(s)}}
+  return null}
+const FINDERS=[['fh',fullHouse],['hs',hiddenSingle],['ns',nakedSingle],['pt',pointing],['cl',claiming],['np',(g,c,a)=>nakedSub(g,c,2,a)],['hp',(g,c,a)=>hiddenSub(g,c,2,a)],
+  ['nt',(g,c,a)=>nakedSub(g,c,3,a)],['ht',(g,c,a)=>hiddenSub(g,c,3,a)],['xw',(g,c,a)=>fish(g,c,2,a)],['xy',xyWing],['sf',(g,c,a)=>fish(g,c,3,a)],['sk',skyscraper],['kt',kite],['xyz',xyzWing]];
+function findStep(g,c){for(const[,f]of FINDERS){const s=f(g,c);if(s)return s}return null}
+function allSteps(g,c,id){const acc=[];FINDERS.forEach(([k,f])=>{if(!id||k===id)f(g,c,acc)});return acc}
 
 function applyStep(g,c,s){if(s.i!=null)placeV(g,c,s.i,s.v);else s.el.forEach(([i,d])=>c[i]&=~B(d))}
 function rate(p){const g=p.slice(),c=initC(g);let mx=0;const used={};
@@ -330,8 +406,8 @@ const LV=[
   {id:'facile',n:'Facile',lo:1,hi:1,keep:36,desc:'Solo singoli nascosti. Per scaldarsi.'},
   {id:'medio',n:'Medio',lo:2,hi:2,keep:30,desc:'Entrano in gioco i singoli nudi.'},
   {id:'difficile',n:'Difficile',lo:3,hi:4,keep:0,desc:'Candidati bloccati, coppie e triple.'},
-  {id:'esperto',n:'Esperto',lo:5,hi:6,keep:0,desc:'X-Wing, XY-Wing, Swordfish.'},
-  {id:'diabolico',n:'Diabolico',lo:7,hi:7,keep:0,desc:'Oltre le tecniche classiche. Per chi non si arrende.'}];
+  {id:'esperto',n:'Esperto',lo:5,hi:6,keep:0,desc:'Tripla nascosta, X-Wing, XY-Wing, Swordfish.'},
+  {id:'diabolico',n:'Diabolico',lo:7,hi:7,keep:0,desc:'Grattacielo, Aquilone, XYZ-Wing e oltre. Per chi non si arrende.'}];
 
 function makeOne(r,L){const sol=search(new Array(81).fill(0),1,r).sol;const p=sol.slice();
   const ord=shuf([...Array(41).keys()],r);let clues=81;
@@ -391,12 +467,13 @@ const BUILTIN=[];for(const d in TPL)TPL[d].forEach(s=>BUILTIN.push({d:+d,c:norma
 function recognize(strokes,personal){
   let a=1e9,b=1e9,c=-1e9,d=-1e9;strokes.forEach(s=>s.forEach(q=>{a=Math.min(a,q.x);b=Math.min(b,q.y);c=Math.max(c,q.x);d=Math.max(d,q.y)}));
   const w=c-a,h=d-b,cloud=normalize(strokes);
-  const best={};
-  for(const t of BUILTIN.concat(personal||[])){const s=greedy(cloud,t.c)*(t.p?.85:1);if(best[t.d]==null||s<best[t.d])best[t.d]=s}
+  const best={},bestP={};const pers=personal||[];
+  for(const t of BUILTIN.concat(pers)){const s=greedy(cloud,t.c)*(t.p?.85:1);if(best[t.d]==null||s<best[t.d])best[t.d]=s;if(t.p&&(bestP[t.d]==null||s<bestP[t.d]))bestP[t.d]=s}
+  const wP=Math.min(.35,pers.length/45);
   if(h>0&&w/h<.2&&strokes.length<=2)best[1]=Math.min(best[1],.5);
   // Insieme: rete neurale sull'immagine + $P sulla forma (che include la tua scrittura)
   const pn=typeof netProbs==='function'?netProbs(strokes):null,lg={};let mx=-1e9;
-  for(let k=1;k<=9;k++){const q=-(best[k]??9)/.3;lg[k]=pn?.7*Math.log(pn[k-1]+1e-6)+.3*q:q;mx=Math.max(mx,lg[k])}
+  for(let k=1;k<=9;k++){const q=-(best[k]??9)/.3,qp=-(bestP[k]??9)/.3;lg[k]=pn?(.7-wP*.6)*Math.log(pn[k-1]+1e-6)+(.3-wP*.4)*q+wP*qp:q;mx=Math.max(mx,lg[k])}
   let z=0;for(let k=1;k<=9;k++){lg[k]=Math.exp(lg[k]-mx);z+=lg[k]}
   const ranked=Object.keys(lg).map(k=>({d:+k,s:best[k]??9,p:lg[k]/z})).sort((x,y)=>y.p-x.p);
   return{d:ranked[0].d,score:best[ranked[0].d]??9,p:ranked[0].p,pn:pn?pn[ranked[0].d-1]:0,alts:ranked.slice(1,4).map(r=>r.d),ranked,cloud,w,h}}
@@ -463,11 +540,16 @@ function canPlay(){return S&&!S.done&&!UI.paused&&!UI.gen}
 function cp(){if(UI.pend&&typeof commitPend==='function')commitPend()}
 function completed(i){return CU[i].filter(u=>UNITS[u].every(j=>S.g[j]===S.sol[j]))}
 // Verifica: controlla le cifre inserite e conta gli errori
-function verifyNow(){let n=0;for(let i=0;i<81;i++)if(S.g[i]&&!S.p[i]&&!S.ver[i]){S.ver[i]=1;if(S.g[i]!==S.sol[i]){n++;if(!S.relax)S.mist++}}if(n)vib([25,40,25]);return n}
+function verifyNow(){let n=0;for(let i=0;i<81;i++)if(S.g[i]&&!S.p[i]&&!S.ver[i]){S.ver[i]=1;if(S.g[i]!==S.sol[i]){n++;S.mist++}}if(n){vib([25,40,25]);overLimit()}return n}
+// Limite di errori, sempre attivo: al 4° errore il sudoku non è più valido (si può finire, ma non conta)
+const MAXERR=3;
+function overLimit(){if(S.inv||S.mist<=MAXERR)return;S.inv=true;if(S.daily){st.dfail=st.dfail||{};st.dfail[S.daily]=1;save('nove.st',st)}persist();if(!S.relax)setTimeout(showInvalid,350)}
+function showInvalid(){if(!S||!S.inv||S.done)return;openSheet(`<h2>Sudoku non valido</h2><p class="mut">Hai fatto il ${MAXERR+1}° errore. Puoi finirlo lo stesso, ma non conterà tra i risolti.${S.daily?' La serie di giorni della sfida si interrompe.':''}</p><button class="primary" data-act="close">Continua questo sudoku</button><button class="sec" data-act="new">Nuovo sudoku</button>`)}
 function scheduleVerify(){if(!set.verifyAuto)return;clearTimeout(vt);const ms=+set.verifyDelay||0;if(!ms)verifyNow();else vt=setTimeout(()=>{if(S&&!S.done){verifyNow();persist();render()}},ms)}
 function manualVerify(){cp();if(!canPlay())return;let filled=0;for(let i=0;i<81;i++)if(S.g[i]&&!S.p[i]&&!S.ver[i])filled++;
   if(!filled){toast('Niente di nuovo da verificare');return}snap();const n=verifyNow();persist();render();toast(n?`${n} ${n>1?'cifre sbagliate':'cifra sbagliata'}`:'Tutto giusto finora')}
 function placeAt(i,d,fromHint){
+  const LI=UI.lastInk;if(LI&&!fromHint&&LI.i===i&&d===S.sol[i]&&Date.now()-LI.t<30000&&LI.top.includes(d)){learn(d,LI.cloud,1);UI.lastInk=null}
   S.g[i]=d;S.n[i]=0;S.ver[i]=fromHint?1:0;if(set.clean)for(const p of PEERS[i])S.n[p]&=~B(d);
   if(!fromHint)scheduleVerify();
   if(d!==S.sol[i]||!set.verifyAuto||+set.verifyDelay)return;
@@ -501,10 +583,13 @@ function computeHint(){
   if(!set.autoAll)for(let i=0;i<81;i++)if(!g[i]&&S.n[i]&&(S.n[i]&B(S.sol[i])))c[i]&=S.n[i];
   const s=findStep(g,c);if(s){s.cand=c;return s}
   let bi=-1,bc=10;for(let i=0;i<81;i++)if(!g[i]&&pc(c[i])<bc){bc=pc(c[i]);bi=i}
-  return{t:'Oltre le tecniche classiche',lv:7,i:bi,v:S.sol[bi],area:[bi],short:'Qui servono catene o ipotesi: nessuna tecnica classica basta.',long:`Ti svelo una casella per ripartire: qui va il ${S.sol[bi]}.`}}
+  return{t:'Oltre le tecniche classiche',lv:7,i:bi,v:S.sol[bi],area:[bi],short:'Qui servono catene o ipotesi: nessuna tecnica classica basta.',long:`Ti svelo una casella per ripartire: qui va ${il(S.sol[bi])}.`}}
 function openHint(){cp();if(!canPlay())return;
   if(UI.hint){if(UI.hint.stage===1){UI.hint.stage=2;render()}return}
-  UI.hint={s:computeHint(),stage:1};if(UI.hint.s.lv)S.hints++;persist();render()}
+  UI.hint={s:computeHint(),stage:1};if(UI.hint.s.lv)S.hints++;
+  // Gli errori trovati dall'aiuto contano come errori (una volta sola)
+  if(UI.hint.s.err){let n=0;UI.hint.s.err.forEach(i=>{if(!S.ver[i]){S.ver[i]=1;S.mist++;n++}});if(n)overLimit()}
+  persist();render()}
 function applyHint(){const s=UI.hint.s;snap();
   if(s.err)s.err.forEach(i=>S.g[i]=0);
   else if(s.i!=null)placeAt(s.i,s.v,true);
@@ -516,9 +601,9 @@ function applyHint(){const s=UI.hint.s;snap();
 function checkWin(){
   if(S.done)return;
   if(S.g.every((v,i)=>v===S.sol[i])){S.done=true;UI.hint=null;UI.lock=0;S.ver=S.ver.map((_,i)=>S.p[i]?0:1);let rec=false,first=false;
-    if(!S.relax){const L=lvStat(S.li);L.w++;L.tot+=S.time;L.errs=(L.errs||0)+S.mist;L.ew=(L.ew||0)+1;first=!L.best;rec=!first&&S.time<L.best;if(first||rec)L.best=S.time;
+    if(!S.relax&&!S.inv){const L=lvStat(S.li);L.w++;L.tot+=S.time;L.errs=(L.errs||0)+S.mist;L.ew=(L.ew||0)+1;first=!L.best;rec=!first&&S.time<L.best;if(first||rec)L.best=S.time;
       if(!S.hints&&!S.mist)L.clean++}
-    if(S.daily)st.daily[S.daily]=S.time;save('nove.st',st);persist();render();
+    if(S.daily&&!S.inv)st.daily[S.daily]=S.time;save('nove.st',st);persist();render();
     setTimeout(()=>showWin(rec,first),750)}
   else if(!S.g.includes(0))toast(set.verifyAuto?'Griglia piena, ma qualcosa non torna':'Griglia piena: tocca «Verifica» per controllare')}
 
@@ -550,18 +635,20 @@ function render(){
     let sty='';if(UI.flash&&UI.flash.has(i)){cl+=' fl';sty=` style="animation-delay:${UI.flash.get(i)}ms"`}
     o+=`<button class="${cl}" data-i="${i}"${sty} role="gridcell" aria-label="Riga ${r+1}, colonna ${c+1}: ${v||'vuota'}">${inner}</button>`}
   $('#board').innerHTML=o;
+  const al=$('#alt'),P=UI.pend;if(P&&P.alts&&P.alts.length){const r=RI[P.i],c=CI[P.i];al.innerHTML='<span>Era?</span>'+P.alts.map(d=>`<button data-alt="${d}">${d}</button>`).join('');al.hidden=false;
+    al.style.left=Math.min(84,Math.max(16,(c+.5)/9*100))+'%';al.style.top=r?`calc(${r/9*100}% - ${al.offsetHeight+4}px)`:`calc(${1/9*100}% + 4px)`}else al.hidden=true;
   const cnt=new Array(10).fill(0);S.g.forEach(v=>cnt[v]++);
   if(set.penOnly)UI.notes=false;const pad=$('#pad');pad.className=UI.notes?'notes':'';
   const sc=UI.sel>=0&&!S.p[UI.sel]?UI.sel:-1,has=sc<0?0:S.g[sc]?B(S.g[sc]):UI.notes?(cand?cand[sc]:S.n[sc]):0;
   pad.innerHTML=[1,2,3,4,5,6,7,8,9].map(d=>{const left=9-cnt[d];return`<button data-d="${d}" class="${UI.lock===d?'lock':has&B(d)?'has':''} ${left<=0&&set.hideDone?'done':''}" aria-label="${d}${left>0?', ne mancano '+left:', completato'}">${d}<small>${left>0&&set.counts?left:''}</small></button>`}).join('');
   $('#lvl').textContent=LV[S.li].n;$('#tag').textContent=S.daily?'· sfida del giorno':S.relax?'· relax':'';
-  $('#mist').textContent=S.relax?'':`Errori ${S.mist}`;
+  $('#mist').innerHTML=S.relax?'':S.inv?'<b style="color:var(--err)">Non valido</b>':`Errori ${Math.min(S.mist,MAXERR)}/${MAXERR}`;
   $('#timer').style.visibility=set.timer&&!S.relax?'visible':'hidden';$('#tm').textContent=fmt(S.time);
   if(set.penOnly)UI.notes=false;$('#tNotes').hidden=set.penOnly;$('#tNotes').classList.toggle('on',UI.notes);$('#tAuto').hidden=!set.autoBtn||set.autoAll;$('#tCheck').hidden=set.verifyAuto;$('#tNl').textContent=UI.notes?'Note: sì':'Note: no';
-  $('#tip').textContent=UI.lock?`Il ${UI.lock} è bloccato: tocca le caselle. Tocca di nuovo il ${UI.lock} per sbloccarlo.`:S.done?'Risolto. Tocca «Nuovo» per un altro sudoku.':set.lockHold?'Tieni premuto un numero per bloccarlo e riempire più caselle di fila.':'';
+  $('#tip').textContent=UI.lock?`${Il(UI.lock)} è bloccato: tocca le caselle. Tocca di nuovo ${il(UI.lock)} per sbloccarlo.`:S.done?'Risolto. Tocca «Nuovo» per un altro sudoku.':set.lockHold?'Tieni premuto un numero per bloccarlo e riempire più caselle di fila.':'';
   const hb=$('#hint');hb.hidden=!h;
   if(h){$('#hT').textContent=hs.t;$('#hX').textContent=h.stage>1||hs.err?hs.long:hs.short;
-    $('#hB').innerHTML=(h.stage===1&&!hs.err?'<button class="pri" data-h="more">Mostra dove</button>':'<button class="pri" data-h="apply">Applica</button>')+'<button data-h="close">Chiudi</button>'}}
+    $('#hB').innerHTML=(h.stage===1&&!hs.err?'<button class="pri" data-h="more">Mostra dove</button>':'<button class="pri" data-h="apply">Applica</button>')+'<button data-h="close">Chiudi</button>'+(hs.id&&typeof LS!=='undefined'&&LS[hs.id]?'<button data-h="learn">Impara</button>':'')}}
 function conflicts(){const s=new Set();for(let i=0;i<81;i++)if(S.g[i])for(const p of PEERS[i])if(S.g[p]===S.g[i]){s.add(i);break}return s}
 
 // ---- Fogli ----
@@ -570,13 +657,13 @@ function openSheet(h){cp();try{if(!(history.state&&history.state.sheet))history.
 let skipPop=false;
 function closeSheet(fromPop){if(!fromPop){try{if(history.state&&history.state.sheet){skipPop=true;history.back()}}catch(e){}}$('#ov').hidden=true;UI.sec=null;UI.paused=UI.userPause||false;render()}
 function openNew(){openSheet(`<h2>Nuovo sudoku</h2><p class="mut">Ogni livello dice esattamente quali tecniche servono. ${S&&!S.done&&S.g.some((v,i)=>v&&!S.p[i])?'Il sudoku in corso verrà sostituito.':''}</p>`+
-  LV.map((L,li)=>{const s=lvStat(li);return`<button class="lvl" data-new="${li}"><div><strong>${L.n} ${dots(li)}</strong><span>${L.desc}</span></div><em>${s.best?'record '+fmt(s.best):s.pl?s.pl+' giocate':''}</em></button>`}).join(''))}
-function openDaily(){const k=today(),li=dailyLv(),done=st.daily[k];
+  LV.map((L,li)=>{const s=lvStat(li);return`<button class="lvl" data-new="${li}"><div><strong>${L.n} ${dots(li)}</strong><span>${L.desc}</span></div><em><b style="color:var(--ink);font-weight:600">${s.w} ${s.w===1?'risolto':'risolti'}</b>${s.best?'<br>record '+fmt(s.best):''}</em></button>`}).join(''))}
+function openDaily(){const k=today(),li=dailyLv(),done=st.daily[k],fail=st.dfail&&st.dfail[k];
   const lab=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
   const playing=S&&S.daily===k&&!S.done;
   openSheet(`<h2>Sfida del giorno</h2><p class="mut">${lab} · livello ${LV[li].n}. Il livello segue i tuoi progressi: è sempre un gradino sotto il livello più alto che hai risolto, e si parte da Facile.</p>
   <div class="kpis"><div><b>${streak()}</b><span>giorni di fila</span></div><div><b>${Object.keys(st.daily).length}</b><span>sfide risolte</span></div></div>
-  ${done?`<p>Oggi l'hai già risolta in <b>${fmt(done)}</b>. Torna domani.</p><button class="sec" data-act="close">Chiudi</button>`:playing?'<button class="primary" data-act="resume">Continua la sfida</button>':'<button class="primary" data-act="daily">Gioca la sfida di oggi</button>'}`)}
+  ${done?`<p>Oggi l'hai già risolta in <b>${fmt(done)}</b>. Torna domani.</p><button class="sec" data-act="close">Chiudi</button>`:fail&&!playing?`<p>La sfida di oggi non è valida: hai superato i ${MAXERR} errori. Torna domani per ricominciare la serie.</p><button class="sec" data-act="close">Chiudi</button>`:playing?'<button class="primary" data-act="resume">Continua la sfida</button>':'<button class="primary" data-act="daily">Gioca la sfida di oggi</button>'}`)}
 function openStats(){let rows='';LV.forEach((L,li)=>{const s=lvStat(li);rows+=`<tr><td>${L.n}</td><td>${s.pl}</td><td>${s.w} <small class="pct">${s.pl?Math.round(s.w/s.pl*100):0}%</small></td><td>${s.best?fmt(s.best):'–'}</td><td>${s.w?fmt(Math.round(s.tot/s.w)):'–'}</td><td>${s.ew?(Math.round(s.errs/s.ew*10)/10).toLocaleString('it-IT'):'–'}</td></tr>`});
   const tw=LV.reduce((a,_,li)=>a+lvStat(li).w,0),tc=LV.reduce((a,_,li)=>a+lvStat(li).clean,0);
   openSheet(`<h2>Statistiche</h2><p class="mut">Salvate su questo dispositivo.${set.relax?' La modalità relax è attiva: i sudoku giocati così non vengono contati.':''}</p><div class="kpis"><div><b>${tw}</b><span>Risolti</span></div><div><b>${tc} <small class="pct">${tw?Math.round(tc/tw*100):0}%</small></b><span>Senza aiuti né errori</span></div></div>
@@ -607,7 +694,7 @@ function openSettings(){UI.sec=null;openSheet(`<h2>Impostazioni</h2><p class="mu
   <div class="links"><button data-act="data">Esporta / importa i dati</button><button data-act="reset" id="bReset">Ripristina impostazioni</button></div>`)}
 function openSection(id){UI.sec=id;const back=`<button class="back" data-act="settings"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Impostazioni</button>`;let h='';
   if(id==='ver')h=`<h2>Verifica e aiuti</h2>
-  ${R('relax','Modalità relax','Gioca senza stress: niente cronometro, niente errori contati, niente statistiche.')}
+  ${R('relax','Modalità relax','Gioca senza stress: niente cronometro né statistiche. Il limite di 3 errori vale lo stesso, ma lo vedi solo alla fine.')}
   ${R('verifyAuto','Verifica automatica','Controlla da sola le cifre che inserisci. Se è spenta, compare il pulsante «Verifica» e controlli tu quando vuoi.')}
   ${O('verifyDelay','Ritardo della verifica','Quanto aspettare dopo l\'ultima cifra prima di controllarla.',[[0,'Subito'],[1000,'1 s'],[3000,'3 s'],[5000,'5 s']],!set.verifyAuto)}
   ${R('errHi','Evidenzia gli errori','Dopo la verifica, colora di rosso le cifre sbagliate.')}
@@ -654,11 +741,12 @@ function openSection(id){UI.sec=id;const back=`<button class="back" data-act="se
   ${O('digitSize','Dimensione dei numeri','Grandezza delle cifre e delle note nella griglia.',[['S','Piccoli'],['M','Medi'],['L','Grandi']])}
   ${R('anim','Animazioni','Onda quando completi riga, colonna o riquadro. Spegnile sugli schermi E-Ink.')}
   ${R('hideDone','Sbiadisci numeri completati','Quando una cifra è stata messa 9 volte, il tasto quasi sparisce.')}`;
-  if(id==='help')h=`<h2>Istruzioni</h2><ul class="tips"><li><b>Col pennino</b> (Modalità pennino attiva, senza bisogno di «Note: sì»): scrivi la cifra nella casella. Resta in attesa qualche secondo: uno scarabocchio la annulla. Su una cifra già confermata, uno scarabocchio la cancella. Tocca un punto della casella per mettere o togliere la nota in quella posizione.</li><li><b>Col dito</b>: tocca una casella e poi un numero. I tasti evidenziati mostrano cosa c'è nella casella (in modalità note, tutte le note): toccane uno evidenziato per toglierlo.</li><li><b>Due dita</b>: avvicinale o allontanale per lo zoom, trascinale per spostare la griglia. Con la griglia ingrandita e «Note: sì», tocca il punto della casella per la nota.</li><li><b>Aiuto</b> prima ti dice la tecnica e dove guardare, poi la mostra, poi la applica.</li><li>Da tastiera: cifre, frecce, <b>N</b> note, <b>H</b> aiuto, <b>Backspace</b> cancella, <b>Ctrl+Z</b> annulla, <b>Ctrl+Y</b> ripeti.</li></ul>`;
+  if(id==='help')h=`<h2>Istruzioni</h2><ul class="tips"><li><b>Col pennino</b> (Modalità pennino attiva, senza bisogno di «Note: sì»): scrivi la cifra nella casella. Resta in attesa qualche secondo: uno scarabocchio la annulla. Su una cifra già confermata, uno scarabocchio la cancella. Tocca un punto della casella per mettere o togliere la nota in quella posizione.</li><li><b>Col dito</b>: tocca una casella e poi un numero. I tasti evidenziati mostrano cosa c'è nella casella (in modalità note, tutte le note): toccane uno evidenziato per toglierlo.</li><li><b>Due dita</b>: avvicinale o allontanale per lo zoom, trascinale per spostare la griglia. Con la griglia ingrandita e «Note: sì», tocca il punto della casella per la nota.</li><li><b>Aiuto</b> prima ti dice la tecnica e dove guardare, poi la mostra, poi la applica. Con «Impara» apri la lezione su quella tecnica.</li><li><b>Errori</b>: puoi farne al massimo 3. Al 4° il sudoku non è più valido: puoi finirlo, ma non conta tra i risolti (e la sfida del giorno interrompe la serie). Anche gli errori che ti segnala l'aiuto contano. In relax il limite vale lo stesso, ma lo vedi solo alla fine.</li><li><b>Pennino</b>: se la lettura è incerta, sopra la casella compaiono le cifre alternative: toccane una per correggere, e l'app impara la tua scrittura.</li><li>Da tastiera: cifre, frecce, <b>N</b> note, <b>H</b> aiuto, <b>Backspace</b> cancella, <b>Ctrl+Z</b> annulla, <b>Ctrl+Y</b> ripeti.</li></ul>`;
   const sc=$('#sh').scrollTop,same=!$('#ov').hidden&&$('#sh').dataset.cur===id;openSheet((id==='look'?'':back)+h);UI.sec=id;$('#sh').dataset.cur=id;if(same)$('#sh').scrollTop=sc}
-function showWin(rec,first){const L=LV[S.li];openSheet(`<div class="medal"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Risolto</h2><p class="mut">${L.n}${S.daily?' · sfida del giorno':''}${S.relax?' · relax':''}</p>
-  <div class="kpis">${S.relax?'':`<div><b>${fmt(S.time)}</b><span>tempo</span></div><div><b>${S.mist}</b><span>errori</span></div>`}<div><b>${S.hints}</b><span>aiuti</span></div></div>
-  ${rec?'<p class="rec">Nuovo record personale</p>':first?`<p class="rec">Il tuo primo ${L.n.toLowerCase()}</p>`:''}
+function showWin(rec,first){const L=LV[S.li],inv=S.inv;openSheet(`<div class="medal"${inv?' style="background:var(--err)"':''}><svg class="i" viewBox="0 0 24 24">${inv?'<path d="M7 7l10 10M17 7 7 17"/>':'<path d="M5 12.5l4.5 4.5L19 7.5"/>'}</svg></div><h2>${inv?'Completato, ma non valido':'Risolto'}</h2><p class="mut">${L.n}${S.daily?' · sfida del giorno':''}${S.relax?' · relax':''}</p>
+  ${inv?`<p>Hai superato i ${MAXERR} errori (ne hai fatti ${S.mist}), quindi questo sudoku non conta tra i risolti.${S.daily?' La serie di giorni della sfida si interrompe.':''}</p>`:''}
+  <div class="kpis">${S.relax?'':`<div><b>${fmt(S.time)}</b><span>tempo</span></div>`}${S.relax&&!inv?'':`<div><b>${S.mist}</b><span>errori</span></div>`}<div><b>${S.hints}</b><span>aiuti</span></div></div>
+  ${inv?'':rec?'<p class="rec">Nuovo record personale</p>':first?`<p class="rec">Il tuo primo ${L.n.toLowerCase()}</p>`:''}
   <p class="mut">Tecniche richieste: ${S.used.join(', ')}.</p><button class="primary" data-new="${S.li}">Un altro ${L.n.toLowerCase()}</button><button class="sec" data-act="new">Cambia livello</button>`)}
 
 // ---- Schermo sempre acceso durante la partita ----
@@ -679,6 +767,227 @@ function openData(){openSheet(`<button class="back" data-act="settings"><svg cla
   <textarea id="imTxt" rows="3" style="width:100%;margin-top:10px;font:14px Inter,sans-serif;padding:10px;border-radius:12px;border:1px solid var(--ln);background:var(--cell);color:var(--ink)" placeholder="Incolla qui i dati copiati"></textarea>
   <button class="primary" data-act="impaste">Importa il testo incollato</button>`);
   $('#imFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>importData(r.result);r.readAsText(f)}}
+
+// ---- Impara: lezioni, esempi passo per passo, esercizi ed esercizi di ripasso ----
+const BANK={"fh":["...93.76....6.1...3.1...4..7.4.....2...8.4...2.....3.4..7...8.5...7.6....83.92...14","8..56.4...47...2....31...7......136..1.....9..564......3...48....9...14...2.13..635",".85.42....9..1...32.......4......7361...2...8679......8.......75...7..4....38.62.19","9....7.3........9767.9..51....48.1....2.5.8....3.21....67..2.5135........2.3....423","1....7352.49.5.8.......14...8...45...5.....8...15...2...71.......5.7.24.8234....542","8.....3.....84...5..72..4.......4.5.9.83.67.2.5.7.......9..26..5...78.....6.....317","4.928.....61.43....35.....41......8.....6.....5......66.....82....83.45.....279.333",".7......6...9..3...8...1.723..1.5.....2.4.8.....6.8..114.5...6...5..4...2......8.51","1..69.........216.....832.73.1.6.7......5......8.2.9.39.687.....752.........15..836","..1.9....9..5.2.8..5.3.......9.2.4.76.7...8.21.5.8.6.......8.6..1.7.5..3....6.7..27",".5.6......31...6..8.2457.......6.58.3..1.2..6.16.7.......7139.5..7...83......9.6.36",".2...71.....8...7.9.6..5....81..2.65.........65.3..74....5..8.3.6...8.....97...2.21","..89.4.6..4..6.......27..4.41...36...97...23...68...79.7..26.......1..9..6.4.93..13","...4....374....8....5.82..9...8.5...89.....52...7.4...9..23.5....3....641....9...36","79...2.....39..7..6...1.3......9.6..2.16.79.4..6.5......2.7...5..8..31.....1...8316","....9....57.....2.....6275.1.7.5..9.4.......6.2..3.4.8.1367.....9.....32....2....29","....9..2.389....71.12...8...2...6....7.3.4.1....1...5...1...73.63....985.5..6....12","..9..6.8..713..5..85.9.........7..6..87...34..3..4.........9.38..5..827..9.4..1..22","8..54....3.49..5...692.38...8......5..5.7.6..4......7...87.243...3..97.8....38..224","7..4...5...1...2.9.3.8.9........63...6..4..8...72........5.8.6.4.3...1...9...4..321"],"hs":["...93.76....6.1...3.1...4..7.4.....2...8.4...2.....3.4..7...8.5...7.6....83.92...18","8..56.4...47...2....31...7......136..1.....9..564......3...48....9...14...2.13..625",".85.42....9..1...32.......4......7361...2...8679......8.......75...7..4....38.62.15","9....7.3........9767.9..51....48.1....2.5.8....3.21....67..2.5135........2.3....415","1....7352.49.5.8.......14...8...45...5.....8...15...2...71.......5.7.24.8234....521","8.....3.....84...5..72..4.......4.5.9.83.67.2.5.7.......9..26..5...78.....6.....318","4.928.....61.43....35.....41......8.....6.....5......66.....82....83.45.....279.312",".7......6...9..3...8...1.723..1.5.....2.4.8.....6.8..114.5...6...5..4...2......8.28","1..69.........216.....832.73.1.6.7......5......8.2.9.39.687.....752.........15..820","..1.9....9..5.2.8..5.3.......9.2.4.76.7...8.21.5.8.6.......8.6..1.7.5..3....6.7..16",".5.6......31...6..8.2457.......6.58.3..1.2..6.16.7.......7139.5..7...83......9.6.16",".2...71.....8...7.9.6..5....81..2.65.........65.3..74....5..8.3.6...8.....97...2.14","..89.4.6..4..6.......27..4.41...36...97...23...68...79.7..26.......1..9..6.4.93..19","...4....374....8....5.82..9...8.5...89.....52...7.4...9..23.5....3....641....9...19","79...2.....39..7..6...1.3......9.6..2.16.79.4..6.5......2.7...5..8..31.....1...8323","....9....57.....2.....6275.1.7.5..9.4.......6.2..3.4.8.1367.....9.....32....2....26","....9..2.389....71.12...8...2...6....7.3.4.1....1...5...1...73.63....985.5..6....24","..9..6.8..713..5..85.9.........7..6..87...34..3..4.........9.38..5..827..9.4..1..14","8..54....3.49..5...692.38...8......5..5.7.6..4......7...87.243...3..97.8....38..231","7..4...5...1...2.9.3.8.9........63...6..4..8...72........5.8.6.4.3...1...9...4..316"],"ns":[".85.42....9..1...32.......4......7361...2...8679......8.......75...7..4....38.62.16",".6.7.538..5.93........8..5.......7..8..3.6..1..4.......2..6........27.6..798.3.4.7",".7......6...9..3...8...1.723..1.5.....2.4.8.....6.8..114.5...6...5..4...2......8.17","1..69.........216.....832.73.1.6.7......5......8.2.9.39.687.....752.........15..830","..9..6.8..713..5..85.9.........7..6..87...34..3..4.........9.38..5..827..9.4..1..17","8..54....3.49..5...692.38...8......5..5.7.6..4......7...87.243...3..97.8....38..211","61..83...5..6..2...892.4...4......9....5.8....3......7...3.147...3..5..8...86..3112","8.2..49...1....4..3..95...8.2781....9...7...1....9678.7...69..3..5....9...83..5.718","6..2...3...........3...529.5..1.7.8..63...17..7.5.4..6.597...6...........8...9..711","...7....5.6.93..2..12.....3.2..16.34.........83.27..5.2.....56..4..95.1.1....2...23","......1...12.654.9.8...9..5...8.6.5.....4.....6.7.2...5..6...3.4.753.62...1......11","1.5.3..9....5..7..27.4.......6..8.2...1...8...3.6..4.......4.56..3..7....5..1.9.712","4....7........4.782..15....8.6.....7374...2615.....8.4....62..563.5........7....98","..327....4.6.....9...1......5...14.2.6.....9.9.48...1......8...7.....5.4....951..4",".....452...4.6..98.238.54..1......8....528....8......4..54.786.41..5.9...971.....26","4.....7.....3.5.2.....47.8..437.......19263.......461..8.16.....7.4.2.....9.....316","928..6.1.1.7.........71..39.9.5.......1.7.5.......3.7.58..67.........9.4.1.2..78617",".47..2....9..8.3..62...5..4..96.....3.1.9.4.8.....89..2..7...85..8.5..9....8..74.14",".4.8.6.7.1..3...2...5.....1.9.6.15.4.5.....9.6.47.9.1.5.....2...1...7..8.2.5.3.4.23",".......9..84..9...1.7...263.....51..8..9.7..4..13.....713...6.2...4..73..6.......15"],"pt":[".6.7.538..5.93........8..5.......7..8..3.6..1..4.......2..6........27.6..798.3.4.9","...7..93..4..8....7.341......63..7191.......3934..62......945.7....5..2..85..7...20","....9....57.....2.....6275.1.7.5..9.4.......6.2..3.4.8.1367.....9.....32....2....12","8..54....3.49..5...692.38...8......5..5.7.6..4......7...87.243...3..97.8....38..217","61..83...5..6..2...892.4...4......9....5.8....3......7...3.147...3..5..8...86..3113","8.2..49...1....4..3..95...8.2781....9...7...1....9678.7...69..3..5....9...83..5.720","...9.25.3....674.8....5..7...6.7..4.3.9...8.7.8..1.3...5..4....4.879....9.26.5...15","3.9....1......2....5...8.96..71.......48.31.......42..76.3...2....6......8....4.310","9.2.......7...4.9..5..71....67.5...229.....363...6.17....59..6..2.7...4.......3.713","1.5.3..9....5..7..27.4.......6..8.2...1...8...3.6..4.......4.56..3..7....5..1.9.718","4....7........4.782..15....8.6.....7374...2615.....8.4....62..563.5........7....911","..327....4.6.....9...1......5...14.2.6.....9.9.48...1......8...7.....5.4....951..7",".....452...4.6..98.238.54..1......8....528....8......4..54.786.41..5.9...971.....21","928..6.1.1.7.........71..39.9.5.......1.7.5.......3.7.58..67.........9.4.1.2..78615",".9.3..1..........9...8.46...4..8.35.8...4...6.32.7..4...42.8...6..........1..7.3.8","4...........8...4.3.2.16....16.4.9....7...2....4.5.71....28.3.5.5...7...........611",".47..2....9..8.3..62...5..4..96.....3.1.9.4.8.....89..2..7...85..8.5..9....8..74.27",".......9..84..9...1.7...263.....51..8..9.7..4..13.....713...6.2...4..73..6.......16","1.....6...4..2.8.7..9....1.38..1.7.....6.9.....5.7..21.5....9..7.1.3..5...2.....45","..5.3...7...8.1.9.......35.8..91.5..95.....74..3.84..9.98.......2.1.6...7...9.2..28"],"cl":[".6.7.538..5.93........8..5.......7..8..3.6..1..4.......2..6........27.6..798.3.4.12","...7..93..4..8....7.341......63..7191.......3934..62......945.7....5..2..85..7...26","8..54....3.49..5...692.38...8......5..5.7.6..4......7...87.243...3..97.8....38..218","8.2..49...1....4..3..95...8.2781....9...7...1....9678.7...69..3..5....9...83..5.721","9.2.......7...4.9..5..71....67.5...229.....363...6.17....59..6..2.7...4.......3.714","..327....4.6.....9...1......5...14.2.6.....9.9.48...1......8...7.....5.4....951..15",".....452...4.6..98.238.54..1......8....528....8......4..54.786.41..5.9...971.....23","4...........8...4.3.2.16....16.4.9....7...2....4.5.71....28.3.5.5...7...........618","..5.3...7...8.1.9.......35.8..91.5..95.....74..3.84..9.98.......2.1.6...7...9.2..29","..78..2.442...96....6..7.1..6.7........295........8.5..4.6..5....29...616.5..39..21",".....7.3...29...7.8..35....3.6...547.9.....8.187...9.3....29..1.1...54...6.1.....19",".4.2...9.91..6..5.5...4....6....24..89.....32..13....6....2...1.7..8..25.6...9.7.17","..73...4.5...87.2.9.1....3.....49.53...5.8...45.13.....6....3.2.1.96...8.9...24..15","..8.27...3..9....5.....8..2.64...5..1.9...8.4..5...39.4..1.....6....5..8...38.2..10","..3.....7..7..648.8..7.9.5..3...4..1...8.5...7..1...9..6.4.7..5.782..9..2.....1..21","2.....9..6...45....8...1.4...2.9..718.9...5.615..3.2...2.6...1....47...3..6.....918",".9.7..1...1..5.....2...4..6.....1..5.485.763.7..9.....9..8...6.....4..8...4..3.5.11","..1..43..49.6...........7..67.45.2...15.2.96...2.61.73..7...........9.35..65..8..21","4....7........4.782..15....8.6.....7374...2615.....8.4....62..563.5........7....913",".9.3..1..........9...8.46...4..8.35.8...4...6.32.7..4...42.8...6..........1..7.3.10"],"np":[".6.7.538..5.93........8..5.......7..8..3.6..1..4.......2..6........27.6..798.3.4.15","...7..93..4..8....7.341......63..7191.......3934..62......945.7....5..2..85..7...22","61..83...5..6..2...892.4...4......9....5.8....3......7...3.147...3..5..8...86..3115","8.2..49...1....4..3..95...8.2781....9...7...1....9678.7...69..3..5....9...83..5.722","1.5.3..9....5..7..27.4.......6..8.2...1...8...3.6..4.......4.56..3..7....5..1.9.719","4....7........4.782..15....8.6.....7374...2615.....8.4....62..563.5........7....915","1.....6...4..2.8.7..9....1.38..1.7.....6.9.....5.7..21.5....9..7.1.3..5...2.....412","..5.3...7...8.1.9.......35.8..91.5..95.....74..3.84..9.98.......2.1.6...7...9.2..31","...1..5....5.9.6..4...6..2121.8.64..5.......2..49.1.5632..1...4..1.3.2....8..4...22",".....7.3...29...7.8..35....3.6...547.9.....8.187...9.3....29..1.1...54...6.1.....21",".4.2...9.91..6..5.5...4....6....24..89.....32..13....6....2...1.7..8..25.6...9.7.18",".2....71...6.74..9.7.3....6.8......25..4.2..86......7.9....6.3.7..21.8...18....9.23","...9.25.3....674.8....5..7...6.7..4.3.9...8.7.8..1.3...5..4....4.879....9.26.5...14","4...........8...4.3.2.16....16.4.9....7...2....4.5.71....28.3.5.5...7...........616",".47..2....9..8.3..62...5..4..96.....3.1.9.4.8.....89..2..7...85..8.5..9....8..74.28",".......9..84..9...1.7...263.....51..8..9.7..4..13.....713...6.2...4..73..6.......18","..78..2.442...96....6..7.1..6.7........295........8.5..4.6..5....29...616.5..39..22","..4..298.........66...1.7.2.6........873.462........7.8.2.9...77.........136..5..17","..1.46...52..8....3.4...1.22.....4.....754.....7.....59.2...6.8....2..91...17.5..27","2.....9..6...45....8...1.4...2.9..718.9...5.615..3.2...2.6...1....47...3..6.....919"],"hp":["..73...4.5...87.2.9.1....3.....49.53...5.8...45.13.....6....3.2.1.96...8.9...24..16",".2....71...6.74..9.7.3....6.8......25..4.2..86......7.9....6.3.7..21.8...18....9.24","..8.27...3..9....5.....8..2.64...5..1.9...8.4..5...39.4..1.....6....5..8...38.2..14",".5.3..28.3..84.........239.9.62...5...5...1...1...86.9.679.........86..2.83..5.6.19",".8..9..7....23...49.....8636.41...2...........1...35.6547.....28...42....6..7..9.9","..1...9.5.79.4.8..6.......7..842...1...9.5...9...784..2.......8..7.5.12.3.4...6..21",".3.18....1.7.......2849.....94...2..38.....96..6...81.....6314.......3.5....24.6.18","....9....57.....2.....6275.1.7.5..9.4.......6.2..3.4.8.1367.....9.....32....2....17","..327....4.6.....9...1......5...14.2.6.....9.9.48...1......8...7.....5.4....951..17",".57......4.3..8.62........4.1.48......81.72......69.1.3........54.7..3.9......67.30",".9.3..1..........9...8.46...4..8.35.8...4...6.32.7..4...42.8...6..........1..7.3.11",".....7.3...29...7.8..35....3.6...547.9.....8.187...9.3....29..1.1...54...6.1.....14","2...57.....93...2..7.....4....26.431.2.....5.165.43....9.....7..4...98.....73...219","..316..5......94.......5.9.7.6.....3...6.1...5.....2.8.3.9.......12......8..467..8",".18..76..5.281....6............58.4...71.98...8.36............4....832.9..96..17.11","84.5.......5.98..4..6...9....3.7...16..3.2..99...1.8....7...3..3..12.6.......3.924","1..6..5......82..1.67.14...74....1....2...9....9....86...25.74.4..89......3..6..95","1...8.2....26......54.......4.85...29..3.2..83...74.9.......13......37....3.9...515","...1.389..4.....71..........61.8...93.5.9.1.24...5.68..........91.....2..328.6...9","............6743..9....34.5..6....83.4.1.8.5.58....9..7.18....6..3746............17"],"nt":[".47..2....9..8.3..62...5..4..96.....3.1.9.4.8.....89..2..7...85..8.5..9....8..74.29",".9.7..1...1..5.....2...4..6.....1..5.485.763.7..9.....9..8...6.....4..8...4..3.5.12",".3....6.5...6....1..6.439...9.81...7....2....1...74.5...126.5..7....8...2.4....8.35","...2.9...9.3..4..7......2.54..7..9...6.....3...5..1..46.4......2..3..7.6...8.2...19","..5...14...8.3...29....76..4...96...8.......1...31...6..97....55...2.9...42...3..17","3.2.4.1.......6......3..4797.8.....6.2.....4.4.....3.5163..7......4.......4.8.5.726","..........423...1..83.1..2.6..79.2.4....8....4.7.25..6.6..5.37..5...786..........24","..1..78...95.8..3.42...6...937.......8..6..5.......289...6...91.4..9.57...98..3..25","52..49....3....4.5..81.....7.....69....8.7....52.....8.....39..3.4....6....48..3123",".79...6..6.3.5...2.4.2............69.5.8.2.1.93............1.8.7...2.1.3..8...72.9","...45.....1...3.29.4..8.7..25.....6...........3.....48..1.3..8.68.2...9.....75...32","..3.4..7..9.7.3...8..2.53...42.....86.......33.....19...14.6..7...9.1.5..3..5.4..20",".1..2...93.21.9..7...6.4...5......34..6...7..42......5...9.2...9..3.81.22...6..8.6","...8137.4.1.....6......41.2.4........954.231........2.3.15......8.....5.6.4287...25","..4..298.........66...1.7.2.6........873.462........7.8.2.9...77.........136..5..13",".793....2.4..7..3...542..........65.5.......1.92..........451...8..3..2.7....938.18","...3..82.3...6......1..43..2....794..97...68..849....7..24..7......9...1.59..1...8","..9.4..16.....93....6...5...157.....8..6.3..4.....123...7...8....38.....56..1.4..22","4875..9..9...1..7..2...8....1......634..5..917......4....9...2..7..8...9..1..536720",".5..6.9.....3...1...72..453.25...7.6.........7.1...29.592..83...6...5.....8.9..4.20"],"ht":["............6743..9....34.5..6....83.4.1.8.5.58....9..7.18....6..3746............18",".6.1....8..9.....6..19.4.3..4..296...9.5.6.8...538..4..2.8.35..9.....3..5....2.7.14","..2.71...9...2..71.....8..4.95..6....7.....8....2..49.6..4.....85..3...9...68.2..15","..4...1......5...3..1.648599.....6..5...8...2..3.....139612.5..4...3......5...3..27","491...6....3....298..9....56.5.47......5.2......38.5.49....3..673....9....4...25318","12..9...87.........56.13......6...4...42.16...7...8......16.53.........63...5..8717","3.4..5....67..95..5....2.4...14.....23..1..95.....37...1.5....4..29..15....7..2.819","..475.623..62......7.....9..87.6.......8.5.......3.26..4.....7......69..762.914..25","7.......3.....9...14..6..7...4..2.5.3.5.4.6.8.9.8..3...7..8..94...3.....4.......130",".1...4..25...6.9...92.51.....6...1..98.....46..4...5.....38.71...7.9...48..4...3.20","...6..9...714.........1..5.9....41...83...46...27....9.4..5.........231...9..6...9","..9..8.....56...8..3...52.16...1.5..9.1...8.6..4.9...27.84...2..4...29.....1..7..13",".....138....3........8267.51..5..8.6..6...2..4.5..8..36.8175........2....216.....6","..82....66.7.1..5.1....6....9.83....4.......8....92.1....3....4.5..2.6.97....53..11","592..4.....73.8...4...2..........1.518..4..722.9..........8...1...6.14.....4..52913",".9...3..2.827.....5....618.......3.5.5.1.4.7.9.8.......293....4.....129.4..5...3.6","1.7...5...9.....63.....27.....42..35...5.9...84..63.....81.....65.....4...1...2.917",".....8.6.....2...39.37.....1....42.8.5.....4.4.76....5.....58.92...1.....6.3.....5","9...3.5..5.28........6..81.3........1..327..9........6.23..6........93.8..9.4...719","7..9...8....8....1.3..2.4...7913....2...6...5....8973...7.1..5.8....2....5...6..218"],"xw":["...7..93..4..8....7.341......63..7191.......3934..62......945.7....5..2..85..7...23","...9.25.3....674.8....5..7...6.7..4.3.9...8.7.8..1.3...5..4....4.879....9.26.5...34","..5.3...7...8.1.9.......35.8..91.5..95.....74..3.84..9.98.......2.1.6...7...9.2..32","..9..7..2..731.9.....2..4...8...4..6..4...7..2..6...1...2..3.....3.721..1..5..3..38","23..4..1....6.34...5........4.7.18.3.852.674.3.14.8.9........6...35.2....2..6..8432",".5.6.....894..3...36..8.....7....6.3.4..1..8.6.9....1.....9..36...3..492.....5.7.18","..5...2..2...86.3..6.....7.1..5.3.....2.7.6.....8.1..9.1.....9..3.14...7..6...5..21",".3....6.5...6....1..6.439...9.81...7....2....1...74.5...126.5..7....8...2.4....8.36","...1.389..4.....71..........61.8...93.5.9.1.24...5.68..........91.....2..328.6...11","...2....7....4..96.3.5962...5.6....8.1.....5.9....5.7...8729.4.59..6....2....1...20","..5..6..9..328.5..9..4......39....5..2..7..8..4....27......3..8..4.921..8..6..3..28","..5......6..9.5..14983......6..5.2...8.....7...7.2..9......85263..5.4..8......4..23",".1..3..4.2....7..9.859.........5.3.8...3.2...6.7.4.........349.3..5....7.6..7..5.35",".8674....7..3.8.....5.....8...865.4..6.....3..4.973...3.....6.....6.9..1....3452.23",".9.3..1..........9...8.46...4..8.35.8...4...6.32.7..4...42.8...6..........1..7.3.16",".....7.3...29...7.8..35....3.6...547.9.....8.187...9.3....29..1.1...54...6.1.....22","..4..298.........66...1.7.2.6........873.462........7.8.2.9...77.........136..5..15","4.5.87..2.8......7..9..56....15.3....2.....7....2.61....87..5..1......9.9..45.8.38","4.3.952.8.........8...26.5..31.6....9.......7....8.31..9.75...4.........1.594.8.69","1..7..25..5.18.6.......6..8.74......6.......9......17.8..9.......5.27.8..69..4..111"],"xy":["...7..93..4..8....7.341......63..7191.......3934..62......945.7....5..2..85..7...24","61..83...5..6..2...892.4...4......9....5.8....3......7...3.147...3..5..8...86..3118","...9.25.3....674.8....5..7...6.7..4.3.9...8.7.8..1.3...5..4....4.879....9.26.5...35",".....452...4.6..98.238.54..1......8....528....8......4..54.786.41..5.9...971.....24","4...........8...4.3.2.16....16.4.9....7...2....4.5.71....28.3.5.5...7...........635",".....7.3...29...7.8..35....3.6...547.9.....8.187...9.3....29..1.1...54...6.1.....23",".2....71...6.74..9.7.3....6.8......25..4.2..86......7.9....6.3.7..21.8...18....9.27",".64..5......4.6..515....7..5...4..9...3...4...7..3...6..7....289..8.1......7..65.26",".8..9..7....23...49.....8636.41...2...........1...35.6547.....28...42....6..7..9.11","..1..43..49.6...........7..67.45.2...15.2.96...2.61.73..7...........9.35..65..8..22","..9..7..2..731.9.....2..4...8...4..6..4...7..2..6...1...2..3.....3.721..1..5..3..41","...7..43.....23.953..6......6..5...719.3.6.844...8..6......7..268.41.....74..8...22","..7...35..821.....6..7....18.....1..27.....69..5.....27....4..8.....341..18...9..27","23..4..1....6.34...5........4.7.18.3.852.674.3.14.8.9........6...35.2....2..6..8433","......2......41.9..9.62.81.2.61....7.8.....5.1....56.3.38.76.4..4.59......2......30","1...8.2....26......54.......4.85...29..3.2..83...74.9.......13......37....3.9...537",".3....6.5...6....1..6.439...9.81...7....2....1...74.5...126.5..7....8...2.4....8.37",".165..97.........38.......4..2.1...8..49836..1...2.4..3.......96.........59..184.31","...2....7....4..96.3.5962...5.6....8.1.....5.9....5.7...8729.4.59..6....2....1...26","..5..6..9..328.5..9..4......39....5..2..7..8..4....27......3..8..4.921..8..6..3..29"],"sf":["...1..5....5.9.6..4...6..2121.8.64..5.......2..49.1.5632..1...4..1.3.2....8..4...26","1..7..25..5.18.6.......6..8.74......6.......9......17.8..9.......5.27.8..69..4..131","...5..8..6......9.9..37...631.2.6..7.9..3..6.7..8.1.242...83..9.3......8..7..2...28",".4..7..98.2.4.....7..9.82......9...3.3.6.5.1.1...2......27.4..6.....9.7.37..1..2.17","....9..7.7.12.....29.13..5...7....1..3.....2..1....9...2..73.91.....64.8.8..5....32","3.75..2...4...21..15...8..3.....9.1.....4.....6.1.....8..3...25..46...3...3..56.425",".8...7..6...35.4.......21...4.8..2..3.......9..7..1.5...52.......2.68...4..9...8.10",".4..5...9.8...9...9..8...3.5.8.7.2.....3.4.....7.2.9.8.7...8..6...5...2.2...3..5.32",".2....6....3.94..7..67......32..8..648.....936..2..81......59..9..18.3....8....4.28","1....4.98.9..7...5.......6.27...9.5..1.7.6.8..5.4...37.6.......5...8..1.84.9....325","..32....478..5.......74.1..2.78....6.61...73.8....14.2..2.16.......9..616....72..27","1.682.....3.....18..9..1....7.3.....2.84.67.3.....9.6....1..3..78.....2.....675.425","5...1.92..1....6.8..9..7.54..8..23..3...8...9..76..8..95.2..4..8.2....9..76.9...218","2.8....19.6......5...4.8..6..432.6..1.......2..2.941..3..8.6...5......6.82....7.124","......3..6.1.5..4.4....72...7...59..8..7.1..5..42...7...28....4.4..7.6.9..5......14","94...7..21...9...8..7....3..1..83......5.9......72..5..8....7..2...4...94..3...6124","2.365....7.1..9....567.....6.......5.72.9.34.8.......2.....783....5..2.4....235.112","..7.95.6...5..87......3...22.95.....8..9.7..1.....29.64...5......24..1...9.12.8..20",".2.5..6...1...7.2.5...6.7......9.....542.193.....5......5.8...4.4.7...1...8..3.9.20","...3...2..3....95.6....531...362...9...1.7...9...532...842....7.96....4..1...9...12"],"sk":[".6.7.538..5.93........8..5.......7..8..3.6..1..4.......2..6........27.6..798.3.4.18","61..83...5..6..2...892.4...4......9....5.8....3......7...3.147...3..5..8...86..3119","8.2..49...1....4..3..95...8.2781....9...7...1....9678.7...69..3..5....9...83..5.725",".47..2....9..8.3..62...5..4..96.....3.1.9.4.8.....89..2..7...85..8.5..9....8..74.30",".4.8.6.7.1..3...2...5.....1.9.6.15.4.5.....9.6.47.9.1.5.....2...1...7..8.2.5.3.4.31",".......9..84..9...1.7...263.....51..8..9.7..4..13.....713...6.2...4..73..6.......25","...1..5....5.9.6..4...6..2121.8.64..5.......2..49.1.5632..1...4..1.3.2....8..4...25","..78..2.442...96....6..7.1..6.7........295........8.5..4.6..5....29...616.5..39..33","..4..298.........66...1.7.2.6........873.462........7.8.2.9...77.........136..5..16",".2....71...6.74..9.7.3....6.8......25..4.2..86......7.9....6.3.7..21.8...18....9.36","..1.46...52..8....3.4...1.22.....4.....754.....7.....59.2...6.8....2..91...17.5..28",".5.3..28.3..84.........239.9.62...5...5...1...1...86.9.679.........86..2.83..5.6.20","2.....9..6...45....8...1.4...2.9..718.9...5.615..3.2...2.6...1....47...3..6.....923","..1...395964....7....1....6....4.7.1...6.2...3.2.7....2....5....9....413146...2..27",".8..9..7....23...49.....8636.41...2...........1...35.6547.....28...42....6..7..9.10",".94.2.8......1...3...3.87..4.56.........3.........13.4..71.2...1...4......6.9.27.32",".79......1.5.6...4.4..73.6...6.....745.....363.....2...2.68..4.8...4.6.1......82.32",".18..76..5.281....6............58.4...71.98...8.36............4....832.9..96..17.13","7.9..26.....46.9.........38.2..94...98.....41...62..9.84.........2.75.....79..5.232","...7..43.....23.953..6......6..5...719.3.6.844...8..6......7..268.41.....74..8...35"],"kt":["1.....6...4..2.8.7..9....1.38..1.7.....6.9.....5.7..21.5....9..7.1.3..5...2.....417",".....7.3...29...7.8..35....3.6...547.9.....8.187...9.3....29..1.1...54...6.1.....31","..4..298.........66...1.7.2.6........873.462........7.8.2.9...77.........136..5..18","..3.....7..7..648.8..7.9.5..3...4..1...8.5...7..1...9..6.4.7..5.782..9..2.....1..22","..316..5......94.......5.9.7.6.....3...6.1...5.....2.8.3.9.......12......8..467..10","1..6..5......82..1.67.14...74....1....2...9....9....86...25.74.4..89......3..6..97","4.7.8.....62.....3...2...6..5..9.6.81..8.3..98.9.6..5..7...4...2.....58.....3.7.217","43..26....8..3.6.....1.......3..47..6..2.3..1..59..4.......2.....1.9..2....61..8520","...1.389..4.....71..........61.8...93.5.9.1.24...5.68..........91.....2..328.6...12","8..9.43..1..7...6...5.6.....3.5..4..6.......7..1..3.9.....4.7...1...5..9..92.6..314","...2....7....4..96.3.5962...5.6....8.1.....5.9....5.7...8729.4.59..6....2....1...28","4......8....6....7....5396..931.....5.8...4.9.....937..7198....8....7....5......822","7..4...598....5..7......4...7..53....6.819.7....27..1...5......1..3....694...1..813","5..4.......8.6..9..4..983...9....52.8.......4.75....3...467..8..5..4.7.......3..624","3...47..........7..1..5.3.25..2..6.3..24.67..6.3..1..91.4.2..9..9..........79...417","89.27..6......8..2......9.....31..79..67.21..91..85.....4......5..1......8..27.5114",".793....2.4..7..3...542..........65.5.......1.92..........451...8..3..2.7....938.24","...3..82.3...6......1..43..2....794..97...68..849....7..24..7......9...1.59..1...13",".8674....7..3.8.....5.....8...865.4..6.....3..4.973...3.....6.....6.9..1....3452.22",".19....434..2.......6.73.....5....3..7.9.8.6..6....2.....38.4.......1..954....37.18"],"xyz":["61..83...5..6..2...892.4...4......9....5.8....3......7...3.147...3..5..8...86..3120",".....7.3...29...7.8..35....3.6...547.9.....8.187...9.3....29..1.1...54...6.1.....35","4......8....6....7....5396..931.....5.8...4.9.....937..7198....8....7....5......823",".56.2....78.3...292...4.....7.9..2..8...1...3..9..7.1.....7...892...4.71....9.36.23","...615..4.64..37.8..........3....5.9.9..7..4.4.6....7..........1.94..36.6..952...29","57...6.1..9.....26...8..7....3..8.7.6...3...9.5.2..3....4..5...92.....4..3.4...6811","7.........182...4....3.4.2.6.4.....5..75.36..9.....2.7.8.1.6....7...286.........131",".....314.7...2..6........3817.8.6..9.........8..9.4.5621........4..6...2.683.....18",".1.9.........2.97...2.....8.9.4..7.12..8.9..58.1..3.6.1.....8...57.4.........1.3.31","...12..3.8..4..1...4......6..89...63..96.38..36...17..6......7...1..2..5.9..74...18","9....42.6.4.8...5....3.2..84.9....1....2.8....8....5.36..9.3....7...5.8.8.14....59","4875..9..9...1..7..2...8....1......634..5..917......4....9...2..7..8...9..1..536722","8..94.5........9.24......81..2..8.13....6....97.5..8..71......93.5........6.79..432","95...8...1.3.....5.8....67.73.9.2.......6.......3.4.19.18....4.3.....5.2...4...3733",".5.49..............94..368..3.21.7..4.......5..2.58.3..763..41..............69.5.17",".13.6....9...2.4..6.2.7...552.9....8.........3....5.794...5.9.1..8.4...3....9.68.17","5...1.92..1....6.8..9..7.54..8..23..3...8...9..76..8..95.2..4..8.2....9..76.9...219","2....91...5.2...9...35.6..78.5..39.....9.5.....68..7.25..6.82...2...7.3...94....618","....5..9.19...24..........34.2.78.35.1.....4.95.42.7.13..........65...12.2..3....32","..1.56..2..7.9.8...6.7.29....927......86.95......351....29.1.8...5.4.2..9..52.3..12"]};
+const LGRP=['Facile','Medio','Difficile','Esperto','Diabolico'];
+const LS={
+ rules:{n:"Le regole",g:0,th:1,sub:"Come funziona il sudoku e cosa «vede» una casella.",
+  txt:["Il sudoku è una griglia 9×9 divisa in 9 riquadri 3×3. Alcune caselle hanno già una cifra: sono lo <b>schema</b> e non si cambiano.",
+   "Bisogna riempire le caselle vuote in modo che <b>ogni riga, ogni colonna e ogni riquadro</b> contengano tutte le cifre da 1 a 9, ognuna una volta sola.",
+   "Ogni sudoku dell'app ha <b>una sola soluzione</b> e si risolve con la logica: non serve mai tirare a indovinare. Le lezioni che seguono sono i ragionamenti che servono, dal più semplice al più difficile.",
+   "Una casella «vede» tutte le caselle della sua riga, della sua colonna e del suo riquadro. Una cifra non può andare in una casella se una casella che lei vede ce l'ha già."]},
+ fh:{n:"Ultima casella",g:0,sub:"In una riga, colonna o riquadro manca una sola cifra.",
+  txt:["È la tecnica più semplice: quando in una riga, in una colonna o in un riquadro resta <b>una sola casella vuota</b>, ci va l'unica cifra che manca.",
+   "Basta guardare quali cifre ci sono già e trovare quella assente."],
+  how:["Cerca righe, colonne e riquadri quasi pieni: con 8 cifre su 9 la risposta è immediata.","Verso la fine della partita ce ne sono tantissime: è il modo più veloce per chiudere un sudoku."]},
+ hs:{n:"Singolo nascosto",g:0,sub:"Una cifra può andare in un solo posto della riga, colonna o riquadro.",
+  txt:["Scegli una cifra e un riquadro (o una riga, o una colonna) in cui manca. Guarda le righe e le colonne che lo attraversano: quando contengono già quella cifra, escludono tutte le loro caselle.",
+   "Se resta <b>una sola casella libera</b> per quella cifra, la cifra va lì. Si chiama «nascosto» perché la casella magari potrebbe contenere altre cifre, ma per quella cifra è l'unico posto rimasto.",
+   "È la tecnica dei sudoku facili e quella che userai più spesso in assoluto."],
+  how:["Parti dalle cifre che compaiono già molte volte: hanno meno posti liberi.","Controlla un riquadro alla volta, poi le righe e le colonne.","Nel gioco, tocca un numero sul tastierino senza selezionare caselle: la griglia ti mostra dove si trova già."]},
+ ns:{n:"Singolo nudo",g:1,sub:"Una casella dove resta una sola cifra possibile.",
+  txt:["Qui si ragiona al contrario: invece di partire da una cifra, parti da una casella. Guarda la sua riga, la sua colonna e il suo riquadro e metti insieme tutte le cifre che ci sono già.",
+   "Se sono 8 cifre diverse, alla casella <b>resta un solo candidato</b>: è per forza quello.",
+   "Con le note complete, un singolo nudo è semplicemente una casella con una sola nota."],
+  how:["Cerca le caselle all'incrocio di righe, colonne e riquadri molto pieni.","Conta le cifre diverse che la casella vede: se sono 8, hai trovato il singolo."]},
+ notes:{n:"Le note (candidati)",g:1,th:1,sub:"Segnare le cifre possibili per usare le tecniche avanzate.",
+  txt:["Dai sudoku difficili in poi i singoli finiscono presto. Per andare avanti si scrivono in piccolo, nelle caselle vuote, tutte le cifre ancora possibili: sono i <b>candidati</b>, o note.",
+   "Le tecniche successive non inseriscono cifre: <b>eliminano candidati</b>. Ogni eliminazione avvicina una casella a un singolo nudo, o una cifra a un singolo nascosto.",
+   "Nel gioco puoi compilare tutte le note con «Note auto», e con «Elimina automaticamente le note» spariscono da sole quando inserisci una cifra.",
+   "Negli esercizi le note sono già scritte e corrette. Per eliminare un candidato tocca la casella e poi la cifra sul tastierino (oppure tocca la nota nella casella già selezionata), poi premi «Controlla»."]},
+ pt:{n:"Puntamento",g:2,sub:"In un riquadro, una cifra sta tutta su una riga o colonna.",
+  txt:["Guarda una cifra dentro un riquadro. Se tutte le caselle dove può andare stanno sulla <b>stessa riga</b> (o sulla stessa colonna), la cifra di quel riquadro finirà per forza su quella riga.",
+   "Allora quella riga ha già il suo posto per la cifra: nel resto della riga, fuori dal riquadro, la cifra non può più andare e si toglie dai candidati.",
+   "Si chiama puntamento perché i candidati del riquadro «puntano» lungo la riga ed eliminano tutto quello che incontrano. È uno dei due tipi di candidati bloccati."],
+  how:["Per ogni riquadro guarda dove sono i candidati di una cifra: due o tre allineati sono il segnale.","Le eliminazioni sono sulla stessa riga o colonna, ma fuori dal riquadro."]},
+ cl:{n:"Riduzione riga/colonna",g:2,sub:"In una riga o colonna, una cifra sta tutta in un riquadro.",
+  txt:["È il puntamento al contrario. Guarda una cifra in una riga (o colonna): se tutti i posti dove può andare stanno <b>dentro lo stesso riquadro</b>, la cifra della riga finirà in quel riquadro.",
+   "Quindi nel resto del riquadro, fuori da quella riga, la cifra non può andare: si elimina dagli altri candidati del riquadro. È l'altro tipo di candidati bloccati."],
+  how:["Scorri una riga e guarda i candidati di una cifra: se stanno tutti nello stesso terzo della riga, è una riduzione.","Le eliminazioni sono dentro il riquadro, nelle altre due righe (o colonne)."]},
+ np:{n:"Coppia nuda",g:2,sub:"Due caselle con gli stessi due candidati.",
+  txt:["In una riga, colonna o riquadro ci sono <b>due caselle con esattamente gli stessi due candidati</b>, per esempio 4 e 7.",
+   "Non sappiamo ancora quale va dove, ma di sicuro il 4 e il 7 di quella riga finiranno in quelle due caselle. Quindi il 4 e il 7 si eliminano da tutte le altre caselle della riga.",
+   "Se le due caselle stanno anche nello stesso riquadro, si eliminano pure dal riquadro."],
+  how:["Cerca le caselle con solo due note: si notano subito.","Due caselle uguali nella stessa riga, colonna o riquadro formano una coppia nuda."]},
+ hp:{n:"Coppia nascosta",g:2,sub:"Due cifre che possono stare solo in due caselle.",
+  txt:["Qui si guardano le cifre invece delle caselle. Se in una riga due cifre, per esempio 2 e 8, possono andare <b>solo nelle stesse due caselle</b>, quelle caselle sono riservate al 2 e all'8.",
+   "Tutti gli altri candidati di quelle due caselle si eliminano, e resta una coppia nuda. È «nascosta» perché all'inizio le due caselle hanno altre note che la mascherano."],
+  how:["In ogni riga, colonna o riquadro conta in quante caselle può andare ogni cifra: quelle con due sole posizioni sono le indiziate.","Due cifre con le stesse due posizioni formano la coppia."]},
+ nt:{n:"Tripla nuda",g:2,sub:"Tre caselle che insieme hanno solo tre candidati.",
+  txt:["Come la coppia nuda, ma con tre caselle e tre cifre. Le tre caselle, <b>messe insieme</b>, hanno solo tre candidati diversi: per esempio 1-5, 5-9 e 1-9.",
+   "Non serve che ogni casella li abbia tutti e tre: basta che nessuna ne abbia uno diverso. Quelle tre cifre finiranno nelle tre caselle, quindi si eliminano dal resto della riga, colonna o riquadro."],
+  how:["Cerca caselle con due o tre note nella stessa riga, colonna o riquadro.","Unisci le loro note: se tre caselle usano solo tre cifre, è una tripla."]},
+ ht:{n:"Tripla nascosta",g:3,sub:"Tre cifre che possono stare solo in tre caselle.",
+  txt:["Come la coppia nascosta, con tre cifre. Se in una riga tre cifre possono andare <b>solo in tre caselle</b> (anche non tutte in tutte), quelle caselle appartengono a loro.",
+   "Si eliminano tutti gli altri candidati di quelle tre caselle. È una delle tecniche più difficili da vedere a occhio."],
+  how:["Cerca le cifre con poche posizioni: due o tre ciascuna.","Se tre cifre stanno tutte nelle stesse tre caselle, togli il resto da quelle caselle."]},
+ xw:{n:"X-Wing",g:3,sub:"Una cifra chiusa in un rettangolo di due righe e due colonne.",
+  txt:["Prendi una cifra. In due righe diverse può stare solo in due posizioni, e queste posizioni sono <b>sulle stesse due colonne</b>: i quattro candidati formano un rettangolo.",
+   "Ognuna delle due righe deve avere la sua cifra: o va negli angoli di una diagonale, o in quelli dell'altra. In tutti e due i casi le due colonne ricevono la cifra proprio in queste righe.",
+   "Quindi nel resto di quelle due colonne la cifra si elimina. Funziona anche scambiando righe e colonne."],
+  how:["Una cifra alla volta: cerca le righe (o colonne) dove può stare solo in due posizioni.","Se due di queste righe hanno le posizioni sulle stesse colonne, è un X-Wing."]},
+ xy:{n:"XY-Wing",g:3,sub:"Tre caselle da due candidati che si incastrano.",
+  txt:["Servono tre caselle con due candidati ciascuna: un <b>perno</b> con X e Y, e due <b>ali</b> che vedono il perno, una con X e Z, l'altra con Y e Z.",
+   "Se il perno è X, l'ala X-Z diventa Z. Se il perno è Y, l'ala Y-Z diventa Z. Comunque vada, <b>una delle due ali è Z</b>.",
+   "Quindi una casella che vede tutte e due le ali non può contenere Z."],
+  how:["Cerca una casella con due sole note e usala come perno.","Tra le caselle che vede, cerca due ali con una cifra in comune che il perno non ha.","Le eliminazioni sono dove le due ali si vedono entrambe."]},
+ sf:{n:"Swordfish",g:3,sub:"L'X-Wing con tre righe e tre colonne.",
+  txt:["È l'X-Wing allargato. In tre righe una cifra può stare solo in due o tre posizioni, e tutte queste posizioni cadono sulle <b>stesse tre colonne</b>.",
+   "Le tre righe mettono la cifra in tre colonne diverse, e quelle colonne sono proprio queste tre. Quindi in queste colonne, fuori dalle tre righe, la cifra si elimina."],
+  how:["Come per l'X-Wing: una cifra alla volta, righe con due o tre posizioni.","Se tre righe usano in tutto solo tre colonne, è uno Swordfish."]},
+ sk:{n:"Grattacielo",g:4,sub:"Due righe con una cifra in due posizioni, allineate da un lato solo.",
+  txt:["Prendi una cifra e due righe dove compare <b>solo due volte</b>. Due delle posizioni sono sulla stessa colonna (la <b>base</b>), le altre due no (le <b>cime</b>): sembra un X-Wing a cui manca un pezzo.",
+   "La colonna della base può avere la cifra in una sola delle due righe. Quindi almeno una delle due righe ha la cifra in cima: <b>almeno una delle due cime è la cifra</b>.",
+   "Le caselle che vedono tutte e due le cime perdono quella cifra."],
+  how:["Cerca righe (o colonne) con una cifra in due sole posizioni.","Due di queste allineate da un lato solo formano il grattacielo."]},
+ kt:{n:"Aquilone",g:4,sub:"Una riga e una colonna con due posizioni, unite in un riquadro.",
+  txt:["Prendi una cifra con <b>due sole posizioni in una riga</b> e due sole posizioni in una colonna. Una posizione della riga e una della colonna stanno nello stesso riquadro, in caselle diverse.",
+   "In quel riquadro la cifra può andare al massimo in una delle due. Quindi almeno una delle due estremità lontane (l'altra della riga o l'altra della colonna) è la cifra.",
+   "La casella che vede tutte e due le estremità lontane perde la cifra. In inglese si chiama 2-String Kite."],
+  how:["Cerca una cifra con due posizioni in una riga e due in una colonna.","Le due posizioni vicine devono stare nello stesso riquadro.","L'eliminazione è all'incrocio tra la riga di un'estremità e la colonna dell'altra."]},
+ xyz:{n:"XYZ-Wing",g:4,sub:"Come l'XY-Wing, con un perno da tre candidati.",
+  txt:["Il <b>perno</b> ha tre candidati: X, Y e Z. Due <b>ali</b> che lo vedono hanno X-Z e Y-Z.",
+   "Se il perno è X, un'ala è Z; se è Y, l'altra ala è Z; se è Z, lo è il perno. Quindi <b>uno tra perno e ali è sempre Z</b>.",
+   "Si elimina Z dalle caselle che vedono tutte e tre: di solito sono nel riquadro del perno."],
+  how:["Cerca caselle con tre note e, tra quelle che vedono, caselle con due note contenute nelle sue.","Le eliminazioni sono solo nelle caselle che vedono il perno e le due ali insieme."]}};
+const LORD=['rules','fh','hs','ns','notes','pt','cl','np','hp','nt','ht','xw','xy','sf','sk','kt','xyz'];
+const TECH=LORD.filter(k=>!LS[k].th),PLACE=new Set(['fh','hs','ns']),NEED=3;
+const lrn=id=>(st.learn=st.learn||{})[id]||(st.learn[id]={ok:0,miss:0,last:0,done:false});
+const BACK=(a,t)=>`<button class="back" data-l="${a}"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>${t}</button>`;
+function sheetKeep(h){const sc=$('#ov').hidden?0:$('#sh').scrollTop;openSheet(h);$('#sh').scrollTop=sc}
+
+// Stessa posizione, ma con righe, colonne e cifre rimescolate: ogni esercizio sembra nuovo
+function xform(p,g,c){const r=Math.random,sh=a=>shuf(a,r);
+  const bp=sh([0,1,2]),sp=sh([0,1,2]),rp=[0,1,2].map(()=>sh([0,1,2])),cq=[0,1,2].map(()=>sh([0,1,2])),T=r()<.5,D=[0,...sh([1,2,3,4,5,6,7,8,9])];
+  const M=i=>{const a=bp[RI[i]/3|0]*3+rp[RI[i]/3|0][RI[i]%3],b=sp[CI[i]/3|0]*3+cq[CI[i]/3|0][CI[i]%3];return T?b*9+a:a*9+b};
+  const bits=m=>{let o=0;for(let d=1;d<=9;d++)if(m&B(d))o|=B(D[d]);return o};
+  const P=[],G=[],C=[];for(let i=0;i<81;i++){const j=M(i);P[j]=p[i]?D[p[i]]:0;G[j]=g[i]?D[g[i]]:0;C[j]=bits(c[i])}return{p:P,g:G,c:C}}
+function exMake(id,idx,plain){const e=BANK[id][idx],p=[...e.slice(0,81)].map(ch=>ch==='.'?0:+ch),k=+e.slice(81);
+  let g=p.slice(),c=initC(g),P=p;for(let n=0;n<k;n++)applyStep(g,c,findStep(g,c));
+  if(PLACE.has(id))c=initC(g);
+  if(!plain){const t=xform(P,g,c),s=findStep(t.g,t.c);if(s&&s.id===id){P=t.p;g=t.g;c=t.c}}
+  return{id,idx,p:P,g,c,sol:search(P,1).sol,s:findStep(g,c),marks:new Map(),sel:-1,stage:0,solved:false,shown:false,miss:false,showC:!PLACE.has(id),msg:'',mc:''}}
+const exMode=X=>X.s.i!=null?'place':'elim';
+
+function miniB(X,o){o=o||{};const ar=new Set(o.area||[]),ky=new Set(o.key||[]),xs=new Map();(o.el||[]).forEach(([i,d])=>xs.set(i,(xs.get(i)||0)|B(d)));
+  let h='<div class="mb">';
+  for(let i=0;i<81;i++){const r=RI[i],cc=CI[i],v=X.g[i];let cl='mc',inner='';
+    if(cc%3===2&&cc<8)cl+=' r3';if(r%3===2&&r<8)cl+=' b3';if(ar.has(i))cl+=' ha';if(i===X.sel)cl+=' sel';if(ky.has(i))cl+=' hk';
+    if(v){inner=v;cl+=X.p[i]?' g':' s'}
+    else if(o.place&&o.place.i===i){inner=o.place.v;cl+=' ok'}
+    else if(X.guess&&X.guess.i===i){inner=X.guess.v;cl+=' e'}
+    else if(X.showC||o.cand){const m=X.c[i],mk=X.marks.get(i)||0,x=xs.get(i)||0;
+      if(m){inner='<span class="mn">';for(let d=1;d<=9;d++){const b=B(d);inner+=m&b?`<i class="${x&b?'del':mk&b?'mx':''}">${d}</i>`:'<i></i>'}inner+='</span>'}}
+    h+=`<button class="${cl}" data-mi="${i}" aria-label="Riga ${r+1}, colonna ${cc+1}">${inner}</button>`}
+  return h+'</div>'}
+
+// ---- Pagina principale ----
+function openLearn(){UI.lx=null;UI.ex=null;const learned=TECH.filter(k=>lrn(k).done).length,tot=TECH.reduce((a,k)=>a+lrn(k).ok,0);
+  let h=`<h2>Impara</h2><p class="mut">Tutte le tecniche, dalla più semplice alla più difficile. Ogni lezione ha la spiegazione, un esempio passo per passo ed esercizi su griglie vere.</p>
+  <div class="kpis"><div><b>${learned}/${TECH.length}</b><span>tecniche imparate</span></div><div><b>${tot}</b><span>esercizi risolti</span></div></div>`;
+  h+=learned?`<button class="primary lpb" data-l="rev">Esercizi di ripasso<small>10 esercizi misti sulle tecniche che hai già imparato</small></button>`
+    :`<button class="sec lpb" data-l="norev">Esercizi di ripasso<small>Si sbloccano quando completi la prima tecnica</small></button>`;
+  LGRP.forEach((G,gi)=>{h+=`<h3>${G}</h3>`;LORD.filter(k=>LS[k].g===gi).forEach(k=>{const L=lrn(k),T=LS[k];
+    h+=`<button class="lvl" data-l="les:${k}"><div><strong>${T.n}</strong><span>${T.sub}</span></div><em>${L.done?`<b class="okm">✓ ${T.th?'letta':'imparata'}</b>`:L.ok?`${L.ok}/${NEED}`:''}</em></button>`})});
+  sheetKeep(h)}
+
+// ---- Lezione ----
+function openLesson(id){const T=LS[id];let X=null;
+  if(id==='rules'){X=exMake('fh',0,true);X.sel=X.g.findIndex((v,i)=>!v&&RI[i]===4)}else if(id==='notes'){X=exMake('pt',0,true)}else X=exMake(id,0,true);
+  UI.lx={id,X,st:0};UI.ex=null;lessonView(true)}
+function lessonView(top){const{id,X,st:k}=UI.lx,T=LS[id],L=lrn(id),s=X.s;let b,cap,nav='';
+  if(id==='rules'){b=miniB(X,{area:PEERS[X.sel],key:[X.sel]});cap='La casella contornata vede tutte le caselle colorate: la sua riga, la sua colonna e il suo riquadro.'}
+  else if(id==='notes'){b=miniB(X,{cand:1});cap='Le cifre piccole sono i candidati: per ogni casella vuota, le cifre che può ancora contenere.'}
+  else{const o={};if(k>=1)o.area=s.area;if(k>=2)o.key=s.i!=null?[s.i]:s.key;if(k>=3){if(s.el)o.el=s.el;else o.place={i:s.i,v:s.v}}
+    b=miniB(X,o);cap=['Una situazione presa da un sudoku vero. Prova a trovare la mossa prima di andare avanti.',`<b>Dove guardare.</b> ${s.short}`,
+      s.i!=null?'<b>La casella.</b> È quella contornata: guarda quali cifre la escludono.':'<b>Le caselle chiave</b> sono contornate: sono loro a fare il ragionamento.',`<b>La mossa.</b> ${s.long}`][k];
+    nav=`<div class="lnav"><button class="sec" data-l="st-"${k?'':' disabled'}>Indietro</button><span>${k+1} di 4</span><button class="sec" data-l="st+"${k<3?'':' disabled'}>Avanti</button></div>`}
+  const h=BACK('home','Impara')+`<h2>${T.n}</h2><p class="mut">${T.th?'Le basi':'Serve dal livello '+LGRP[T.g]}</p>${T.txt.map(p=>`<p>${p}</p>`).join('')}
+  <h3>${T.th?'Com\'è fatto':'Esempio'}</h3>${b}<p class="lcap">${cap}</p>${nav}
+  ${T.how?`<h3>Come trovarla</h3><ul class="tips">${T.how.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+  ${T.th?`<button class="primary" data-l="read:${id}">${L.done?'Torna a Impara':'Ho capito'}</button>`
+    :`<h3>Prova tu</h3><p class="mut">${L.done?`Tecnica imparata: ${L.ok} esercizi risolti. Puoi continuare ad allenarti quando vuoi.`:`Risolvi ${NEED} esercizi senza guardare la soluzione per segnarla come imparata: ${Math.min(NEED,L.ok)} di ${NEED}.`}</p><button class="primary" data-l="try:${id}">${L.ok?'Continua gli esercizi':'Inizia gli esercizi'}</button>`}`;
+  if(top){openSheet(h);$('#sh').scrollTop=0}else sheetKeep(h)}
+
+// ---- Esercizi ----
+function newEx(id){const n=BANK[id].length;let idx=Math.random()*n|0;if(UI.ex&&UI.ex.X&&UI.ex.X.id===id&&idx===UI.ex.X.idx)idx=(idx+1)%n;return exMake(id,idx)}
+function startEx(id){UI.lx=null;UI.ex={X:newEx(id),rev:null};exView(true)}
+function revPick(){const ks=TECH.filter(k=>lrn(k).done),now=Date.now();
+  const w=ks.map(k=>{const L=lrn(k);return 1+3*L.miss/(L.ok+L.miss+1)+Math.min(2,(now-(L.last||0))/(7*864e5))});
+  let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let j=0;j<ks.length;j++){r-=w[j];if(r<=0)return ks[j]}return ks[ks.length-1]}
+function startRev(){UI.lx=null;const R={i:0,n:10,ok:0,res:[]};UI.ex={X:newEx(revPick()),rev:R};exView(true)}
+function exView(top){const E=UI.ex,X=E.X,s=X.s,T=LS[X.id],R=E.rev,place=exMode(X)==='place';
+  const o={};if(X.solved){const w=X.win||s;o.area=w.area;o.key=w.i!=null?[w.i]:w.key;if(w.el)o.el=w.el;else o.place={i:w.i,v:w.v}}
+  else{if(X.stage>=1)o.area=s.area;if(X.stage>=2)o.key=s.i!=null?[s.i]:s.key}
+  const title=R?`Ripasso · ${R.i+1} di ${R.n}`:T.n;
+  const ask=R?(place?'Trova la prossima mossa: una cifra da inserire.':'Trova la prossima mossa: i candidati da eliminare.'):(place?`Trova una cifra da inserire con questa tecnica.`:`Trova la mossa ed elimina i candidati che esclude.`);
+  const how=place?'Tocca la casella, poi la cifra.':'Tocca una casella e poi le cifre da togliere (oppure tocca la nota nella casella selezionata). Poi «Controlla».';
+  let h=(R?BACK('home','Esci dal ripasso'):BACK('les:'+X.id,T.n))+`<h2>${title}</h2><p class="mut" style="margin-bottom:0">${ask} <span style="opacity:.8">${how}</span></p>`;
+  if(R&&X.solved)h+=`<p style="margin:6px 0 0">Tecnica: <b>${LS[(X.win||s).id].n}</b></p>`;
+  h+=miniB(X,o);
+  if(!X.solved)h+=`<div class="mpad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-md="${d}">${d}</button>`).join('')}</div>`;
+  if(X.msg)h+=`<div class="lmsg m-${X.mc}">${X.msg}</div>`;
+  h+='<div class="ltools">';
+  if(!X.solved){if(!place)h+='<button class="pri" data-l="check">Controlla</button>';
+    h+=`<button data-l="hint"${X.stage>=2?' disabled':''}>Indizio</button><button data-l="sol">Soluzione</button>`;
+    if(place)h+=`<button data-l="cand">${X.showC?'Nascondi':'Mostra'} candidati</button>`}
+  else{h+=`<button class="pri" data-l="next">${R&&R.i+1>=R.n?'Vedi il risultato':'Avanti'}</button>`;if(!R)h+=`<button data-l="les:${X.id}">Torna alla lezione</button>`}
+  h+='</div>';if(top){openSheet(h);$('#sh').scrollTop=0}else sheetKeep(h)}
+function exMiss(){const X=UI.ex.X;if(X.miss)return;X.miss=true;const L=lrn(X.id);L.miss++;save('nove.st',st)}
+function exWin(w){const E=UI.ex,X=E.X,L=lrn(X.id);X.solved=true;X.win=w;X.guess=null;
+  if(!X.shown){L.ok++;L.last=Date.now();if(E.rev)E.rev.ok++;
+    if(!L.done&&L.ok>=NEED){L.done=true;setTimeout(()=>toast(`Tecnica imparata: ${LS[X.id].n}`),300)}}
+  if(E.rev)E.rev.res.push([X.id,!X.shown&&!X.miss]);
+  save('nove.st',st);X.mc=X.shown?'info':'ok';X.msg=(X.shown?'<b>Ecco la soluzione.</b> ':'<b>Giusto!</b> ')+w.long;vib(12)}
+function exPlace(i,v){const E=UI.ex,X=E.X;if(X.solved||X.g[i])return;
+  const all=allSteps(X.g,X.c).filter(s=>s.i===i&&s.v===v),mine=all.find(s=>E.rev||s.id===X.id);
+  if(mine)return exWin(mine);
+  if(all.length){X.mc='info';X.msg=`Giusto, ma così hai usato un'altra tecnica: <b>${LS[all[0].id].n}</b>. Qui cerchiamo: <b>${LS[X.id].n}</b>.`;return}
+  if(v===X.sol[i]){X.mc='info';X.msg='La cifra è giusta, ma qui non si può ancora dedurre con un ragionamento semplice: cerca un\'altra casella.';return}
+  X.guess={i,v};exMiss();X.mc='err';X.msg=`${Il(v)} non può andare in quella casella. Riprova, oppure chiedi un indizio.`;
+  clearTimeout(UI.exT);UI.exT=setTimeout(()=>{if(UI.ex&&UI.ex.X===X&&X.guess){X.guess=null;exView()}},1400)}
+function exCheck(){const E=UI.ex,X=E.X,M=[];X.marks.forEach((m,i)=>digs(m).forEach(d=>M.push(i*10+d)));
+  if(!M.length){X.mc='info';X.msg='Prima elimina almeno un candidato: tocca una casella e poi la cifra.';return}
+  const K=el=>el.map(([i,d])=>i*10+d).sort((a,b)=>a-b).join(),mk=M.sort((a,b)=>a-b).join();
+  const all=allSteps(X.g,X.c).filter(s=>s.el),hit=all.filter(s=>K(s.el)===mk),mine=hit.find(s=>E.rev||s.id===X.id);
+  if(mine)return exWin(mine);
+  if(hit.length){X.mc='info';X.msg=`Giusto, ma questa mossa è un'altra tecnica: <b>${LS[hit[0].id].n}</b>. Qui cerchiamo: <b>${LS[X.id].n}</b>.`;return}
+  const part=all.some(s=>(E.rev||s.id===X.id)&&M.every(x=>s.el.some(([i,d])=>i*10+d===x)));
+  if(part){X.mc='info';X.msg='Fin qui è giusto, ma c\'è ancora qualche candidato da togliere con la stessa mossa.';return}
+  exMiss();X.mc='err';X.msg='Non è la mossa giusta: almeno uno dei candidati tolti non si può ancora escludere. Riprova, oppure chiedi un indizio.'}
+function exNext(){const E=UI.ex;if(!E.rev){E.X=newEx(E.X.id);return exView(true)}
+  const R=E.rev;R.i++;if(R.i<R.n){E.X=newEx(revPick());return exView(true)}
+  const by={};R.res.forEach(([k,ok])=>{by[k]=by[k]||[0,0];by[k][ok?0:1]++});
+  openSheet(BACK('home','Impara')+`<h2>Ripasso finito</h2><div class="kpis"><div><b>${R.ok}/${R.n}</b><span>risolti senza soluzione</span></div></div>
+  <table><thead><tr><th>Tecnica</th><th>Al primo colpo</th><th>Con errori o soluzione</th></tr></thead><tbody>${Object.entries(by).map(([k,[a,b]])=>`<tr><td>${LS[k].n}</td><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>
+  <p class="mut" style="margin-top:12px">Le tecniche dove sbagli di più tornano più spesso nei prossimi ripassi.</p><button class="primary" data-l="rev">Un altro ripasso</button><button class="sec" data-l="home">Torna a Impara</button>`);$('#sh').scrollTop=0}
+
+$('#ov').addEventListener('click',e=>{const t=e.target.closest('[data-l],[data-mi],[data-md]');if(!t||!$('#sh').contains(t))return;
+  const a=t.dataset.l;
+  if(a==='home')return openLearn();
+  if(a==='norev')return toast('Completa prima una tecnica: 3 esercizi giusti');
+  if(a==='rev')return startRev();
+  if(a&&a.startsWith('les:'))return openLesson(a.slice(4));
+  if(a&&a.startsWith('try:'))return startEx(a.slice(4));
+  if(a&&a.startsWith('read:')){const L=lrn(a.slice(5));if(!L.done){L.done=true;save('nove.st',st)}return openLearn()}
+  if(a==='st+'||a==='st-'){UI.lx.st=Math.max(0,Math.min(3,UI.lx.st+(a==='st+'?1:-1)));return lessonView()}
+  const E=UI.ex;if(!E)return;const X=E.X;
+  if(a==='next')return exNext();
+  if(a==='hint'){X.stage=Math.min(2,X.stage+1);X.mc='info';X.msg=X.stage===1?`<b>Dove guardare.</b> ${X.s.short}`:(X.s.i!=null?'La casella giusta è contornata.':'Le caselle chiave sono contornate.');}
+  else if(a==='sol'){X.shown=true;exMiss();exWin(X.s)}
+  else if(a==='check')exCheck();
+  else if(a==='cand')X.showC=!X.showC;
+  else if(t.dataset.mi!=null){const i=+t.dataset.mi;if(X.solved||X.g[i])return;
+    // nella casella già selezionata, toccare una nota la toglie (o la rimette)
+    if(exMode(X)==='elim'&&X.sel===i){const r=t.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+      if(e.clientX||e.clientY){const d=Math.min(2,Math.floor(fy*3))*3+Math.min(2,Math.floor(fx*3))+1;if(X.c[i]&B(d)){X.marks.set(i,(X.marks.get(i)||0)^B(d));X.msg=''}}}
+    X.sel=i}
+  else if(t.dataset.md!=null){const d=+t.dataset.md;if(X.solved)return;if(X.sel<0){X.mc='info';X.msg='Prima tocca una casella.'}
+    else if(exMode(X)==='place')exPlace(X.sel,d);
+    else if(!(X.c[X.sel]&B(d))){X.mc='info';X.msg=`${Il(d)} non è tra i candidati di quella casella.`}
+    else{X.marks.set(X.sel,(X.marks.get(X.sel)||0)^B(d));X.msg=''}}
+  exView()});
 
 // ---- Eventi ----
 $('#board').addEventListener('click',e=>{if(e.detail===0){const c=e.target.closest('.c');if(c)tapCell(+c.dataset.i)}});
@@ -758,11 +1067,16 @@ function flush(){clearTimeout(ink.timer);const strokes=ink.strokes;ink.strokes=[
   // Nuova cifra in attesa di conferma (o sostituisce quella in attesa nella stessa casella)
   clearTimeout(UI.pend&&UI.pend.timer);
   const ms=(+set.penWait||3)*1000;
-  UI.pend={i,d:r.d,cloud:r.cloud,ms,t0:performance.now(),timer:setTimeout(commitPend,ms)};render()}
+  const alts=r.p<.9?r.ranked.slice(1).filter(x=>x.p>=.04).slice(0,2).map(x=>x.d):[];
+  UI.pend={i,d:r.d,cloud:r.cloud,alts,top:r.ranked.slice(0,4).map(x=>x.d),ms,t0:performance.now(),timer:setTimeout(commitPend,ms)};render()}
+// Tocchi un'alternativa: la cifra cambia, viene confermata e l'app impara quella forma
+function pickAlt(d){const P=UI.pend;if(!P)return;P.d=d;if(P.cloud)learn(d,P.cloud,1);P.cloud=null;P.top=null;commitPend()}
 function commitPend(){const P=UI.pend;if(!P)return;clearTimeout(P.timer);UI.pend=null;
   if(!canPlay()||S.p[P.i]){render();return}
   if(S.g[P.i]===P.d){render();return}
-  snap();placeAt(P.i,P.d,false);if(P.cloud&&S.sol&&S.sol[P.i]===P.d)learn(P.d,P.cloud,1);after()}
+  snap();placeAt(P.i,P.d,false);if(P.cloud&&S.sol&&S.sol[P.i]===P.d)learn(P.d,P.cloud,1);
+  // Se la cifra letta è sbagliata e poco dopo nella stessa casella metti quella giusta, l'app impara la correzione
+  UI.lastInk=P.cloud&&S.sol[P.i]!==P.d?{i:P.i,cloud:P.cloud,top:P.top||[],t:Date.now()}:null;after()}
 function cancelPend(){const P=UI.pend;if(!P)return;clearTimeout(P.timer);UI.pend=null;render();vib(10)}
 function eraseCell(i){if(!canPlay()||S.p[i]||(!S.g[i]&&!S.n[i]))return;UI.sel=i;snap();S.g[i]=0;S.n[i]=0;S.ver[i]=0;UI.hint=null;after()}
 
@@ -800,7 +1114,7 @@ function openTrain(){tr={d:1,k:0,strokes:[],timer:0};openSheet(`<button class="b
   <p id="trP" style="font:500 20px Lexend,sans-serif;margin:14px 0 8px"></p><canvas id="trC" style="width:min(100%,280px);aspect-ratio:1;display:block;margin:0 auto;border:2px solid var(--ln2);border-radius:10px;touch-action:none;background:var(--cell)"></canvas>
   <div style="display:flex;gap:8px;margin-top:10px"><button class="sec" data-tr="redo">Rifai</button><button class="sec" data-tr="skip">Salta</button><button class="primary" data-sec="pen" style="margin-top:8px">Fine</button></div>`);trInit()}
 function trInit(){const c=$('#trC');if(!c)return;const r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
-  const P=$('#trP');const upd=()=>{P.textContent=tr.d>9?'Fatto! La tua scrittura è salvata.':`Scrivi il ${tr.d} · ${tr.k+1} di 2`};upd();
+  const P=$('#trP');const upd=()=>{P.textContent=tr.d>9?'Fatto! La tua scrittura è salvata.':`Scrivi ${il(tr.d)} · ${tr.k+1} di 2`};upd();
   const pos=e=>{const b=c.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};let cur=null;
   const clear=()=>{g.clearRect(0,0,c.width,c.height)};
   c.onpointerdown=e=>{if(tr.d>9||(e.pointerType==='touch'&&set.penOnly))return;clearTimeout(tr.timer);cur=[pos(e)];c.setPointerCapture(e.pointerId);e.preventDefault()};
@@ -814,8 +1128,9 @@ pad.addEventListener('pointerup',e=>{clearTimeout(lt);if(e.pointerType==='touch'
 pad.addEventListener('pointercancel',()=>clearTimeout(lt));
 pad.addEventListener('contextmenu',e=>e.preventDefault());
 pad.addEventListener('click',e=>{if(e.detail===0){const b=e.target.closest('button');b&&padTap(+b.dataset.d)}});
+$('#alt').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-alt]');if(b){e.preventDefault();e.stopPropagation();pickAlt(+b.dataset.alt)}});
 $('#tUndo').onclick=undo;$('#tNotes').onclick=toggleNotes;$('#tAuto').onclick=autoNotes;$('#tHint').onclick=openHint;$('#tCheck').onclick=manualVerify;
-$('#hB').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.h;if(a==='more')openHint();else if(a==='apply')applyHint();else if(a==='close'){UI.hint=null;render()}});
+$('#hB').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.h;if(a==='more')openHint();else if(a==='apply')applyHint();else if(a==='close'){UI.hint=null;render()}else if(a==='learn')openLesson(UI.hint.s.id)});
 $('#timer').onclick=()=>{if(!S||S.done||UI.gen)return;UI.paused=!UI.paused;UI.userPause=UI.paused;render()};
 $('#bResume').onclick=()=>{UI.paused=false;UI.userPause=false;render()};
 $('#bNew').onclick=openNew;$('#bDaily').onclick=openDaily;$('#bStats').onclick=openStats;$('#bSet').onclick=openSettings;$('#bLook').onclick=()=>openSection('look');
@@ -857,7 +1172,7 @@ if(saved&&saved.p&&saved.sol&&!saved.done){S=saved;S.hist=S.hist||[];S.fut=[]}
 UI.home=true;
 function homeInfo(){const g=S&&!S.done&&!UI.gen;$('#hCont').hidden=!g;$('#hStart').className=g?'sec':'primary';
   if(g)$('#hContT').textContent=`${LV[S.li].n}${S.daily?' · sfida del giorno':''} · ${fmt(S.time)}`;
-  const k=today();$('#hDailyT').textContent=st.daily[k]?'Fatta oggi in '+fmt(st.daily[k]):'Livello '+LV[dailyLv()].n;if($('#hBk'))bkInfo()}
+  const k=today();$('#hDailyT').textContent=st.daily[k]?'Fatta oggi in '+fmt(st.daily[k]):st.dfail&&st.dfail[k]?'Non valida oggi: torna domani':'Livello '+LV[dailyLv()].n;if($('#hBk'))bkInfo();if(typeof TECH!=='undefined')$('#hLearnT').textContent=`Tecniche ed esercizi · ${TECH.filter(k=>lrn(k).done).length} di ${TECH.length} imparate`}
 function showHome(fromPop){setTimeout(syncBar);if(S&&!S.done)persist();UI.home=true;$('#home').hidden=false;homeInfo();if(!fromPop){try{if(history.state&&history.state.game)history.back()}catch(e){}}render()}
 function enterGame(){if(!UI.home)return;UI.home=false;setTimeout(syncBar);$('#home').hidden=true;
   try{if(history.state&&history.state.sheet)history.replaceState({game:1},'');else history.pushState({game:1},'')}catch(e){}}
@@ -875,7 +1190,7 @@ function askRestore(txt){let o;try{o=JSON.parse(txt)}catch(e){toast('Il file non
 $('#hRsF').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>askRestore(r.result);r.readAsText(f)};
 $('#hBkB').onclick=saveBackup;
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-$('#hCont').onclick=resumeGame;$('#hStart').onclick=openNew;$('#hDaily').onclick=openDaily;
+$('#hCont').onclick=resumeGame;$('#hStart').onclick=openNew;$('#hDaily').onclick=openDaily;$('#hLearn').onclick=openLearn;
 $('.brand').onclick=()=>{if(!UI.home)showHome()};
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{const k=b.dataset.home;k==='stats'?openStats():k==='look'?openSection('look'):openSettings()});
 if(S)render();homeInfo();
