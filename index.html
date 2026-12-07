@@ -199,6 +199,7 @@ html,body{overscroll-behavior:none}
 .lmsg.m-ok{background:var(--okBg)}.lmsg.m-err{background:var(--errBg)}.lmsg.m-info{background:var(--hintBg)}
 .lnav{display:flex;align-items:center;justify-content:space-between;gap:10px}.lnav .sec{width:auto;flex:1;margin:0}.lnav .sec:disabled{opacity:.4}.lnav span{color:var(--mut);font-size:14px;white-space:nowrap}
 .lcap{min-height:3em;margin:6px 0 12px}
+.lback{position:sticky;bottom:-8px;z-index:2;box-shadow:0 3px 14px rgba(0,0,0,.28)}
 .okm{color:var(--ok);font-weight:600}
 .lpb{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px}.lpb small{font-weight:400;font-size:13px;opacity:.8}
 </style></head><body>
@@ -928,7 +929,7 @@ function lessonView(top){const{id,X,st:k}=UI.lx,T=LS[id],L=lrn(id),s=X.s;let b,c
   <h3>${T.th?'Com\'è fatto':'Esempio'}</h3>${b}<p class="lcap">${cap}</p>${nav}
   ${T.how?`<h3>Come trovarla</h3><ul class="tips">${T.how.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
   ${T.th?`<button class="primary" data-l="read:${id}">${L.done?'Torna a Impara':'Ho capito'}</button>`
-    :`<h3>Prova tu</h3><p class="mut">${L.done?`Tecnica imparata: ${L.ok} esercizi risolti. Puoi continuare ad allenarti quando vuoi.`:`Risolvi ${NEED} esercizi senza guardare la soluzione per segnarla come imparata: ${Math.min(NEED,L.ok)} di ${NEED}.`}</p><button class="primary" data-l="try:${id}">${L.ok?'Continua gli esercizi':'Inizia gli esercizi'}</button>`}`;
+    :`<h3>Prova tu</h3><p class="mut">${L.done?`Tecnica imparata: ${L.ok} esercizi risolti. Puoi continuare ad allenarti quando vuoi.`:`Risolvi ${NEED} esercizi senza guardare la soluzione per segnarla come imparata: ${Math.min(NEED,L.ok)} di ${NEED}.`}</p><button class="${L.done?'sec':'primary'}" data-l="try:${id}">${L.ok?'Continua gli esercizi':'Inizia gli esercizi'}</button>${L.done?'<button class="primary lback" data-l="home">Torna a Impara</button>':''}`}`;
   if(top){openSheet(h);$('#sh').scrollTop=0}else sheetKeep(h)}
 
 // ---- Esercizi ----
@@ -976,7 +977,7 @@ function exView(top){const E=UI.ex,X=E.X,s=X.s,T=LS[X.id],R=E.rev,place=exMode(X
   if(!X.solved){if(!place)h+='<button class="pri" data-l="check">Controlla</button>';
     h+=`<button data-l="hint"${X.stage>=2?' disabled':''}>Indizio</button><button data-l="sol">Soluzione</button>`;
     if(place)h+=`<button data-l="cand">${X.showC?'Nascondi':'Mostra'} candidati</button>`}
-  else{h+=`<button class="pri" data-l="next">${R&&R.i+1>=R.n?'Vedi il risultato':'Avanti'}</button>`;if(!R)h+=`<button data-l="les:${X.id}">Torna alla lezione</button>`}
+  else{h+=`<button class="pri" data-l="next">${R&&R.i+1>=R.n?'Vedi il risultato':'Avanti'}</button>`;if(!R){h+=`<button data-l="les:${X.id}">Torna alla lezione</button>`;if(lrn(X.id).done)h+='<button data-l="home">Torna a Impara</button>'}}
   h+='</div>';if(top){openSheet(h);$('#sh').scrollTop=0}else sheetKeep(h)}
 function exMiss(){const X=UI.ex.X;if(X.miss)return;X.miss=true;const L=lrn(X.id);L.miss++;save('nove.st',st)}
 function exWin(w){const E=UI.ex,X=E.X,L=lrn(X.id);X.solved=true;X.win=w;X.guess=null;
