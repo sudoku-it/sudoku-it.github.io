@@ -183,10 +183,11 @@ html,body{overscroll-behavior:none}
 .mc:nth-child(9n){border-right:0}.mc:nth-last-child(-n+9){border-bottom:0}
 .mc.r3{border-right:2px solid var(--ln2)}.mc.b3{border-bottom:2px solid var(--ln2)}
 .mc.g{color:var(--given,var(--ink))}.mc.s{color:var(--you);font-weight:400}
-.mc.ha{background:var(--hintBg)}.mc.sel{background:var(--sel)}.mc.hk{box-shadow:inset 0 0 0 3px var(--hint)}
+.mc.ha{background:color-mix(in srgb,var(--hint) 26%,var(--cell))}.mc.same{box-shadow:inset 0 0 0 2px var(--you);background:var(--same)}.mc.sel{background:var(--sel)}.mc.hk{box-shadow:inset 0 0 0 3px var(--hint)}
 .mc.ok{color:var(--ok);background:var(--okBg)}.mc.e{color:var(--err);background:var(--errBg)}
 .mn{position:absolute;inset:1px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);font:400 min(2.6vw,12px)/1 Lexend,sans-serif;color:var(--mut)}
 .mn i{font-style:normal;display:grid;place-items:center}
+.mn i.on{color:var(--ink);font-weight:700;background:var(--same);border-radius:2px;box-shadow:inset 0 0 0 1px var(--you)}
 .mn i.mx,.mn i.del{color:var(--err);text-decoration:line-through;font-weight:700}.mn i.del{background:var(--errBg);border-radius:3px}
 .mpad{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;width:min(100%,440px);margin:8px auto 0}
 .mpad button{height:48px;border-radius:10px;background:var(--btn);font:400 21px Lexend,sans-serif;color:var(--you);box-shadow:inset 0 0 0 1.5px var(--you);touch-action:manipulation}
@@ -194,6 +195,7 @@ html,body{overscroll-behavior:none}
 .ltools button{min-height:44px;padding:0 18px;border-radius:22px;background:var(--btn);font-weight:600;font-size:14.5px;box-shadow:inset 0 0 0 1.5px var(--you)}
 .ltools button:disabled{opacity:.45}.ltools .pri{background:var(--you);color:var(--bg);box-shadow:none}
 .lmsg{border-radius:14px;padding:12px 14px;margin:10px auto 0;font-size:15px;background:var(--btn);width:min(100%,440px)}
+.lmsg.look{border-left:4px solid var(--hint);background:var(--hintBg)}
 .lmsg.m-ok{background:var(--okBg)}.lmsg.m-err{background:var(--errBg)}.lmsg.m-info{background:var(--hintBg)}
 .lnav{display:flex;align-items:center;justify-content:space-between;gap:10px}.lnav .sec{width:auto;flex:1;margin:0}.lnav .sec:disabled{opacity:.4}.lnav span{color:var(--mut);font-size:14px;white-space:nowrap}
 .lcap{min-height:3em;margin:6px 0 12px}
@@ -892,12 +894,12 @@ const exMode=X=>X.s.i!=null?'place':'elim';
 function miniB(X,o){o=o||{};const ar=new Set(o.area||[]),ky=new Set(o.key||[]),xs=new Map();(o.el||[]).forEach(([i,d])=>xs.set(i,(xs.get(i)||0)|B(d)));
   let h='<div class="mb">';
   for(let i=0;i<81;i++){const r=RI[i],cc=CI[i],v=X.g[i];let cl='mc',inner='';
-    if(cc%3===2&&cc<8)cl+=' r3';if(r%3===2&&r<8)cl+=' b3';if(ar.has(i))cl+=' ha';if(i===X.sel)cl+=' sel';if(ky.has(i))cl+=' hk';
+    if(cc%3===2&&cc<8)cl+=' r3';if(r%3===2&&r<8)cl+=' b3';if(ar.has(i))cl+=' ha';if(o.d&&v===o.d)cl+=' same';if(i===X.sel)cl+=' sel';if(ky.has(i))cl+=' hk';
     if(v){inner=v;cl+=X.p[i]?' g':' s'}
     else if(o.place&&o.place.i===i){inner=o.place.v;cl+=' ok'}
     else if(X.guess&&X.guess.i===i){inner=X.guess.v;cl+=' e'}
     else if(X.showC||o.cand){const m=X.c[i],mk=X.marks.get(i)||0,x=xs.get(i)||0;
-      if(m){inner='<span class="mn">';for(let d=1;d<=9;d++){const b=B(d);inner+=m&b?`<i class="${x&b?'del':mk&b?'mx':''}">${d}</i>`:'<i></i>'}inner+='</span>'}}
+      if(m){inner='<span class="mn">';for(let d=1;d<=9;d++){const b=B(d);inner+=m&b?`<i class="${x&b?'del':mk&b?'mx':o.d===d?'on':''}">${d}</i>`:'<i></i>'}inner+='</span>'}}
     h+=`<button class="${cl}" data-mi="${i}" aria-label="Riga ${r+1}, colonna ${cc+1}">${inner}</button>`}
   return h+'</div>'}
 
@@ -930,6 +932,25 @@ function lessonView(top){const{id,X,st:k}=UI.lx,T=LS[id],L=lrn(id),s=X.s;let b,c
   if(top){openSheet(h);$('#sh').scrollTop=0}else sheetKeep(h)}
 
 // ---- Esercizi ----
+// Guida dell'esercizio: cosa osservare (t), zona colorata (area), casella contornata (key), cifra da seguire (d)
+function exGuide(s){const u=UNITS.indexOf(s.area),d=s.el?s.el[0][1]:s.v,U=u>=0?`<b>${uname(u)}</b>`:'',v=`<b>${il(d)}</b>`;
+  switch(s.id){
+    case'fh':return{area:s.area,t:`Osserva ${U}: c'è una sola casella vuota. Quale cifra manca?`};
+    case'hs':return{area:s.area,d,t:`Osserva ${U}. Dove può andare ${v}? Ogni ${d} evidenziato nella griglia esclude la sua riga, la sua colonna e il suo riquadro: resta una sola casella.`};
+    case'ns':return{area:s.area,key:[s.i],t:'Osserva la <b>casella contornata</b>. Controlla la sua riga, la sua colonna e il suo riquadro: quale cifra, da 1 a 9, non c\'è ancora?'};
+    case'pt':{const b=18+BI[s.key[0]];return{area:UNITS[b],d,t:`Osserva <b>${uname(b)}</b>: dove può andare ${v}? Quelle caselle sono tutte in fila. Segui la fila fuori dal riquadro: da dove puoi togliere ${v}?`}}
+    case'cl':{const l=UNITS.findIndex((x,k)=>k<18&&s.key.every(i=>x.includes(i)));return{area:UNITS[l],d,t:`Osserva <b>${uname(l)}</b>: dove può andare ${v}? Quelle caselle sono tutte nello stesso riquadro. Da quali altre caselle del riquadro puoi togliere ${v}?`}}
+    case'np':return{area:s.area,t:`Osserva ${U}. Cerca due caselle con gli stessi due candidati: quelle due cifre vanno tolte da tutte le altre caselle colorate.`};
+    case'nt':return{area:s.area,t:`Osserva ${U}. Cerca tre caselle che, insieme, usano solo tre cifre: quelle tre cifre vanno tolte da tutte le altre caselle colorate.`};
+    case'hp':return{area:s.area,t:`Osserva ${U}. Cerca due cifre che compaiono solo in due caselle, le stesse: lì dentro togli tutti gli altri candidati.`};
+    case'ht':return{area:s.area,t:`Osserva ${U}. Cerca tre cifre che compaiono solo in tre caselle, le stesse: lì dentro togli tutti gli altri candidati.`};
+    case'xw':case'sf':{const rw=s.key.every(i=>s.area.includes(i))&&RI[s.area[0]]===RI[s.area[1]],n=s.id==='xw'?'due':'tre',A=rw?'righe':'colonne',Z=rw?'colonne':'righe';
+      return{area:s.area,d,t:`Osserva ${v} nelle <b>${n} ${A} colorate</b>: sta solo in ${n} ${Z}. Da dove puoi toglierlo, in quelle ${Z}?`}}
+    case'sk':{const rw=RI[s.area[0]]===RI[s.area[1]];return{area:s.area,d,t:`Osserva ${v} nelle <b>due ${rw?'righe':'colonne'} colorate</b>: ha due posizioni in ognuna. Due sono allineate (la base), le altre due sono le cime: quali caselle vedono entrambe le cime?`}}
+    case'kt':return{area:s.area,d,t:`Osserva ${v} nella <b>riga e nella colonna colorate</b>: ha due posizioni in ognuna. Due si incontrano nello stesso riquadro, le altre due sono le estremità: quale casella vede entrambe le estremità?`};
+    case'xy':return{area:PEERS[s.key[0]],key:[s.key[0]],t:'Osserva la <b>casella contornata</b>: è il perno. Tra le caselle colorate cerca due ali con due candidati: ognuna ha una cifra diversa del perno, più una cifra uguale in entrambe. Quella si toglie dove le due ali si vedono.'};
+    case'xyz':return{area:PEERS[s.key[0]],key:[s.key[0]],t:'Osserva la <b>casella contornata</b>: è il perno, con tre candidati. Tra le caselle colorate cerca due ali con due candidati, presi dai suoi. La cifra comune si toglie dalle caselle che vedono perno e ali.'}}
+  return{area:s.area,t:s.short}}
 function newEx(id){const n=BANK[id].length;let idx=Math.random()*n|0;if(UI.ex&&UI.ex.X&&UI.ex.X.id===id&&idx===UI.ex.X.idx)idx=(idx+1)%n;return exMake(id,idx)}
 function startEx(id){UI.lx=null;UI.ex={X:newEx(id),rev:null};exView(true)}
 function revPick(){const ks=TECH.filter(k=>lrn(k).done),now=Date.now();
@@ -938,11 +959,15 @@ function revPick(){const ks=TECH.filter(k=>lrn(k).done),now=Date.now();
 function startRev(){UI.lx=null;const R={i:0,n:10,ok:0,res:[]};UI.ex={X:newEx(revPick()),rev:R};exView(true)}
 function exView(top){const E=UI.ex,X=E.X,s=X.s,T=LS[X.id],R=E.rev,place=exMode(X)==='place';
   const o={};if(X.solved){const w=X.win||s;o.area=w.area;o.key=w.i!=null?[w.i]:w.key;if(w.el)o.el=w.el;else o.place={i:w.i,v:w.v}}
-  else{if(X.stage>=1)o.area=s.area;if(X.stage>=2)o.key=s.i!=null?[s.i]:s.key}
+  // Nelle lezioni la guida c'è da subito; nel ripasso solo chiedendo un indizio
+  if(!R&&X.stage<1)X.stage=1;
+  const G=!X.solved&&X.stage>=1?exGuide(s):null;
+  if(G){o.area=G.area;o.key=G.key;o.d=G.d;if(X.stage>=2)o.key=s.i!=null?[s.i]:s.key}
   const title=R?`Ripasso · ${R.i+1} di ${R.n}`:T.n;
   const ask=R?(place?'Trova la prossima mossa: una cifra da inserire.':'Trova la prossima mossa: i candidati da eliminare.'):(place?`Trova una cifra da inserire con questa tecnica.`:`Trova la mossa ed elimina i candidati che esclude.`);
-  const how=place?'Tocca la casella, poi la cifra.':'Tocca una casella e poi le cifre da togliere (oppure tocca la nota nella casella selezionata). Poi «Controlla».';
-  let h=(R?BACK('home','Esci dal ripasso'):BACK('les:'+X.id,T.n))+`<h2>${title}</h2><p class="mut" style="margin-bottom:0">${ask} <span style="opacity:.8">${how}</span></p>`;
+  const how=place?'Tocca la casella, poi la cifra.':'Tocca una casella, poi le cifre da togliere, poi «Controlla».';
+  let h=(R?BACK('home','Esci dal ripasso'):BACK('les:'+X.id,T.n))+`<h2>${title}</h2><p class="mut" style="margin-bottom:0">${G?'':ask+' '}<span style="opacity:.8">${how}</span></p>`;
+  if(G)h+=`<div class="lmsg look">${G.t}</div>`;
   if(R&&X.solved)h+=`<p style="margin:6px 0 0">Tecnica: <b>${LS[(X.win||s).id].n}</b></p>`;
   h+=miniB(X,o);
   if(!X.solved)h+=`<div class="mpad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-md="${d}">${d}</button>`).join('')}</div>`;
@@ -993,7 +1018,7 @@ $('#ov').addEventListener('click',e=>{const t=e.target.closest('[data-l],[data-m
   if(a==='st+'||a==='st-'){UI.lx.st=Math.max(0,Math.min(3,UI.lx.st+(a==='st+'?1:-1)));return lessonView()}
   const E=UI.ex;if(!E)return;const X=E.X;
   if(a==='next')return exNext();
-  if(a==='hint'){X.stage=Math.min(2,X.stage+1);X.mc='info';X.msg=X.stage===1?`<b>Dove guardare.</b> ${X.s.short}`:(X.s.i!=null?'La casella giusta è contornata.':'Le caselle chiave sono contornate.');}
+  if(a==='hint'){X.stage=Math.min(2,X.stage+1);X.mc='info';if(X.stage===1)X.msg='';else if(X.s.id==='ns'){X.showC=true;X.msg='Ora vedi i candidati: nella casella contornata ne resta uno solo.'}else X.msg=X.s.i!=null?'La casella giusta è contornata.':'Le caselle chiave sono contornate.'}
   else if(a==='sol'){X.shown=true;exMiss();exWin(X.s)}
   else if(a==='check')exCheck();
   else if(a==='cand')X.showC=!X.showC;
