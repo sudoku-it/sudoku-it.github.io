@@ -108,6 +108,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #pad button.done{opacity:.06}
 #pad button.has{background:var(--sel);box-shadow:inset 0 0 0 2.5px var(--you)}#pad button.has.done{opacity:1}
 #pad.notes button{color:var(--mut);font-size:clamp(18px,calc(var(--bw)/22),24px);font-weight:300}
+.fin{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2;grid-column:1/-1;justify-self:center;width:auto!important;min-height:52px;margin:0;padding:0 26px;border-radius:26px;box-shadow:0 3px 14px rgba(0,0,0,.28);animation:finin .25s ease;touch-action:manipulation}
+.fin[hidden]{display:none}.noanim .fin{animation:none}@keyframes finin{from{opacity:0;transform:translateY(14px)}}@media(prefers-reduced-motion:reduce){.fin{animation:none}}
 .tip{font-size:13px;color:var(--mut);text-align:center;margin:0;width:var(--bw)}
 @media(max-width:899px){body.bar-top .side{order:-1}body.bar-top .side .tip{display:none}}
 @media(min-width:900px){.game{--bw:min(600px,calc(100svh - 150px));grid-template-columns:auto 340px;align-items:start;justify-content:center;gap:12px 36px}
@@ -233,6 +235,7 @@ html,body{overscroll-behavior:none}
     <div id="pad"></div>
     <p class="tip" id="tip"></p>
   </div>
+  <button class="primary fin" id="bFin" hidden>Completamento automatico</button>
 </main>
 <div id="home">
   <div class="logo"><b>SU</b><b></b><b></b><b></b><b>DO</b><b></b><b></b><b></b><b>KU</b></div>
@@ -486,7 +489,7 @@ const $=s=>document.querySelector(s);
 function dailyLv(){let m=-1;LV.forEach((_,li)=>{if(lvStat(li).w>0)m=li});return Math.max(0,m-1)}
 const DEF={
   // Verifica e aiuti
-  relax:false,counts:true,verifyAuto:true,verifyDelay:0,errHi:true,okHi:false,conflicts:true,timer:true,
+  relax:false,counts:true,verifyAuto:true,verifyDelay:0,errHi:true,okHi:false,conflicts:true,timer:true,autoFin:true,
   // Note
   autoBtn:true,clean:true,autoAll:false,sameNotes:true,
   // Pennino
@@ -536,7 +539,7 @@ async function newGame(li,daily){if(UI.pend){clearTimeout(UI.pend.timer);UI.pend
   if(!S.relax){lvStat(li).pl++;save('nove.st',st)}UI.gen=false;persist();render()}
 
 function snap(){S.hist.push({g:S.g.slice(),n:S.n.slice(),ver:S.ver.slice(),mist:S.mist});if(S.hist.length>200)S.hist.shift();S.fut=[]}
-function canPlay(){return S&&!S.done&&!UI.paused&&!UI.gen}
+function canPlay(){return S&&!S.done&&!UI.paused&&!UI.gen&&!UI.fin}
 function cp(){if(UI.pend&&typeof commitPend==='function')commitPend()}
 function completed(i){return CU[i].filter(u=>UNITS[u].every(j=>S.g[j]===S.sol[j]))}
 // Verifica: controlla le cifre inserite e conta gli errori
@@ -598,6 +601,20 @@ function applyHint(){const s=UI.hint.s;snap();
     s.key.forEach(i=>{if(!S.g[i]&&!S.n[i])S.n[i]=s.cand?s.cand[i]:c0[i]})}
   if(s.i!=null)UI.sel=s.i;UI.hint=null;after()}
 
+// Completamento automatico: al massimo 9 caselle vuote, nessun errore, e si finisce con soli singoli nudi
+const FINMAX=9;
+function finSteps(){if(!set.autoFin||!canPlay()||UI.pend)return null;
+  let k=0;for(let i=0;i<81;i++){if(!S.g[i]){if(++k>FINMAX)return null}else if(S.g[i]!==S.sol[i])return null}
+  if(!k)return null;const g=S.g.slice(),o=[];
+  while(o.length<k){const c=initC(g),i=c.findIndex(m=>pc(m)===1);if(i<0)return null;g[i]=S.sol[i];o.push(i)}
+  return o}
+function autoFinish(){cp();const o=finSteps();if(!o)return;const G=S;snap();UI.fin=true;UI.sel=-1;UI.lock=0;UI.hl=0;UI.hint=null;
+  const step=()=>{if(S!==G){UI.fin=false;render();return}
+    const i=o.shift();placeAt(i,S.sol[i],true);
+    if(o.length){UI.flash=set.anim?new Map([[i,0]]):null;persist();render();setTimeout(step,set.anim?160:0)}
+    else{UI.fin=false;after()}};
+  step()}
+
 function checkWin(){
   if(S.done)return;
   if(S.g.every((v,i)=>v===S.sol[i])){S.done=true;UI.hint=null;UI.lock=0;S.ver=S.ver.map((_,i)=>S.p[i]?0:1);let rec=false,first=false;
@@ -646,6 +663,7 @@ function render(){
   $('#timer').style.visibility=set.timer&&!S.relax?'visible':'hidden';$('#tm').textContent=fmt(S.time);
   if(set.penOnly)UI.notes=false;$('#tNotes').hidden=set.penOnly;$('#tNotes').classList.toggle('on',UI.notes);$('#tAuto').hidden=!set.autoBtn||set.autoAll;$('#tCheck').hidden=set.verifyAuto;$('#tNl').textContent=UI.notes?'Note: sì':'Note: no';
   $('#tip').textContent=UI.lock?`${Il(UI.lock)} è bloccato: tocca le caselle. Tocca di nuovo ${il(UI.lock)} per sbloccarlo.`:S.done?'Risolto. Tocca «Nuovo» per un altro sudoku.':set.lockHold?'Tieni premuto un numero per bloccarlo e riempire più caselle di fila.':'';
+  const fin=!!finSteps();$('#bFin').hidden=!fin;if(fin)$('#tip').textContent='';
   const hb=$('#hint');hb.hidden=!h;
   if(h){$('#hT').textContent=hs.t;$('#hX').textContent=h.stage>1||hs.err?hs.long:hs.short;
     $('#hB').innerHTML=(h.stage===1&&!hs.err?'<button class="pri" data-h="more">Mostra dove</button>':'<button class="pri" data-h="apply">Applica</button>')+'<button data-h="close">Chiudi</button>'+(hs.id&&typeof LS!=='undefined'&&LS[hs.id]?'<button data-h="learn">Impara</button>':'')}}
@@ -700,6 +718,7 @@ function openSection(id){UI.sec=id;const back=`<button class="back" data-act="se
   ${R('errHi','Evidenzia gli errori','Dopo la verifica, colora di rosso le cifre sbagliate.')}
   ${R('okHi','Evidenzia i valori corretti','Dopo la verifica, colora di verde le cifre giuste.')}
   ${R('conflicts','Mostra i doppioni','Colora subito le cifre ripetute nella stessa riga, colonna o riquadro.')}
+  ${R('autoFin','Completamento automatico','Quando restano al massimo 9 caselle ovvie e non ci sono errori, compare in basso il pulsante che le riempie da solo.')}
   ${R('counts','Mostra contatore','Sotto ogni tasto, quante volte manca ancora la cifra.')}
   ${R('timer','Mostra il cronometro','Il tempo viene comunque registrato (tranne in relax).')}`;
   if(id==='note')h=`<h2>Note</h2>
@@ -741,7 +760,7 @@ function openSection(id){UI.sec=id;const back=`<button class="back" data-act="se
   ${O('digitSize','Dimensione dei numeri','Grandezza delle cifre e delle note nella griglia.',[['S','Piccoli'],['M','Medi'],['L','Grandi']])}
   ${R('anim','Animazioni','Onda quando completi riga, colonna o riquadro. Spegnile sugli schermi E-Ink.')}
   ${R('hideDone','Sbiadisci numeri completati','Quando una cifra è stata messa 9 volte, il tasto quasi sparisce.')}`;
-  if(id==='help')h=`<h2>Istruzioni</h2><ul class="tips"><li><b>Col pennino</b> (Modalità pennino attiva, senza bisogno di «Note: sì»): scrivi la cifra nella casella. Resta in attesa qualche secondo: uno scarabocchio la annulla. Su una cifra già confermata, uno scarabocchio la cancella. Tocca un punto della casella per mettere o togliere la nota in quella posizione.</li><li><b>Col dito</b>: tocca una casella e poi un numero. I tasti evidenziati mostrano cosa c'è nella casella (in modalità note, tutte le note): toccane uno evidenziato per toglierlo.</li><li><b>Due dita</b>: avvicinale o allontanale per lo zoom, trascinale per spostare la griglia. Con la griglia ingrandita e «Note: sì», tocca il punto della casella per la nota.</li><li><b>Aiuto</b> prima ti dice la tecnica e dove guardare, poi la mostra, poi la applica. Con «Impara» apri la lezione su quella tecnica.</li><li><b>Errori</b>: puoi farne al massimo 3. Al 4° il sudoku non è più valido: puoi finirlo, ma non conta tra i risolti (e la sfida del giorno interrompe la serie). Anche gli errori che ti segnala l'aiuto contano. In relax il limite vale lo stesso, ma lo vedi solo alla fine.</li><li><b>Pennino</b>: se la lettura è incerta, sopra la casella compaiono le cifre alternative: toccane una per correggere, e l'app impara la tua scrittura.</li><li>Da tastiera: cifre, frecce, <b>N</b> note, <b>H</b> aiuto, <b>Backspace</b> cancella, <b>Ctrl+Z</b> annulla, <b>Ctrl+Y</b> ripeti.</li></ul>`;
+  if(id==='help')h=`<h2>Istruzioni</h2><ul class="tips"><li><b>Col pennino</b> (Modalità pennino attiva, senza bisogno di «Note: sì»): scrivi la cifra nella casella. Resta in attesa qualche secondo: uno scarabocchio la annulla. Su una cifra già confermata, uno scarabocchio la cancella. Tocca un punto della casella per mettere o togliere la nota in quella posizione.</li><li><b>Col dito</b>: tocca una casella e poi un numero. I tasti evidenziati mostrano cosa c'è nella casella (in modalità note, tutte le note): toccane uno evidenziato per toglierlo.</li><li><b>Due dita</b>: avvicinale o allontanale per lo zoom, trascinale per spostare la griglia. Con la griglia ingrandita e «Note: sì», tocca il punto della casella per la nota.</li><li><b>Aiuto</b> prima ti dice la tecnica e dove guardare, poi la mostra, poi la applica. Con «Impara» apri la lezione su quella tecnica.</li><li><b>Completamento automatico</b>: quando restano al massimo 9 caselle ovvie e non ci sono errori, in basso compare il pulsante che finisce il sudoku per te. Vale come risolto normalmente.</li><li><b>Errori</b>: puoi farne al massimo 3. Al 4° il sudoku non è più valido: puoi finirlo, ma non conta tra i risolti (e la sfida del giorno interrompe la serie). Anche gli errori che ti segnala l'aiuto contano. In relax il limite vale lo stesso, ma lo vedi solo alla fine.</li><li><b>Pennino</b>: se la lettura è incerta, sopra la casella compaiono le cifre alternative: toccane una per correggere, e l'app impara la tua scrittura.</li><li>Da tastiera: cifre, frecce, <b>N</b> note, <b>H</b> aiuto, <b>Backspace</b> cancella, <b>Ctrl+Z</b> annulla, <b>Ctrl+Y</b> ripeti.</li></ul>`;
   const sc=$('#sh').scrollTop,same=!$('#ov').hidden&&$('#sh').dataset.cur===id;openSheet((id==='look'?'':back)+h);UI.sec=id;$('#sh').dataset.cur=id;if(same)$('#sh').scrollTop=sc}
 function showWin(rec,first){const L=LV[S.li],inv=S.inv;openSheet(`<div class="medal"${inv?' style="background:var(--err)"':''}><svg class="i" viewBox="0 0 24 24">${inv?'<path d="M7 7l10 10M17 7 7 17"/>':'<path d="M5 12.5l4.5 4.5L19 7.5"/>'}</svg></div><h2>${inv?'Completato, ma non valido':'Risolto'}</h2><p class="mut">${L.n}${S.daily?' · sfida del giorno':''}${S.relax?' · relax':''}</p>
   ${inv?`<p>Hai superato i ${MAXERR} errori (ne hai fatti ${S.mist}), quindi questo sudoku non conta tra i risolti.${S.daily?' La serie di giorni della sfida si interrompe.':''}</p>`:''}
@@ -1129,7 +1148,7 @@ pad.addEventListener('pointercancel',()=>clearTimeout(lt));
 pad.addEventListener('contextmenu',e=>e.preventDefault());
 pad.addEventListener('click',e=>{if(e.detail===0){const b=e.target.closest('button');b&&padTap(+b.dataset.d)}});
 $('#alt').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-alt]');if(b){e.preventDefault();e.stopPropagation();pickAlt(+b.dataset.alt)}});
-$('#tUndo').onclick=undo;$('#tNotes').onclick=toggleNotes;$('#tAuto').onclick=autoNotes;$('#tHint').onclick=openHint;$('#tCheck').onclick=manualVerify;
+$('#tUndo').onclick=undo;$('#tNotes').onclick=toggleNotes;$('#tAuto').onclick=autoNotes;$('#tHint').onclick=openHint;$('#tCheck').onclick=manualVerify;$('#bFin').onclick=autoFinish;
 $('#hB').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.h;if(a==='more')openHint();else if(a==='apply')applyHint();else if(a==='close'){UI.hint=null;render()}else if(a==='learn')openLesson(UI.hint.s.id)});
 $('#timer').onclick=()=>{if(!S||S.done||UI.gen)return;UI.paused=!UI.paused;UI.userPause=UI.paused;render()};
 $('#bResume').onclick=()=>{UI.paused=false;UI.userPause=false;render()};
@@ -1164,7 +1183,7 @@ addEventListener('keydown',e=>{
 addEventListener('popstate',()=>{if(skipPop){skipPop=false;return}if(!$('#ov').hidden){closeSheet(true);if(UI.home)homeInfo()}else if(UI.hint){UI.hint=null;render()}else if(!UI.home)showHome(true)});
 addEventListener('pagehide',()=>{cp();persist()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cp();persist();if(S&&!S.done){UI.paused=true;render()}}});
-setInterval(()=>{if(S&&!S.done&&!UI.paused&&!UI.gen&&!UI.home&&!document.hidden&&!S.relax){S.time++;$('#tm').textContent=fmt(S.time);if(S.time%5===0)persist()}},1000);
+setInterval(()=>{if(S&&!S.done&&!UI.paused&&!UI.gen&&!UI.fin&&!UI.home&&!document.hidden&&!S.relax){S.time++;$('#tm').textContent=fmt(S.time);if(S.time%5===0)persist()}},1000);
 
 const saved=load('nove.game');
 if(saved&&saved.p&&saved.sol&&!saved.done){S=saved;S.hist=S.hist||[];S.fut=[]}
