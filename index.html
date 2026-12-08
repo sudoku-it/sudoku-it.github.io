@@ -609,18 +609,18 @@ function applyHint(){const s=UI.hint.s;snap();
   if(s.i!=null)UI.sel=s.i;UI.hint=null;after()}
 
 // Completamento automatico: nessun errore e si finisce con soli singoli nudi (una sola cifra possibile).
-// Fino a 9 vuote basta questo; fino a 20 serve anche che bastino 3 giri. Senza limiti, quasi tutti i Facili si completerebbero già all'inizio.
-const FINMAX=20,FINANY=9,FINROUNDS=3;
+// Caselle vuote al massimo, per livello: Facile 9, Medio 15, da Difficile in su nessun limite.
+const FINMAX=[9,15,81,81,81];
 function finSteps(){if(!set.autoFin||!canPlay()||UI.pend)return null;
-  let k=0;for(let i=0;i<81;i++){if(!S.g[i]){if(++k>FINMAX)return null}else if(S.g[i]!==S.sol[i])return null}
+  let k=0;for(let i=0;i<81;i++){if(!S.g[i]){if(++k>FINMAX[S.li])return null}else if(S.g[i]!==S.sol[i])return null}
   if(!k)return null;const g=S.g.slice(),o=[];
-  for(let n=1;o.length<k;n++){if(k>FINANY&&n>FINROUNDS)return null;
+  while(o.length<k){
     const c=initC(g),q=[];for(let i=0;i<81;i++)if(pc(c[i])===1)q.push(i);if(!q.length)return null;q.forEach(i=>{g[i]=S.sol[i];o.push(i)})}
   return o}
-function autoFinish(){cp();const o=finSteps();if(!o)return;const G=S;snap();UI.fin=true;UI.sel=-1;UI.lock=0;UI.hl=0;UI.hint=null;
+function autoFinish(){cp();const o=finSteps();if(!o)return;const G=S,ms=Math.min(160,3000/o.length);snap();UI.fin=true;UI.sel=-1;UI.lock=0;UI.hl=0;UI.hint=null;
   const step=()=>{if(S!==G){UI.fin=false;render();return}
     const i=o.shift();placeAt(i,S.sol[i],true);
-    if(o.length){UI.flash=set.anim?new Map([[i,0]]):null;persist();render();setTimeout(step,set.anim?160:0)}
+    if(o.length){UI.flash=set.anim?new Map([[i,0]]):null;persist();render();setTimeout(step,set.anim?ms:0)}
     else{UI.fin=false;after()}};
   step()}
 
