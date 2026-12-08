@@ -195,6 +195,10 @@ html,body{overscroll-behavior:none}
 .ltools button{min-height:44px;padding:0 18px;border-radius:22px;background:var(--btn);font-weight:600;font-size:14.5px;box-shadow:inset 0 0 0 1.5px var(--you)}
 .ltools button:disabled{opacity:.45}.ltools .pri{background:var(--you);color:var(--bg);box-shadow:none}
 .lmsg{border-radius:14px;padding:12px 14px;margin:10px auto 0;font-size:15px;background:var(--btn);width:min(100%,440px)}
+.sh h2.exh{font-size:21px}
+.lmsg.look b.lk{color:var(--hint)}
+.mc u{position:absolute;inset:0;pointer-events:none;border:0 solid var(--hint)}.mc u.t{border-top-width:3px}.mc u.r{border-right-width:3px}.mc u.b{border-bottom-width:3px}.mc u.l{border-left-width:3px}
+.mb.foc .mc:not(.ha):not(.same):not(.hk):not(.sel){color:color-mix(in srgb,var(--ink) 62%,var(--cell))}
 .lmsg.look{border-left:4px solid var(--hint);background:var(--hintBg)}
 .lmsg.m-ok{background:var(--okBg)}.lmsg.m-err{background:var(--errBg)}.lmsg.m-info{background:var(--hintBg)}
 .lnav{display:flex;align-items:center;justify-content:space-between;gap:10px}.lnav .sec{width:auto;flex:1;margin:0}.lnav .sec:disabled{opacity:.4}.lnav span{color:var(--mut);font-size:14px;white-space:nowrap}
@@ -604,12 +608,14 @@ function applyHint(){const s=UI.hint.s;snap();
     s.key.forEach(i=>{if(!S.g[i]&&!S.n[i])S.n[i]=s.cand?s.cand[i]:c0[i]})}
   if(s.i!=null)UI.sel=s.i;UI.hint=null;after()}
 
-// Completamento automatico: al massimo 9 caselle vuote, nessun errore, e si finisce con soli singoli nudi
-const FINMAX=9;
+// Completamento automatico: nessun errore e si finisce con soli singoli nudi (una sola cifra possibile).
+// Fino a 9 vuote basta questo; fino a 20 serve anche che bastino 3 giri. Senza limiti, quasi tutti i Facili si completerebbero già all'inizio.
+const FINMAX=20,FINANY=9,FINROUNDS=3;
 function finSteps(){if(!set.autoFin||!canPlay()||UI.pend)return null;
   let k=0;for(let i=0;i<81;i++){if(!S.g[i]){if(++k>FINMAX)return null}else if(S.g[i]!==S.sol[i])return null}
   if(!k)return null;const g=S.g.slice(),o=[];
-  while(o.length<k){const c=initC(g),i=c.findIndex(m=>pc(m)===1);if(i<0)return null;g[i]=S.sol[i];o.push(i)}
+  for(let n=1;o.length<k;n++){if(k>FINANY&&n>FINROUNDS)return null;
+    const c=initC(g),q=[];for(let i=0;i<81;i++)if(pc(c[i])===1)q.push(i);if(!q.length)return null;q.forEach(i=>{g[i]=S.sol[i];o.push(i)})}
   return o}
 function autoFinish(){cp();const o=finSteps();if(!o)return;const G=S;snap();UI.fin=true;UI.sel=-1;UI.lock=0;UI.hl=0;UI.hint=null;
   const step=()=>{if(S!==G){UI.fin=false;render();return}
@@ -721,7 +727,7 @@ function openSection(id){UI.sec=id;const back=`<button class="back" data-act="se
   ${R('errHi','Evidenzia gli errori','Dopo la verifica, colora di rosso le cifre sbagliate.')}
   ${R('okHi','Evidenzia i valori corretti','Dopo la verifica, colora di verde le cifre giuste.')}
   ${R('conflicts','Mostra i doppioni','Colora subito le cifre ripetute nella stessa riga, colonna o riquadro.')}
-  ${R('autoFin','Completamento automatico','Quando restano al massimo 9 caselle ovvie e non ci sono errori, compare in basso il pulsante che le riempie da solo.')}
+  ${R('autoFin','Completamento automatico','Quando restano solo caselle ovvie e non ci sono errori, compare in basso il pulsante che le riempie da solo.')}
   ${R('counts','Mostra contatore','Sotto ogni tasto, quante volte manca ancora la cifra.')}
   ${R('timer','Mostra il cronometro','Il tempo viene comunque registrato (tranne in relax).')}`;
   if(id==='note')h=`<h2>Note</h2>
@@ -763,7 +769,7 @@ function openSection(id){UI.sec=id;const back=`<button class="back" data-act="se
   ${O('digitSize','Dimensione dei numeri','Grandezza delle cifre e delle note nella griglia.',[['S','Piccoli'],['M','Medi'],['L','Grandi']])}
   ${R('anim','Animazioni','Onda quando completi riga, colonna o riquadro. Spegnile sugli schermi E-Ink.')}
   ${R('hideDone','Sbiadisci numeri completati','Quando una cifra è stata messa 9 volte, il tasto quasi sparisce.')}`;
-  if(id==='help')h=`<h2>Istruzioni</h2><ul class="tips"><li><b>Col pennino</b> (Modalità pennino attiva, senza bisogno di «Note: sì»): scrivi la cifra nella casella. Resta in attesa qualche secondo: uno scarabocchio la annulla. Su una cifra già confermata, uno scarabocchio la cancella. Tocca un punto della casella per mettere o togliere la nota in quella posizione.</li><li><b>Col dito</b>: tocca una casella e poi un numero. I tasti evidenziati mostrano cosa c'è nella casella (in modalità note, tutte le note): toccane uno evidenziato per toglierlo.</li><li><b>Due dita</b>: avvicinale o allontanale per lo zoom, trascinale per spostare la griglia. Con la griglia ingrandita e «Note: sì», tocca il punto della casella per la nota.</li><li><b>Aiuto</b> prima ti dice la tecnica e dove guardare, poi la mostra, poi la applica. Con «Impara» apri la lezione su quella tecnica.</li><li><b>Completamento automatico</b>: quando restano al massimo 9 caselle ovvie e non ci sono errori, in basso compare il pulsante che finisce il sudoku per te. Vale come risolto normalmente.</li><li><b>Errori</b>: puoi farne al massimo 3. Al 4° il sudoku non è più valido: puoi finirlo, ma non conta tra i risolti (e la sfida del giorno interrompe la serie). Anche gli errori che ti segnala l'aiuto contano. In relax il limite vale lo stesso, ma lo vedi solo alla fine.</li><li><b>Pennino</b>: se la lettura è incerta, sopra la casella compaiono le cifre alternative: toccane una per correggere, e l'app impara la tua scrittura.</li><li>Da tastiera: cifre, frecce, <b>N</b> note, <b>H</b> aiuto, <b>Backspace</b> cancella, <b>Ctrl+Z</b> annulla, <b>Ctrl+Y</b> ripeti.</li></ul>`;
+  if(id==='help')h=`<h2>Istruzioni</h2><ul class="tips"><li><b>Col pennino</b> (Modalità pennino attiva, senza bisogno di «Note: sì»): scrivi la cifra nella casella. Resta in attesa qualche secondo: uno scarabocchio la annulla. Su una cifra già confermata, uno scarabocchio la cancella. Tocca un punto della casella per mettere o togliere la nota in quella posizione.</li><li><b>Col dito</b>: tocca una casella e poi un numero. I tasti evidenziati mostrano cosa c'è nella casella (in modalità note, tutte le note): toccane uno evidenziato per toglierlo.</li><li><b>Due dita</b>: avvicinale o allontanale per lo zoom, trascinale per spostare la griglia. Con la griglia ingrandita e «Note: sì», tocca il punto della casella per la nota.</li><li><b>Aiuto</b> prima ti dice la tecnica e dove guardare, poi la mostra, poi la applica. Con «Impara» apri la lezione su quella tecnica.</li><li><b>Completamento automatico</b>: quando restano solo caselle ovvie e non ci sono errori, in basso compare il pulsante che finisce il sudoku per te. Vale come risolto normalmente.</li><li><b>Errori</b>: puoi farne al massimo 3. Al 4° il sudoku non è più valido: puoi finirlo, ma non conta tra i risolti (e la sfida del giorno interrompe la serie). Anche gli errori che ti segnala l'aiuto contano. In relax il limite vale lo stesso, ma lo vedi solo alla fine.</li><li><b>Pennino</b>: se la lettura è incerta, sopra la casella compaiono le cifre alternative: toccane una per correggere, e l'app impara la tua scrittura.</li><li>Da tastiera: cifre, frecce, <b>N</b> note, <b>H</b> aiuto, <b>Backspace</b> cancella, <b>Ctrl+Z</b> annulla, <b>Ctrl+Y</b> ripeti.</li></ul>`;
   const sc=$('#sh').scrollTop,same=!$('#ov').hidden&&$('#sh').dataset.cur===id;openSheet((id==='look'?'':back)+h);UI.sec=id;$('#sh').dataset.cur=id;if(same)$('#sh').scrollTop=sc}
 function showWin(rec,first){const L=LV[S.li],inv=S.inv;openSheet(`<div class="medal"${inv?' style="background:var(--err)"':''}><svg class="i" viewBox="0 0 24 24">${inv?'<path d="M7 7l10 10M17 7 7 17"/>':'<path d="M5 12.5l4.5 4.5L19 7.5"/>'}</svg></div><h2>${inv?'Completato, ma non valido':'Risolto'}</h2><p class="mut">${L.n}${S.daily?' · sfida del giorno':''}${S.relax?' · relax':''}</p>
   ${inv?`<p>Hai superato i ${MAXERR} errori (ne hai fatti ${S.mist}), quindi questo sudoku non conta tra i risolti.${S.daily?' La serie di giorni della sfida si interrompe.':''}</p>`:''}
@@ -893,7 +899,7 @@ function exMake(id,idx,plain){const e=BANK[id][idx],p=[...e.slice(0,81)].map(ch=
 const exMode=X=>X.s.i!=null?'place':'elim';
 
 function miniB(X,o){o=o||{};const ar=new Set(o.area||[]),ky=new Set(o.key||[]),xs=new Map();(o.el||[]).forEach(([i,d])=>xs.set(i,(xs.get(i)||0)|B(d)));
-  let h='<div class="mb">';
+  let h=`<div class="mb${o.foc?' foc':''}">`;
   for(let i=0;i<81;i++){const r=RI[i],cc=CI[i],v=X.g[i];let cl='mc',inner='';
     if(cc%3===2&&cc<8)cl+=' r3';if(r%3===2&&r<8)cl+=' b3';if(ar.has(i))cl+=' ha';if(o.d&&v===o.d)cl+=' same';if(i===X.sel)cl+=' sel';if(ky.has(i))cl+=' hk';
     if(v){inner=v;cl+=X.p[i]?' g':' s'}
@@ -901,6 +907,8 @@ function miniB(X,o){o=o||{};const ar=new Set(o.area||[]),ky=new Set(o.key||[]),x
     else if(X.guess&&X.guess.i===i){inner=X.guess.v;cl+=' e'}
     else if(X.showC||o.cand){const m=X.c[i],mk=X.marks.get(i)||0,x=xs.get(i)||0;
       if(m){inner='<span class="mn">';for(let d=1;d<=9;d++){const b=B(d);inner+=m&b?`<i class="${x&b?'del':mk&b?'mx':o.d===d?'on':''}">${d}</i>`:'<i></i>'}inner+='</span>'}}
+    // contorno della zona da osservare
+    if(o.foc&&ar.has(i))inner+=`<u class="${r<1||!ar.has(i-9)?'t':''} ${cc>7||!ar.has(i+1)?'r':''} ${r>7||!ar.has(i+9)?'b':''} ${cc<1||!ar.has(i-1)?'l':''}"></u>`;
     h+=`<button class="${cl}" data-mi="${i}" aria-label="Riga ${r+1}, colonna ${cc+1}">${inner}</button>`}
   return h+'</div>'}
 
@@ -937,7 +945,7 @@ function lessonView(top){const{id,X,st:k}=UI.lx,T=LS[id],L=lrn(id),s=X.s;let b,c
 function exGuide(s){const u=UNITS.indexOf(s.area),d=s.el?s.el[0][1]:s.v,U=u>=0?`<b>${uname(u)}</b>`:'',v=`<b>${il(d)}</b>`;
   switch(s.id){
     case'fh':return{area:s.area,t:`Osserva ${U}: c'è una sola casella vuota. Quale cifra manca?`};
-    case'hs':return{area:s.area,d,t:`Osserva ${U}. Dove può andare ${v}? Ogni ${d} evidenziato nella griglia esclude la sua riga, la sua colonna e il suo riquadro: resta una sola casella.`};
+    case'hs':return{area:s.area,d,t:`Osserva ${U}. Dove può andare ${v}? Ogni ${d} evidenziato esclude la sua riga, colonna e riquadro: resta una sola casella.`};
     case'ns':return{area:s.area,key:[s.i],t:'Osserva la <b>casella contornata</b>. Controlla la sua riga, la sua colonna e il suo riquadro: quale cifra, da 1 a 9, non c\'è ancora?'};
     case'pt':{const b=18+BI[s.key[0]];return{area:UNITS[b],d,t:`Osserva <b>${uname(b)}</b>: dove può andare ${v}? Quelle caselle sono tutte in fila. Segui la fila fuori dal riquadro: da dove puoi togliere ${v}?`}}
     case'cl':{const l=UNITS.findIndex((x,k)=>k<18&&s.key.every(i=>x.includes(i)));return{area:UNITS[l],d,t:`Osserva <b>${uname(l)}</b>: dove può andare ${v}? Quelle caselle sono tutte nello stesso riquadro. Da quali altre caselle del riquadro puoi togliere ${v}?`}}
@@ -949,8 +957,8 @@ function exGuide(s){const u=UNITS.indexOf(s.area),d=s.el?s.el[0][1]:s.v,U=u>=0?`
       return{area:s.area,d,t:`Osserva ${v} nelle <b>${n} ${A} colorate</b>: sta solo in ${n} ${Z}. Da dove puoi toglierlo, in quelle ${Z}?`}}
     case'sk':{const rw=RI[s.area[0]]===RI[s.area[1]];return{area:s.area,d,t:`Osserva ${v} nelle <b>due ${rw?'righe':'colonne'} colorate</b>: ha due posizioni in ognuna. Due sono allineate (la base), le altre due sono le cime: quali caselle vedono entrambe le cime?`}}
     case'kt':return{area:s.area,d,t:`Osserva ${v} nella <b>riga e nella colonna colorate</b>: ha due posizioni in ognuna. Due si incontrano nello stesso riquadro, le altre due sono le estremità: quale casella vede entrambe le estremità?`};
-    case'xy':return{area:PEERS[s.key[0]],key:[s.key[0]],t:'Osserva la <b>casella contornata</b>: è il perno. Tra le caselle colorate cerca due ali con due candidati: ognuna ha una cifra diversa del perno, più una cifra uguale in entrambe. Quella si toglie dove le due ali si vedono.'};
-    case'xyz':return{area:PEERS[s.key[0]],key:[s.key[0]],t:'Osserva la <b>casella contornata</b>: è il perno, con tre candidati. Tra le caselle colorate cerca due ali con due candidati, presi dai suoi. La cifra comune si toglie dalle caselle che vedono perno e ali.'}}
+    case'xy':return{area:[...PEERS[s.key[0]],s.key[0]],key:[s.key[0]],t:'Osserva la <b>casella contornata</b>: è il perno. Tra le caselle colorate cerca due ali con due candidati: ognuna ha una cifra diversa del perno, più una cifra uguale in entrambe. Quella si toglie dove le due ali si vedono.'};
+    case'xyz':return{area:[...PEERS[s.key[0]],s.key[0]],key:[s.key[0]],t:'Osserva la <b>casella contornata</b>: è il perno, con tre candidati. Tra le caselle colorate cerca due ali con due candidati, presi dai suoi. La cifra comune si toglie dalle caselle che vedono perno e ali.'}}
   return{area:s.area,t:s.short}}
 function newEx(id){const n=BANK[id].length;let idx=Math.random()*n|0;if(UI.ex&&UI.ex.X&&UI.ex.X.id===id&&idx===UI.ex.X.idx)idx=(idx+1)%n;return exMake(id,idx)}
 function startEx(id){UI.lx=null;UI.ex={X:newEx(id),rev:null};exView(true)}
@@ -960,18 +968,16 @@ function revPick(){const ks=TECH.filter(k=>lrn(k).done),now=Date.now();
 function startRev(){UI.lx=null;const R={i:0,n:10,ok:0,res:[]};UI.ex={X:newEx(revPick()),rev:R};exView(true)}
 function exView(top){const E=UI.ex,X=E.X,s=X.s,T=LS[X.id],R=E.rev,place=exMode(X)==='place';
   const o={};if(X.solved){const w=X.win||s;o.area=w.area;o.key=w.i!=null?[w.i]:w.key;if(w.el)o.el=w.el;else o.place={i:w.i,v:w.v}}
-  // Nelle lezioni la guida c'è da subito; nel ripasso solo chiedendo un indizio
-  if(!R&&X.stage<1)X.stage=1;
+  // La guida c'è da subito, sia nelle lezioni sia nel ripasso
+  if(X.stage<1)X.stage=1;
   const G=!X.solved&&X.stage>=1?exGuide(s):null;
-  if(G){o.area=G.area;o.key=G.key;o.d=G.d;if(X.stage>=2)o.key=s.i!=null?[s.i]:s.key}
-  const title=R?`Ripasso · ${R.i+1} di ${R.n}`:T.n;
-  const ask=R?(place?'Trova la prossima mossa: una cifra da inserire.':'Trova la prossima mossa: i candidati da eliminare.'):(place?`Trova una cifra da inserire con questa tecnica.`:`Trova la mossa ed elimina i candidati che esclude.`);
-  const how=place?'Tocca la casella, poi la cifra.':'Tocca una casella, poi le cifre da togliere, poi «Controlla».';
-  let h=(R?BACK('home','Esci dal ripasso'):BACK('les:'+X.id,T.n))+`<h2>${title}</h2><p class="mut" style="margin-bottom:0">${G?'':ask+' '}<span style="opacity:.8">${how}</span></p>`;
-  if(G)h+=`<div class="lmsg look">${G.t}</div>`;
-  if(R&&X.solved)h+=`<p style="margin:6px 0 0">Tecnica: <b>${LS[(X.win||s).id].n}</b></p>`;
+  if(G){o.foc=1;o.area=G.area;o.key=G.key;o.d=G.d;if(X.stage>=2)o.key=s.i!=null?[s.i]:s.key}
+  const how=place?'Tocca la casella, poi la cifra.':'Tocca casella e cifre da togliere, poi «Controlla».';
+  let h=(R?BACK('home',`Ripasso ${R.i+1} di ${R.n} · Esci`):BACK('les:'+X.id,T.n))+`<h2 class="exh">Esercizio: ${T.n}</h2>`;
+  if(G)h+=`<div class="lmsg look"><b class="lk">Guarda qui:</b> ${G.t[0].toLowerCase()+G.t.slice(1)}</div>`;
+  if(R&&X.solved&&X.win&&X.win.id!==X.id)h+=`<p style="margin:6px 0 0">Hai usato: <b>${LS[X.win.id].n}</b></p>`;
   h+=miniB(X,o);
-  if(!X.solved)h+=`<div class="mpad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-md="${d}">${d}</button>`).join('')}</div>`;
+  if(!X.solved)h+=`<p class="mut" style="text-align:center;margin:4px 0 0;font-size:14px">${how}</p><div class="mpad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-md="${d}">${d}</button>`).join('')}</div>`;
   if(X.msg)h+=`<div class="lmsg m-${X.mc}">${X.msg}</div>`;
   h+='<div class="ltools">';
   if(!X.solved){if(!place)h+='<button class="pri" data-l="check">Controlla</button>';
