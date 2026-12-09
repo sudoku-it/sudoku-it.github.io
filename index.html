@@ -609,8 +609,8 @@ function applyHint(){const s=UI.hint.s;snap();
   if(s.i!=null)UI.sel=s.i;UI.hint=null;after()}
 
 // Completamento automatico: nessun errore e si finisce con soli singoli nudi (una sola cifra possibile).
-// Caselle vuote al massimo, per livello: Facile 9, Medio 15, da Difficile in su nessun limite.
-const FINMAX=[9,15,81,81,81];
+// Caselle vuote al massimo, per livello: Facile 9, Medio 15, da Difficile in su 25.
+const FINMAX=[9,15,25,25,25];
 function finSteps(){if(!set.autoFin||!canPlay()||UI.pend)return null;
   let k=0;for(let i=0;i<81;i++){if(!S.g[i]){if(++k>FINMAX[S.li])return null}else if(S.g[i]!==S.sol[i])return null}
   if(!k)return null;const g=S.g.slice(),o=[];
