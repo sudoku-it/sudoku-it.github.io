@@ -191,6 +191,9 @@ html,body{overscroll-behavior:none}
 .mn i.mx,.mn i.del{color:var(--err);text-decoration:line-through;font-weight:700}.mn i.del{background:var(--errBg);border-radius:3px}
 .mpad{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;width:min(100%,440px);margin:8px auto 0}
 .mpad button{height:48px;border-radius:10px;background:var(--btn);font:400 21px Lexend,sans-serif;color:var(--you);box-shadow:inset 0 0 0 1.5px var(--you);touch-action:manipulation}
+.mpad button.no{opacity:.25}.mpad button.cand{background:var(--same);font-weight:600}
+.mpad button.cut{background:var(--btn);color:var(--err,#c62828);box-shadow:inset 0 0 0 2px var(--err,#c62828);text-decoration:line-through;font-weight:600}
+.mc.sel{box-shadow:inset 0 0 0 3px var(--you)!important}
 .ltools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0 0}
 .ltools button{min-height:44px;padding:0 18px;border-radius:22px;background:var(--btn);font-weight:600;font-size:14.5px;box-shadow:inset 0 0 0 1.5px var(--you)}
 .ltools button:disabled{opacity:.45}.ltools .pri{background:var(--you);color:var(--bg);box-shadow:none}
@@ -972,12 +975,12 @@ function exView(top){const E=UI.ex,X=E.X,s=X.s,T=LS[X.id],R=E.rev,place=exMode(X
   if(X.stage<1)X.stage=1;
   const G=!X.solved&&X.stage>=1?exGuide(s):null;
   if(G){o.foc=1;o.area=G.area;o.key=G.key;o.d=G.d;if(X.stage>=2)o.key=s.i!=null?[s.i]:s.key}
-  const how=place?'Tocca la casella, poi la cifra.':'Tocca casella e cifre da togliere, poi «Controlla».';
+  const how=place?'Tocca la casella, poi la cifra.':(X.sel<0?'Tocca una casella, poi sul tastierino le cifre da togliere.':'Tocca sul tastierino le cifre da togliere (di nuovo per rimetterle), poi «Controlla».');
   let h=(R?BACK('home',`Ripasso ${R.i+1} di ${R.n} · Esci`):BACK('les:'+X.id,T.n))+`<h2 class="exh">Esercizio: ${T.n}</h2>`;
   if(G)h+=`<div class="lmsg look"><b class="lk">Guarda qui:</b> ${G.t[0].toLowerCase()+G.t.slice(1)}</div>`;
   if(R&&X.solved&&X.win&&X.win.id!==X.id)h+=`<p style="margin:6px 0 0">Hai usato: <b>${LS[X.win.id].n}</b></p>`;
   h+=miniB(X,o);
-  if(!X.solved)h+=`<p class="mut" style="text-align:center;margin:4px 0 0;font-size:14px">${how}</p><div class="mpad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-md="${d}">${d}</button>`).join('')}</div>`;
+  if(!X.solved)h+=`<p class="mut" style="text-align:center;margin:4px 0 0;font-size:14px">${how}</p><div class="mpad">${[1,2,3,4,5,6,7,8,9].map(d=>{let c='';if(!place&&X.sel>=0&&!X.g[X.sel]){const m=X.marks.get(X.sel)||0;c=!(X.c[X.sel]&B(d))?'no':m&B(d)?'cut':'cand'}return`<button data-md="${d}" class="${c}">${d}</button>`}).join('')}</div>`;
   if(X.msg)h+=`<div class="lmsg m-${X.mc}">${X.msg}</div>`;
   h+='<div class="ltools">';
   if(!X.solved){if(!place)h+='<button class="pri" data-l="check">Controlla</button>';
