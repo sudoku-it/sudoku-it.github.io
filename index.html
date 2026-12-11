@@ -99,7 +99,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .tools{width:var(--bw);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}.tools button[hidden]{display:none}
 .tools button{display:grid;justify-items:center;align-content:center;gap:3px;border-radius:12px;font-size:12.5px;color:var(--mut);min-height:58px;position:relative}
 .tools button:hover{background:var(--btn)}
-.tools button.on{color:var(--you);background:var(--peer)}
+.tools button.on{color:var(--bg);background:var(--you);font-weight:600}.tools button.on small{color:var(--bg)}
 .tools button small{font-size:12.5px;white-space:nowrap}
 #pad{width:var(--bw);display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
 #pad button{height:clamp(56px,8.4vh,70px);border-radius:12px;background:var(--btn);font:400 clamp(24px,calc(var(--bw)/16),32px)/1 Lexend,sans-serif;color:var(--you);display:grid;place-items:center;align-content:center;gap:3px;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:background .12s,opacity .2s}
@@ -574,7 +574,8 @@ function input(d){cp();
   if(UI.notes){if(S.g[i]){if(S.g[i]!==d)return;snap();S.g[i]=0}else if(!toggleNote(i,d))return}
   else if(S.g[i]===d){snap();S.g[i]=0}
   else{snap();placeAt(i,d,false)}
-  UI.hint=null;after()}
+  // l'ultima cifra usata resta evidenziata nella griglia
+  UI.hl=d;UI.hint=null;after()}
 function after(){persist();render();checkWin()}
 function erase(){cp();if(!canPlay())return;const i=UI.sel;if(i<0||S.p[i]||(!S.g[i]&&!S.n[i]))return;snap();S.g[i]=0;S.n[i]=0;UI.hint=null;after()}
 function restore(h){S.g=h.g;S.n=h.n;if(h.ver)S.ver=h.ver}
@@ -582,7 +583,7 @@ function undo(){cp();if(!canPlay()||!S.hist.length)return;S.fut.push({g:S.g.slic
 function redo(){cp();if(!canPlay()||!S.fut||!S.fut.length)return;S.hist.push({g:S.g.slice(),n:S.n.slice(),ver:S.ver.slice(),mist:S.mist});restore(S.fut.pop());UI.hint=null;persist();render();checkWin()}
 function autoNotes(){cp();if(!canPlay())return;if(set.autoAll){toast('Le note sono già automatiche');return}snap();const c=initC(S.g);for(let i=0;i<81;i++)if(!S.g[i])S.n[i]=c[i];UI.hint=null;persist();render();toast('Note compilate con tutti i candidati')}
 function toggleNotes(){UI.notes=!UI.notes;render()}
-function tapCell(i){cp();if(!S||UI.gen)return;UI.hl=0;if(UI.paused){UI.paused=false}UI.sel=i;if(UI.lock&&!S.p[i]&&!S.done){input(UI.lock);return}render()}
+function tapCell(i){cp();if(!S||UI.gen)return;if(S.g[i])UI.hl=0;if(UI.paused){UI.paused=false}UI.sel=i;if(UI.lock&&!S.p[i]&&!S.done){input(UI.lock);return}render()}
 function padTap(d){cp();if(!canPlay())return;
   if(UI.lock){UI.lock=UI.lock===d?0:d;render();return}
   if(UI.sel<0||S.p[UI.sel]){UI.hl=UI.hl===d?0:d;render();return}
