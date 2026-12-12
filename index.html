@@ -208,6 +208,11 @@ html,body{overscroll-behavior:none}
 .lcap{min-height:3em;margin:6px 0 12px}
 .lback{position:sticky;bottom:-8px;z-index:2;box-shadow:0 3px 14px rgba(0,0,0,.28)}
 .okm{color:var(--ok);font-weight:600}
+.mc .gh{font-style:italic;font-weight:600;color:var(--ok)}.mc.ghc{background:var(--okBg);box-shadow:inset 0 0 0 2px var(--ok)}
+.mc .tg{position:absolute;left:0;top:0;z-index:1;min-width:1.25em;padding:1px 2px;border-radius:0 0 5px 0;background:var(--hint);color:#fff;font:700 min(2.6vw,11px)/1.1 Lexend,sans-serif;pointer-events:none}
+.mc .tg.q3{left:auto;right:0;border-radius:0 0 0 5px}.mc .tg.q7{top:auto;bottom:0;border-radius:0 5px 0 0}.mc .tg.q9{top:auto;left:auto;bottom:0;right:0;border-radius:5px 0 0 0}
+.idea{border-left:4px solid var(--ok);background:var(--okBg)}.idea b.lk{color:var(--ok)}
+.wk{margin-top:8px}.wk .lnav{margin-top:8px}
 .lpb{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px}.lpb small{font-weight:400;font-size:13px;opacity:.8}
 </style></head><body>
 <header class="top">
@@ -902,17 +907,20 @@ function exMake(id,idx,plain){const e=BANK[id][idx],p=[...e.slice(0,81)].map(ch=
   return{id,idx,p:P,g,c,sol:search(P,1).sol,s:findStep(g,c),marks:new Map(),sel:-1,stage:0,solved:false,shown:false,miss:false,showC:!PLACE.has(id),msg:'',mc:''}}
 const exMode=X=>X.s.i!=null?'place':'elim';
 
-function miniB(X,o){o=o||{};const ar=new Set(o.area||[]),ky=new Set(o.key||[]),xs=new Map();(o.el||[]).forEach(([i,d])=>xs.set(i,(xs.get(i)||0)|B(d)));
+function miniB(X,o){o=o||{};const ar=new Set(o.area||[]),ky=new Set(o.key||[]),xs=new Map(),dd=new Set(o.ds||(o.d?[o.d]:[])),gh=o.gh||new Map(),tg=o.tg||new Map();(o.el||[]).forEach(([i,d])=>xs.set(i,(xs.get(i)||0)|B(d)));
   let h=`<div class="mb${o.foc?' foc':''}">`;
   for(let i=0;i<81;i++){const r=RI[i],cc=CI[i],v=X.g[i];let cl='mc',inner='';
-    if(cc%3===2&&cc<8)cl+=' r3';if(r%3===2&&r<8)cl+=' b3';if(ar.has(i))cl+=' ha';if(o.d&&v===o.d)cl+=' same';if(i===X.sel)cl+=' sel';if(ky.has(i))cl+=' hk';
+    if(cc%3===2&&cc<8)cl+=' r3';if(r%3===2&&r<8)cl+=' b3';if(ar.has(i))cl+=' ha';if(v&&dd.has(v))cl+=' same';if(i===X.sel)cl+=' sel';if(ky.has(i))cl+=' hk';
     if(v){inner=v;cl+=X.p[i]?' g':' s'}
+    else if(gh.has(i)){inner=`<span class="gh">${gh.get(i)}</span>`;cl+=' ghc'}
     else if(o.place&&o.place.i===i){inner=o.place.v;cl+=' ok'}
     else if(X.guess&&X.guess.i===i){inner=X.guess.v;cl+=' e'}
     else if(X.showC||o.cand){const m=X.c[i],mk=X.marks.get(i)||0,x=xs.get(i)||0;
-      if(m){inner='<span class="mn">';for(let d=1;d<=9;d++){const b=B(d);inner+=m&b?`<i class="${x&b?'del':mk&b?'mx':o.d===d?'on':''}">${d}</i>`:'<i></i>'}inner+='</span>'}}
+      if(m){inner='<span class="mn">';for(let d=1;d<=9;d++){const b=B(d);inner+=m&b?`<i class="${x&b?'del':mk&b?'mx':dd.has(d)?'on':''}">${d}</i>`:'<i></i>'}inner+='</span>'}}
     // contorno della zona da osservare
     if(o.foc&&ar.has(i))inner+=`<u class="${r<1||!ar.has(i-9)?'t':''} ${cc>7||!ar.has(i+1)?'r':''} ${r>7||!ar.has(i+9)?'b':''} ${cc<1||!ar.has(i-1)?'l':''}"></u>`;
+    // etichetta nell'angolo dove non c'è una nota (per non coprirla)
+    if(tg.has(i)){const m=v||gh.has(i)?0:X.c[i],q=[1,3,7,9].find(d=>!(m&B(d)))||[1,3,7,9].find(d=>!dd.has(d))||1;inner+=`<b class="tg q${q}">${tg.get(i)}</b>`}
     h+=`<button class="${cl}" data-mi="${i}" aria-label="Riga ${r+1}, colonna ${cc+1}">${inner}</button>`}
   return h+'</div>'}
 
@@ -933,12 +941,14 @@ function openLesson(id){const T=LS[id];let X=null;
 function lessonView(top){const{id,X,st:k}=UI.lx,T=LS[id],L=lrn(id),s=X.s;let b,cap,nav='';
   if(id==='rules'){b=miniB(X,{area:PEERS[X.sel],key:[X.sel]});cap='La casella contornata vede tutte le caselle colorate: la sua riga, la sua colonna e il suo riquadro.'}
   else if(id==='notes'){b=miniB(X,{cand:1});cap='Le cifre piccole sono i candidati: per ogni casella vuota, le cifre che può ancora contenere.'}
+  else if(WALK.has(id)){const W=UI.lx.W||(UI.lx.W=walk(X,true)),w=W[k];b=miniB(X,{...w.o,foc:w.o.area?1:0});cap=`<b>${w.h}.</b> ${w.t}`;
+    nav=`<div class="lnav"><button class="sec" data-l="st-"${k?'':' disabled'}>Indietro</button><span>${k+1} di ${W.length}</span><button class="sec" data-l="st+"${k<W.length-1?'':' disabled'}>Avanti</button></div>`}
   else{const o={};if(k>=1)o.area=s.area;if(k>=2)o.key=s.i!=null?[s.i]:s.key;if(k>=3){if(s.el)o.el=s.el;else o.place={i:s.i,v:s.v}}
     b=miniB(X,o);cap=['Una situazione presa da un sudoku vero. Prova a trovare la mossa prima di andare avanti.',`<b>Dove guardare.</b> ${s.short}`,
       s.i!=null?'<b>La casella.</b> È quella contornata: guarda quali cifre la escludono.':'<b>Le caselle chiave</b> sono contornate: sono loro a fare il ragionamento.',`<b>La mossa.</b> ${s.long}`][k];
     nav=`<div class="lnav"><button class="sec" data-l="st-"${k?'':' disabled'}>Indietro</button><span>${k+1} di 4</span><button class="sec" data-l="st+"${k<3?'':' disabled'}>Avanti</button></div>`}
-  const h=BACK('home','Impara')+`<h2>${T.n}</h2><p class="mut">${T.th?'Le basi':'Serve dal livello '+LGRP[T.g]}</p>${T.txt.map(p=>`<p>${p}</p>`).join('')}
-  <h3>${T.th?'Com\'è fatto':'Esempio'}</h3>${b}<p class="lcap">${cap}</p>${nav}
+  const h=BACK('home','Impara')+`<h2>${T.n}</h2><p class="mut">${T.th?'Le basi':'Serve dal livello '+LGRP[T.g]}</p>${IDEA[id]?`<div class="lmsg idea"><b class="lk">In breve:</b> ${IDEA[id]}</div>`:''}${T.txt.map(p=>`<p>${p}</p>`).join('')}
+  <h3>${T.th?'Com\'è fatto':WALK.has(id)?'Esempio passo per passo':'Esempio'}</h3>${WALK.has(id)?`<p class="mut">${TRY}</p>`:''}${b}<p class="lcap">${cap}</p>${nav}
   ${T.how?`<h3>Come trovarla</h3><ul class="tips">${T.how.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
   ${T.th?`<button class="primary" data-l="read:${id}">${L.done?'Torna a Impara':'Ho capito'}</button>`
     :`<h3>Prova tu</h3><p class="mut">${L.done?`Tecnica imparata: ${L.ok} esercizi risolti. Puoi continuare ad allenarti quando vuoi.`:`Risolvi ${NEED} esercizi senza guardare la soluzione per segnarla come imparata: ${Math.min(NEED,L.ok)} di ${NEED}.`}</p><button class="${L.done?'sec':'primary'}" data-l="try:${id}">${L.ok?'Continua gli esercizi':'Inizia gli esercizi'}</button>${L.done?'<button class="primary lback" data-l="home">Torna a Impara</button>':''}`}`;
@@ -964,6 +974,91 @@ function exGuide(s){const u=UNITS.indexOf(s.area),d=s.el?s.el[0][1]:s.v,U=u>=0?`
     case'xy':return{area:[...PEERS[s.key[0]],s.key[0]],key:[s.key[0]],t:'Osserva la <b>casella contornata</b>: è il perno. Tra le caselle colorate cerca due ali con due candidati: ognuna ha una cifra diversa del perno, più una cifra uguale in entrambe. Quella si toglie dove le due ali si vedono.'};
     case'xyz':return{area:[...PEERS[s.key[0]],s.key[0]],key:[s.key[0]],t:'Osserva la <b>casella contornata</b>: è il perno, con tre candidati. Tra le caselle colorate cerca due ali con due candidati, presi dai suoi. La cifra comune si toglie dalle caselle che vedono perno e ali.'}}
   return{area:s.area,t:s.short}}
+// ---- Passi guidati delle tecniche avanzate: ogni passo ha titolo (h), testo (t) e cosa mostrare (o) ----
+// gh = cifre ipotetiche («prova a immaginare»), tg = etichette A, B, C sulle caselle
+const WALK=new Set(['pt','cl','np','hp','nt','ht','xw','xy','sf','sk','kt','xyz']);
+const IDEA={pt:"Se in un riquadro una cifra può stare solo su una riga, quella riga «ha già prenotato» la cifra: fuori dal riquadro, sulla stessa riga, non ci può stare.",
+ cl:"Se in una riga una cifra può stare solo dentro un riquadro, quel riquadro «ha già prenotato» la cifra: nelle altre caselle del riquadro non ci può stare.",
+ np:"Due caselle con le stesse due note si dividono quelle due cifre: nessun'altra casella della zona le può avere.",
+ hp:"Due cifre che possono andare solo in due caselle si prendono quelle caselle tutte per sé: le altre note lì dentro si cancellano.",
+ nt:"Tre caselle che, tutte insieme, hanno solo tre cifre si dividono quelle tre cifre: nessun'altra casella della zona le può avere.",
+ ht:"Tre cifre che possono andare solo in tre caselle si prendono quelle caselle: le altre note lì dentro si cancellano.",
+ xw:"Una cifra chiusa nei quattro angoli di un rettangolo: in ogni caso le due colonne (o righe) del rettangolo ricevono la cifra lì. Altrove, in quelle colonne, no.",
+ sf:"È l'X-Wing con tre righe e tre colonne: le tre righe riempiono le tre colonne, quindi altrove in quelle colonne la cifra non va.",
+ xy:"Tre caselle da due note: il perno può essere solo una di due cifre, e in tutti e due i casi una delle due ali diventa Z. Chi vede entrambe le ali perde Z.",
+ xyz:"Come l'XY-Wing, ma il perno ha tre note: comunque vada, Z sta nel perno o in una delle ali. Chi vede tutte e tre perde Z.",
+ sk:"Due righe dove la cifra ha due posti, con una base in comune: almeno una delle due cime ha la cifra. Chi vede entrambe le cime la perde.",
+ kt:"Una riga e una colonna dove la cifra ha due posti, legate da un riquadro: almeno una delle due estremità lontane ha la cifra. Chi le vede entrambe la perde."};
+const TRY="Il trucco di tutte le tecniche avanzate è lo stesso: <b>prova a immaginare</b> le possibilità una alla volta (nella griglia le vedi in verde, in corsivo) e guarda cosa succede in <b>tutti</b> i casi. Quello che è vero in ogni caso, è vero di sicuro.";
+function walk(X,les){const s=X.s,c=X.c,K=s.key||[],d=s.el?s.el[0][1]:s.v,W=[],LT='ABCDEFGHI';
+  const add=(h,t,o,mv)=>W.push({h,t,o:o||{},mv:!!mv});
+  const tgOf=(cs,ls)=>new Map(cs.map((i,k)=>[i,ls[k]]));
+  const lineU=cs=>cs.every(i=>RI[i]===RI[cs[0]])?RI[cs[0]]:cs.every(i=>CI[i]===CI[cs[0]])?9+CI[cs[0]]:18+BI[cs[0]];
+  const both=cs=>[...Array(81).keys()].filter(i=>!X.g[i]&&!cs.includes(i)&&cs.every(j=>ISP[i*81+j]));
+  const rel=(i,j)=>RI[i]===RI[j]?'sulla stessa riga':CI[i]===CI[j]?'sulla stessa colonna':'nello stesso riquadro';
+  const M=a=>new Map(a);
+  const perm=(cs,ds)=>{const r=[];const rec=(k,u)=>{if(k===cs.length)return true;for(const v of ds){if(u.includes(v)||!(c[cs[k]]&B(v)))continue;r[k]=v;if(rec(k+1,[...u,v]))return true}return false};return rec(0,[])?new Map(cs.map((i,k)=>[i,r[k]])):new Map()};
+  const say=(g,L)=>[...g].map(([i,v])=>`${L.get(i)} = ${v}`).join(', ');
+  if(les)add('Prima prova tu','Questa situazione viene da un sudoku vero, con tutte le note già scritte. Cerca la mossa da solo; poi vai avanti e ti guido un passo alla volta.',{});
+  const one={ds:[d]},t1=['Una cifra alla volta',`Seguiamo solo ${il(d)}: le sue note sono evidenziate in tutta la griglia. Tutte le altre cifre, per ora, non ci interessano.`];
+  switch(s.id){
+  case'pt':case'cl':{const L=tgOf(K,LT),ls=list(K.map(i=>L.get(i))),lu=lineU(K),bx=18+BI[K[0]],A=s.id==='pt'?bx:lu,Z=s.id==='pt'?lu:bx,o={ds:[d],tg:L,key:K};
+    add(...t1,one);
+    add('Dove può andare',`Guarda ${uname(A)}: ${il(d)} può andare solo nelle caselle ${ls}. Le altre caselle sono escluse da un ${d} che vedono già.`,{...o,area:UNITS[A]});
+    add(s.id==='pt'?'Sono in fila':'Sono nello stesso riquadro',s.id==='pt'
+      ?`Le caselle ${ls} stanno tutte ${sul(lu)}. Quindi ${il(d)} di questo riquadro finirà per forza ${sul(lu)}: non sappiamo ancora in quale casella, ma sappiamo su quale ${lu<9?'riga':'colonna'}.`
+      :`Le caselle ${ls} stanno tutte ${nel(bx)}. Quindi ${il(d)} ${del(lu)} finirà per forza dentro questo riquadro: non sappiamo ancora in quale casella, ma sappiamo in quale riquadro.`,{...o,area:UNITS[A].concat(UNITS[Z])});
+    add('Prova a immaginare',`Mettiamo che ${il(d)} vada in A. Allora ${uname(Z)} ha già il suo ${d}, e nelle altre caselle ${del(Z)} non può più stare: sono le note barrate. Se andasse in ${K.length>2?'B o in C':'B'} succederebbe la stessa cosa.`,{...o,area:UNITS[Z],gh:M([[K[0],d]]),el:s.el,key:[]});
+    add('La mossa',`Comunque vada, ${il(d)} ${del(Z)} sarà in una delle caselle ${ls}. Quindi si toglie da tutte le altre caselle ${del(Z)}.`,{...o,area:UNITS[Z],el:s.el},1);break}
+  case'np':{const u=UNITS.indexOf(s.area),[a,b]=digs(c[K[0]]),L=tgOf(K,'AB'),o={area:s.area,ds:[a,b],tg:L};
+    add('Due caselle gemelle',`Guarda ${uname(u)}. Le caselle A e B hanno solo due note, e sono le stesse: ${a} e ${b}.`,{...o,key:K});
+    add('Prima possibilità',`A e B devono pur contenere qualcosa. Può essere che A sia ${il(a)} e B ${il(b)}…`,{...o,gh:M([[K[0],a],[K[1],b]])});
+    add('Seconda possibilità',`…oppure che A sia ${il(b)} e B ${il(a)}. Altre possibilità non ci sono: A e B non hanno altre note.`,{...o,gh:M([[K[0],b],[K[1],a]])});
+    add('La mossa',`In tutti e due i casi ${il(a)} e ${il(b)} ${del(u)} finiscono in A e B: sono «prenotati». Quindi nessun'altra casella ${del(u)} può avere ${il(a)} o ${il(b)}.`,{...o,key:K,el:s.el},1);break}
+  case'nt':{const u=UNITS.indexOf(s.area),L=tgOf(K,'ABC'),D=digs(K.reduce((m,i)=>m|c[i],0)),o={area:s.area,ds:D,tg:L};
+    add('Tre caselle',`Guarda ${uname(u)}, le caselle A, B e C. Le loro note: A ha ${list(digs(c[K[0]]))}, B ha ${list(digs(c[K[1]]))}, C ha ${list(digs(c[K[2]]))}.`,{...o,key:K});
+    add('Mettile insieme',`Tutte insieme usano solo tre cifre: ${list(D)}. Tre caselle e tre cifre: ogni casella prenderà una di queste cifre, e saranno tutte diverse.`,{...o,key:K});
+    const g=perm(K,D);add('Per esempio',`Potrebbe andare così: ${say(g,L)}. Non sappiamo se è proprio questa la combinazione giusta, ma qualunque sia, le cifre ${list(D)} finiscono in A, B e C.`,{...o,gh:g});
+    add('La mossa',`Quindi ${list(D)} ${del(u)} sono tutti prenotati da A, B e C: si tolgono dalle altre caselle ${del(u)}.`,{...o,key:K,el:s.el},1);break}
+  case'hp':case'ht':{const u=UNITS.indexOf(s.area),n=K.length,L=tgOf(K,LT),ls=list(K.map(i=>L.get(i))),D=digs(K.reduce((m,i)=>m|c[i],0)).filter(v=>!s.el.some(([,x])=>x===v)),o={area:s.area,ds:D,tg:L};
+    add('Segui le cifre',`Guarda ${uname(u)}. Questa volta non partiamo dalle caselle ma dalle cifre: seguiamo ${list(D.map(il))}. Le loro note sono evidenziate.`,{area:s.area,ds:D});
+    add('Dove possono andare',D.map(v=>`${Il(v)} può andare solo in ${list(K.filter(i=>c[i]&B(v)).map(i=>L.get(i)))}`).join('; ')+`. In nessun'altra casella ${del(u)} c'è posto per loro.`,{...o,key:K});
+    const g=perm(K,D);add('Caselle prenotate',`${n===2?'Due':'Tre'} cifre devono stare in ${n===2?'due':'tre'} caselle, una per casella. Per esempio così: ${say(g,L)}. Comunque vada, ${ls} saranno occupate da ${list(D)}: per le altre cifre non resta posto.`,{...o,gh:g});
+    add('La mossa',`In ${ls} si tolgono tutte le note tranne ${list(D)}. Le altre note «nascondevano» la ${n===2?'coppia':'tripla'}: ecco perché si chiama nascosta.`,{...o,key:K,el:s.el},1);break}
+  case'xw':case'sf':{const rw=RI[s.area[0]]===RI[s.area[1]],ln=i=>rw?RI[i]:CI[i],cr=i=>rw?CI[i]:RI[i],uL=l=>rw?l:9+l,uC=x=>rw?9+x:x,As=rw?'riga':'colonna',Ap=rw?'righe':'colonne',Zs=rw?'colonna':'riga',Zp=rw?'colonne':'righe';
+    const bl=[...new Set(K.map(ln))].sort((a,b)=>a-b),G=bl.map(l=>K.filter(i=>ln(i)===l).sort((a,b)=>cr(a)-cr(b))),F=G.flat(),L=tgOf(F,LT),cov=[...new Set(K.map(cr))].sort((a,b)=>a-b),N=bl.length,o={ds:[d],tg:L};
+    const CA=cov.flatMap(x=>UNITS[uC(x)]);
+    add(...t1,one);
+    G.forEach((cs,k)=>add(`${cap(As)} ${bl[k]+1}`,`Nella ${As} ${bl[k]+1} ${il(d)} può andare solo in ${list(cs.map(i=>L.get(i)))}.`,{...o,area:UNITS[uL(bl[k])],key:cs}));
+    add(`Solo ${N===2?'due':'tre'} ${Zp}`,`Tutte queste caselle stanno solo nelle ${Zp} ${list(cov.map(x=>x+1))}.${N===2?' Le quattro caselle formano un rettangolo.':''}`,{...o,area:bl.flatMap(l=>UNITS[uL(l)]),key:F});
+    if(N===2){const[a,b]=G[0],[cc,dd]=G[1];
+      add('Prima possibilità',`Se nella ${As} ${bl[0]+1} ${il(d)} va in A, la ${Zs} di A ha già il suo ${d}: allora C non può esserlo, e nella ${As} ${bl[1]+1} ${il(d)} va per forza in D.`,{...o,area:CA,gh:M([[a,d],[dd,d]])});
+      add('Seconda possibilità',`Se invece va in B, allora D non può esserlo, e nella ${As} ${bl[1]+1} ${il(d)} va in C.`,{...o,area:CA,gh:M([[b,d],[cc,d]])})}
+    else{let g=new Map();const rec=(k,u)=>{if(k===G.length)return true;for(const i of G[k]){if(u.includes(cr(i)))continue;g.set(i,d);if(rec(k+1,[...u,cr(i)]))return true;g.delete(i)}return false};rec(0,[]);
+      add('Una possibilità',`Ogni ${As} deve avere il suo ${d}, e due ${Ap} non possono metterlo nella stessa ${Zs}. Per esempio potrebbe andare così. Ci sono altre combinazioni, ma usano sempre queste tre ${Zp}, una per ${As}.`,{...o,area:CA,gh:g})}
+    add('La mossa',`In ogni caso le ${Zp} ${list(cov.map(x=>x+1))} ricevono ${il(d)} proprio in queste ${N===2?'due':'tre'} ${Ap}. Nel resto di quelle ${Zp} ${il(d)} non può più stare.`,{...o,area:CA,key:F,el:s.el},1);break}
+  case'sk':case'kt':{const[a,b,e1,e2]=K,L=tgOf([a,b,e1,e2],'ABCD'),o={ds:[d],tg:L},sk=s.id==='sk';
+    const u1=lineU([a,e1]),u2=lineU([b,e2]),ub=lineU([a,b]),T=both([e1,e2]);
+    add(...t1,one);
+    add(cap(uname(u1)),`${cap(nel(u1))} ${il(d)} può andare solo in due caselle: A e C.`,{...o,area:UNITS[u1],key:[a,e1]});
+    add(cap(uname(u2)),`${cap(nel(u2))} ${il(d)} può andare solo in due caselle: B e D.`,{...o,area:UNITS[u2],key:[b,e2]});
+    add(sk?'La base':'Il nodo',sk?`A e B stanno ${rel(a,b)}: è la base del grattacielo. Al massimo una delle due può essere ${il(d)}. C e D sono le cime.`
+      :`A e B stanno nello stesso riquadro: al massimo una delle due può essere ${il(d)}. C e D sono le estremità lontane dell'aquilone.`,{...o,area:UNITS[ub],key:[a,b]});
+    add(`Se A non è ${il(d)}`,`Allora ${nel(u1)} resta solo C: C è ${il(d)}.`,{...o,area:UNITS[u1],gh:M([[e1,d]])});
+    add(`Se A è ${il(d)}`,`Allora B non può esserlo (stanno ${rel(a,b)}), quindi ${nel(u2)} resta solo D: D è ${il(d)}.`,{...o,area:UNITS[u2],gh:M([[a,d],[e2,d]])});
+    add('La mossa',`In tutti e due i casi C o D è ${il(d)}. Le caselle colorate vedono sia C sia D: in un caso o nell'altro avrebbero ${il(d)} accanto, quindi non possono averlo.`,{...o,area:T,key:[e1,e2],el:s.el},1);break}
+  case'xy':case'xyz':{const[p,x,y]=K,L=tgOf(K,'PAB'),z=s.el[0][1],ax=digs(c[x]&~B(z))[0],by=digs(c[y]&~B(z))[0],sh=(i,j)=>UNITS[lineU([i,j])],o={tg:L},xyz=s.id==='xyz';
+    add('Il perno',`La casella P ha ${xyz?'tre':'solo due'} note: ${list(digs(c[p]))}. Sarà il perno del ragionamento.`,{...o,area:[p],key:[p],ds:digs(c[p])});
+    add('La prima ala',`A vede P (sono ${rel(p,x)}) e ha due note: ${ax} e ${z}.`,{...o,area:sh(p,x),key:[p,x],ds:[ax,z]});
+    add('La seconda ala',`B vede P (sono ${rel(p,y)}) e ha due note: ${by} e ${z}. ${Il(z)} è in tutte e due le ali${xyz?' e anche nel perno':', ma non nel perno'}.`,{...o,area:sh(p,y),key:[p,y],ds:[by,z]});
+    add(`Se P è ${il(ax)}`,`A vede P, quindi A non può essere ${il(ax)}: le resta solo ${il(z)}.`,{...o,area:sh(p,x),gh:M([[p,ax],[x,z]]),ds:[z]});
+    add(`Se P è ${il(by)}`,`B vede P, quindi B non può essere ${il(by)}: le resta solo ${il(z)}.`,{...o,area:sh(p,y),gh:M([[p,by],[y,z]]),ds:[z]});
+    if(xyz)add(`Se P è ${il(z)}`,`Allora ${il(z)} è proprio nel perno.`,{...o,area:[p],gh:M([[p,z]]),ds:[z]});
+    const cs=xyz?K:[x,y],T=both(cs);
+    add('La mossa',xyz?`In tutti e tre i casi ${il(z)} è in P, in A o in B. Le caselle colorate vedono tutte e tre: non possono avere ${il(z)}. Di solito sono nel riquadro del perno.`
+      :`P è per forza ${il(ax)} o ${il(by)}, quindi A o B è ${il(z)}. Le caselle colorate vedono sia A sia B: non possono avere ${il(z)}.`,{...o,area:T,key:cs,ds:[z],el:s.el},1);break}}
+  if(W.length){const l=W[W.length-1];if(les)l.t+=' <i>Le note barrate in rosso sono quelle da togliere.</i>';else W[W.length-1]={h:'Tocca a te',t:l.t+' Ora togli tu quei candidati e premi «Controlla».',o:{...l.o,el:null}}}
+  return W}
 function newEx(id){const n=BANK[id].length;let idx=Math.random()*n|0;if(UI.ex&&UI.ex.X&&UI.ex.X.id===id&&idx===UI.ex.X.idx)idx=(idx+1)%n;return exMake(id,idx)}
 function startEx(id){UI.lx=null;UI.ex={X:newEx(id),rev:null};exView(true)}
 function revPick(){const ks=TECH.filter(k=>lrn(k).done),now=Date.now();
@@ -976,15 +1071,20 @@ function exView(top){const E=UI.ex,X=E.X,s=X.s,T=LS[X.id],R=E.rev,place=exMode(X
   if(X.stage<1)X.stage=1;
   const G=!X.solved&&X.stage>=1?exGuide(s):null;
   if(G){o.foc=1;o.area=G.area;o.key=G.key;o.d=G.d;if(X.stage>=2)o.key=s.i!=null?[s.i]:s.key}
+  // Passo passo: la spiegazione guidata sulla griglia dell'esercizio, senza la mossa finale
+  const WK=!X.solved&&X.wk!=null?X.W[X.wk]:null;
+  if(WK)Object.assign(o,{foc:WK.o.area?1:0,area:WK.o.area,key:WK.o.key,d:0,ds:WK.o.ds,tg:WK.o.tg,gh:WK.o.gh,el:WK.o.el||undefined});
   const how=place?'Tocca la casella, poi la cifra.':(X.sel<0?'Tocca una casella, poi sul tastierino le cifre da togliere.':'Tocca sul tastierino le cifre da togliere (di nuovo per rimetterle), poi «Controlla».');
   let h=(R?BACK('home',`Ripasso ${R.i+1} di ${R.n} · Esci`):BACK('les:'+X.id,T.n))+`<h2 class="exh">Esercizio: ${T.n}</h2>`;
-  if(G)h+=`<div class="lmsg look"><b class="lk">Guarda qui:</b> ${G.t[0].toLowerCase()+G.t.slice(1)}</div>`;
+  if(WK)h+=`<div class="lmsg look wk"><b class="lk">Passo ${X.wk+1} di ${X.W.length} · ${WK.h}.</b> ${WK.t}<div class="lnav"><button class="sec" data-l="wk-"${X.wk?'':' disabled'}>Indietro</button><button class="sec" data-l="wk+"${X.wk<X.W.length-1?'':' disabled'}>Avanti</button></div></div>`;
+  else if(G)h+=`<div class="lmsg look"><b class="lk">Guarda qui:</b> ${G.t[0].toLowerCase()+G.t.slice(1)}</div>`;
   if(R&&X.solved&&X.win&&X.win.id!==X.id)h+=`<p style="margin:6px 0 0">Hai usato: <b>${LS[X.win.id].n}</b></p>`;
   h+=miniB(X,o);
   if(!X.solved)h+=`<p class="mut" style="text-align:center;margin:4px 0 0;font-size:14px">${how}</p><div class="mpad">${[1,2,3,4,5,6,7,8,9].map(d=>{let c='';if(!place&&X.sel>=0&&!X.g[X.sel]){const m=X.marks.get(X.sel)||0;c=!(X.c[X.sel]&B(d))?'no':m&B(d)?'cut':'cand'}return`<button data-md="${d}" class="${c}">${d}</button>`}).join('')}</div>`;
   if(X.msg)h+=`<div class="lmsg m-${X.mc}">${X.msg}</div>`;
   h+='<div class="ltools">';
   if(!X.solved){if(!place)h+='<button class="pri" data-l="check">Controlla</button>';
+    if(WALK.has(s.id))h+=`<button data-l="walk">${X.wk!=null?'Chiudi passo passo':'Passo passo'}</button>`;
     h+=`<button data-l="hint"${X.stage>=2?' disabled':''}>Indizio</button><button data-l="sol">Soluzione</button>`;
     if(place)h+=`<button data-l="cand">${X.showC?'Nascondi':'Mostra'} candidati</button>`}
   else{h+=`<button class="pri" data-l="next">${R&&R.i+1>=R.n?'Vedi il risultato':'Avanti'}</button>`;if(!R){h+=`<button data-l="les:${X.id}">Torna alla lezione</button>`;if(lrn(X.id).done)h+='<button data-l="home">Torna a Impara</button>'}}
@@ -1026,10 +1126,12 @@ $('#ov').addEventListener('click',e=>{const t=e.target.closest('[data-l],[data-m
   if(a&&a.startsWith('les:'))return openLesson(a.slice(4));
   if(a&&a.startsWith('try:'))return startEx(a.slice(4));
   if(a&&a.startsWith('read:')){const L=lrn(a.slice(5));if(!L.done){L.done=true;save('nove.st',st)}return openLearn()}
-  if(a==='st+'||a==='st-'){UI.lx.st=Math.max(0,Math.min(3,UI.lx.st+(a==='st+'?1:-1)));return lessonView()}
+  if(a==='st+'||a==='st-'){UI.lx.st=Math.max(0,Math.min((UI.lx.W?UI.lx.W.length:4)-1,UI.lx.st+(a==='st+'?1:-1)));return lessonView()}
   const E=UI.ex;if(!E)return;const X=E.X;
   if(a==='next')return exNext();
-  if(a==='hint'){X.stage=Math.min(2,X.stage+1);X.mc='info';if(X.stage===1)X.msg='';else if(X.s.id==='ns'){X.showC=true;X.msg='Ora vedi i candidati: nella casella contornata ne resta uno solo.'}else X.msg=X.s.i!=null?'La casella giusta è contornata.':'Le caselle chiave sono contornate.'}
+  if(a==='walk'){if(X.wk!=null)X.wk=null;else{X.W=X.W||walk(X,false);X.wk=0}X.msg=''}
+  else if(a==='wk+'||a==='wk-')X.wk=Math.max(0,Math.min(X.W.length-1,X.wk+(a==='wk+'?1:-1)));
+  else if(a==='hint'){X.stage=Math.min(2,X.stage+1);X.mc='info';if(X.stage===1)X.msg='';else if(X.s.id==='ns'){X.showC=true;X.msg='Ora vedi i candidati: nella casella contornata ne resta uno solo.'}else X.msg=X.s.i!=null?'La casella giusta è contornata.':'Le caselle chiave sono contornate.'}
   else if(a==='sol'){X.shown=true;exMiss();exWin(X.s)}
   else if(a==='check')exCheck();
   else if(a==='cand')X.showC=!X.showC;
