@@ -211,6 +211,7 @@ html,body{overscroll-behavior:none}
 .mc .gh{font-style:italic;font-weight:600;color:var(--ok)}.mc.ghc{background:var(--okBg);box-shadow:inset 0 0 0 2px var(--ok)}
 .mc .tg{position:absolute;left:0;top:0;z-index:1;min-width:1.25em;padding:1px 2px;border-radius:0 0 5px 0;background:var(--hint);color:#fff;font:700 min(2.6vw,11px)/1.1 Lexend,sans-serif;pointer-events:none}
 .mc .tg.q3{left:auto;right:0;border-radius:0 0 0 5px}.mc .tg.q7{top:auto;bottom:0;border-radius:0 5px 0 0}.mc .tg.q9{top:auto;left:auto;bottom:0;right:0;border-radius:5px 0 0 0}
+ul.tips.warn li::marker{content:"⚠  ";color:var(--err)}
 .idea{border-left:4px solid var(--ok);background:var(--okBg)}.idea b.lk{color:var(--ok)}
 .wk{margin-top:8px}.wk .lnav{margin-top:8px}
 .lpb{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px}.lpb small{font-weight:400;font-size:13px;opacity:.8}
@@ -951,7 +952,7 @@ function lessonView(top){const{id,X,st:k}=UI.lx,T=LS[id],L=lrn(id),s=X.s;let b,c
   <h3>${T.th?'Com\'è fatto':WALK.has(id)?'Esempio passo per passo':'Esempio'}</h3>${WALK.has(id)?`<p class="mut">${TRY}</p>`:''}${b}<p class="lcap">${cap}</p>${nav}
   ${T.how?`<h3>Come trovarla</h3><ul class="tips">${T.how.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
   ${T.th?`<button class="primary" data-l="read:${id}">${L.done?'Torna a Impara':'Ho capito'}</button>`
-    :`<h3>Prova tu</h3><p class="mut">${L.done?`Tecnica imparata: ${L.ok} esercizi risolti. Puoi continuare ad allenarti quando vuoi.`:`Risolvi ${NEED} esercizi senza guardare la soluzione per segnarla come imparata: ${Math.min(NEED,L.ok)} di ${NEED}.`}</p><button class="${L.done?'sec':'primary'}" data-l="try:${id}">${L.ok?'Continua gli esercizi':'Inizia gli esercizi'}</button>${L.done?'<button class="primary lback" data-l="home">Torna a Impara</button>':''}`}`;
+    :`${TRAP[id]?`<h3>Attenzione: quando non vale</h3><ul class="tips warn">${TRAP[id].map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<h3>Prova tu</h3><p class="mut">${L.done?`Tecnica imparata: ${L.ok} esercizi risolti. Puoi continuare ad allenarti quando vuoi.`:`Risolvi ${NEED} esercizi senza guardare la soluzione per segnarla come imparata: ${Math.min(NEED,L.ok)} di ${NEED}.`}</p><button class="${L.done?'sec':'primary'}" data-l="try:${id}">${L.ok?'Continua gli esercizi':'Inizia gli esercizi'}</button>${L.done?'<button class="primary lback" data-l="home">Torna a Impara</button>':''}`}`;
   if(top){openSheet(h);$('#sh').scrollTop=0}else sheetKeep(h)}
 
 // ---- Esercizi ----
@@ -990,6 +991,65 @@ const IDEA={pt:"Se in un riquadro una cifra può stare solo su una riga, quella 
  sk:"Due righe dove la cifra ha due posti, con una base in comune: almeno una delle due cime ha la cifra. Chi vede entrambe le cime la perde.",
  kt:"Una riga e una colonna dove la cifra ha due posti, legate da un riquadro: almeno una delle due estremità lontane ha la cifra. Chi le vede entrambe la perde."};
 const TRY="Il trucco di tutte le tecniche avanzate è lo stesso: <b>prova a immaginare</b> le possibilità una alla volta (nella griglia le vedi in verde, in corsivo) e guarda cosa succede in <b>tutti</b> i casi. Quello che è vero in ogni caso, è vero di sicuro.";
+// Trappole: quando la tecnica NON vale, per non vederla dove non c'è
+const TRAP={pt:["Basta <b>una sola casella fuori fila</b> per rovinare tutto: se nel riquadro la cifra può andare anche in una casella su un'altra riga, il puntamento non c'è.",
+  "Guarda le <b>note</b>, cioè dove la cifra può andare, non le cifre già scritte.",
+  "Si toglie solo <b>fuori dal riquadro</b>. Dentro il riquadro, sulla stessa riga, le note restano.",
+  "Se nel riquadro la cifra ha <b>un solo posto</b>, non è un puntamento: è un singolo nascosto, e la cifra si scrive direttamente."],
+ cl:["Se nella riga la cifra può andare anche <b>una sola volta fuori dal riquadro</b>, la riduzione non c'è.",
+  "Si toglie <b>dentro il riquadro</b>, nelle sue altre due righe. Mai nel resto della riga di partenza.",
+  "Non confonderla col puntamento: qui si parte dalla riga e si toglie nel riquadro; nel puntamento il contrario."],
+ np:["Le due caselle devono avere <b>esattamente due note, le stesse</b>. 4-7 e 4-7 sì; 4-7 e 4-7-9 no.",
+  "Devono stare nella <b>stessa riga, colonna o riquadro</b>: due caselle 4-7 lontane tra loro non dicono niente.",
+  "Si toglie solo nella zona che le due caselle hanno in comune, e <b>mai dalle due caselle stesse</b>.",
+  "Tre caselle 4-7 nella stessa riga sono impossibili: vuol dire che c'è un errore nelle note."],
+ nt:["Contano le cifre delle tre caselle <b>tutte insieme</b>: devono essere tre in tutto. 1-5, 5-9, 1-9 va bene; 1-5, 5-9, 1-7 no, perché le cifre sono quattro.",
+  "Ognuna delle tre caselle deve avere solo cifre di quel gruppo: basta una nota in più in una casella e la tripla non c'è.",
+  "Le tre caselle devono stare nella <b>stessa riga, colonna o riquadro</b>. Dalle tre caselle stesse non si toglie niente."],
+ hp:["Le due cifre devono poter andare <b>solo</b> in quelle due caselle, in tutta la riga (o colonna o riquadro). Se una delle due compare anche in una terza casella, non funziona.",
+  "<b>Non togliere le due cifre della coppia</b>: si tolgono tutte le altre note delle due caselle.",
+  "Si tolgono note solo <b>dentro le due caselle</b>, mai nel resto della riga.",
+  "Guarda una zona alla volta: una cifra con due posti nella riga ma tre nel riquadro va bene, se conti la riga."],
+ ht:["Le tre cifre devono poter andare <b>solo</b> in quelle tre caselle della zona. Basta una quarta casella con una di loro e la tripla non c'è.",
+  "Non serve che ogni cifra sia in tutte e tre le caselle: basta che non esca da lì.",
+  "Si tolgono solo le <b>altre</b> note delle tre caselle; le tre cifre restano."],
+ xw:["In ognuna delle due righe la cifra deve avere <b>esattamente due posti</b>. Con tre posti in una riga non è un X-Wing (forse uno Swordfish).",
+  "I quattro posti devono formare un <b>rettangolo perfetto</b>: stesse due colonne. Se una casella è spostata di una colonna, non vale (guarda il Grattacielo).",
+  "Se parti dalle righe, togli nelle <b>colonne</b>, fuori dalle due righe. Nelle righe di partenza non si toglie mai niente.",
+  "Tutte e quattro le caselle devono avere la nota della <b>stessa cifra</b>."],
+ sf:["Ogni riga ha 2 o 3 posti per la cifra, e tutti insieme devono stare in <b>solo tre colonne</b>. Se ne servono quattro, lo Swordfish non c'è.",
+  "Una riga con un solo posto non fa parte di uno Swordfish: è un singolo nascosto.",
+  "Si toglie nelle tre colonne, <b>fuori dalle tre righe</b> di partenza."],
+ xy:["Il perno deve avere <b>esattamente due note</b>. Con tre note guarda l'XYZ-Wing.",
+  "Ogni ala deve <b>vedere il perno</b>: stessa riga, colonna o riquadro. Un'ala lontana dal perno non vale.",
+  "Le due ali devono avere <b>la stessa cifra Z</b>, che il perno non ha. Esempio che non vale: perno 3-7, ali 3-9 e 7-8, perché le ali hanno cifre diverse (9 e 8).",
+  "Togli Z solo dalle caselle che vedono <b>tutte e due le ali</b>. Vedere solo un'ala, o solo il perno, non basta."],
+ xyz:["Il perno ha <b>esattamente tre note</b>; ogni ala ha due note, <b>entrambe</b> tra quelle del perno.",
+  "Le due ali devono essere diverse e avere in comune una sola cifra: Z. Con perno 2-5-8: ali 2-8 e 5-8 sì (Z è l'8); ali 2-8 e 8-9 no, perché il 9 non è nel perno.",
+  "Togli Z solo dalle caselle che vedono <b>tutte e tre</b>: perno e due ali. Sono poche, quasi sempre nel riquadro del perno."],
+ sk:["In ognuna delle due righe la cifra deve avere <b>esattamente due posti</b>.",
+  "Due posti (la base) devono stare sulla stessa colonna; le cime <b>no</b>. Se anche le cime sono allineate è un X-Wing.",
+  "Togli solo dalle caselle che vedono <b>tutte e due le cime</b>: vederne una sola non basta.",
+  "Le note delle quattro caselle del grattacielo non si toccano."],
+ kt:["Servono <b>esattamente due posti</b> nella riga e due nella colonna.",
+  "Una casella della riga e una della colonna devono stare <b>nello stesso riquadro</b>, ma essere caselle diverse.",
+  "Di solito la casella da cui togliere è <b>una sola</b>: l'incrocio tra la riga di un'estremità e la colonna dell'altra."]};
+// Perché la mossa sbagliata non va bene: nota tolta nel posto sbagliato
+const TRC={pt:"Con il puntamento si toglie solo sulla stessa riga (o colonna) delle caselle allineate, e fuori dal loro riquadro.",
+ cl:"Con la riduzione si toglie solo dentro il riquadro, nelle caselle fuori dalla riga (o colonna) di partenza.",
+ np:"Si toglie solo nella riga, colonna o riquadro che contiene tutte e due le caselle della coppia.",
+ nt:"Si toglie solo nella riga, colonna o riquadro che contiene tutte e tre le caselle della tripla.",
+ hp:"La coppia nascosta toglie note solo dentro le sue due caselle, mai altrove.",ht:"La tripla nascosta toglie note solo dentro le sue tre caselle, mai altrove.",
+ xw:"Si toglie solo nelle due colonne (o righe) del rettangolo, fuori dalle righe di partenza.",sf:"Si toglie solo nelle tre colonne (o righe) dello Swordfish, fuori dalle righe di partenza.",
+ xy:"Si toglie solo dalle caselle che vedono tutte e due le ali: vedere una sola ala, o solo il perno, non basta.",
+ xyz:"Si toglie solo dalle caselle che vedono il perno e tutte e due le ali.",
+ sk:"Si toglie solo dalle caselle che vedono tutte e due le cime.",kt:"Si toglie solo dalla casella che vede tutte e due le estremità lontane."};
+function exWhy(X,M){const s=X.s;if(!s||!s.el||!TRC[s.id])return'';const E=new Set(s.el.map(([i,d])=>i*10+d)),w=M.filter(x=>!E.has(x)),K=new Set(s.key||[]),D=new Set(s.el.map(e=>e[1]));if(!w.length)return'';
+  if(s.id==='hp'||s.id==='ht'){const keep=digs(s.key.reduce((m,i)=>m|X.c[i],0)).filter(v=>!D.has(v));
+    if(w.some(x=>K.has(x/10|0)&&keep.includes(x%10)))return`Hai tolto una delle cifre della ${s.id==='hp'?'coppia':'tripla'}: quelle restano, si tolgono le altre note.`;return TRC[s.id]}
+  if(w.some(x=>K.has(x/10|0)))return'Hai tolto una nota da una casella chiave: quelle note servono al ragionamento e non si toccano.';
+  if(w.some(x=>!D.has(x%10)))return D.size===1?'Questa tecnica toglie una sola cifra, quella che segui nel ragionamento: hai tolto anche cifre diverse.':'Si tolgono solo le cifre della coppia o tripla.';
+  return TRC[s.id]}
 function walk(X,les){const s=X.s,c=X.c,K=s.key||[],d=s.el?s.el[0][1]:s.v,W=[],LT='ABCDEFGHI';
   const add=(h,t,o,mv)=>W.push({h,t,o:o||{},mv:!!mv});
   const tgOf=(cs,ls)=>new Map(cs.map((i,k)=>[i,ls[k]]));
@@ -1110,7 +1170,8 @@ function exCheck(){const E=UI.ex,X=E.X,M=[];X.marks.forEach((m,i)=>digs(m).forEa
   if(hit.length){X.mc='info';X.msg=`Giusto, ma questa mossa è un'altra tecnica: <b>${LS[hit[0].id].n}</b>. Qui cerchiamo: <b>${LS[X.id].n}</b>.`;return}
   const part=all.some(s=>(E.rev||s.id===X.id)&&M.every(x=>s.el.some(([i,d])=>i*10+d===x)));
   if(part){X.mc='info';X.msg='Fin qui è giusto, ma c\'è ancora qualche candidato da togliere con la stessa mossa.';return}
-  exMiss();X.mc='err';X.msg='Non è la mossa giusta: almeno uno dei candidati tolti non si può ancora escludere. Riprova, oppure chiedi un indizio.'}
+  const why=E.rev?'':exWhy(X,M);
+  exMiss();X.mc='err';X.msg=why?`<b>Non è la mossa giusta.</b> ${why} Riprova, oppure usa «Passo passo».`:'Non è la mossa giusta: almeno uno dei candidati tolti non si può ancora escludere. Riprova, oppure chiedi un indizio.'}
 function exNext(){const E=UI.ex;if(!E.rev){E.X=newEx(E.X.id);return exView(true)}
   const R=E.rev;R.i++;if(R.i<R.n){E.X=newEx(revPick());return exView(true)}
   const by={};R.res.forEach(([k,ok])=>{by[k]=by[k]||[0,0];by[k][ok?0:1]++});
