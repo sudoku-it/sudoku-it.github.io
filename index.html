@@ -157,6 +157,13 @@ th,td{padding:9px 6px;border-bottom:1px solid var(--ln);text-align:right;white-s
 th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--mut);font-size:13px;white-space:normal;line-height:1.2;vertical-align:bottom}
 td .pct{color:var(--mut);font-size:.85em}.kpis .pct{color:var(--mut);font-size:.55em;font-weight:400}
 @media(max-width:480px){table{font-size:13.5px}th,td{padding:8px 3px}th{font-size:11.5px}}
+.kpis .kc{box-shadow:inset 0 -3px 0 var(--ok)}.kpis .ko{box-shadow:inset 0 -3px 0 var(--hint)}
+.sbars{display:grid;gap:7px;margin:8px 0 4px}.sbr{display:grid;grid-template-columns:5.4em 1fr auto;align-items:center;gap:8px;font-size:14px}
+.sbb{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--btn)}.sbb i{display:block;height:100%}
+.bc{background:var(--ok)}.bo{background:var(--hint)}.bx{background:color-mix(in srgb,var(--mut) 45%,transparent)}
+.sbv{min-width:5.6em;text-align:right;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}.sbv .tc{color:var(--ok)}.sbv .to{color:var(--hint)}
+.sleg{font-size:12.5px;color:var(--mut);margin:4px 0 14px}.sleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 8px;vertical-align:-1px}.sleg i:first-child{margin-left:0}
+.stabs{margin:6px 0 4px}.stabs button{flex:1;white-space:nowrap;padding:0 8px}td sup{color:var(--hint);font-weight:700}
 ul.tips{padding-left:18px;margin:6px 0;color:var(--mut);font-size:14.5px}ul.tips li{margin:4px 0}ul.tips b{color:var(--ink);font-weight:600}
 #toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,10px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:14.5px;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -538,7 +545,12 @@ let ft=0,tt=0,lt=0,lp=false,vt=0;
 const fmt=t=>{const h=t/3600|0,m=(t/60|0)%60,s=t%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
 const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const today=()=>dkey(new Date());
-const lvStat=li=>st.lv[LV[li].id]||(st.lv[LV[li].id]={pl:0,w:0,best:0,tot:0,clean:0});
+// c = puliti (senza errori né aiuti), o = con errori o aiuti. I dati vecchi si dividono dove si può (tempi solo se tutti in un gruppo)
+const lvStat=li=>{const L=st.lv[LV[li].id]||(st.lv[LV[li].id]={pl:0,w:0,best:0,tot:0,clean:0});
+  if(!L.c){const cl=L.clean||0,ot=Math.max(0,L.w-cl),allC=cl===L.w,allO=!cl;
+    L.c={n:cl,nt:allC?cl:0,tot:allC?L.tot:0,best:allC?L.best:0};
+    L.o={n:ot,nt:allO?ot:0,tot:allO?L.tot:0,best:allO?L.best:0,errs:L.errs||0,en:Math.max(0,(L.ew||0)-cl),hints:0,hk:0,eg:0,hg:0}}
+  return L};
 const vib=p=>{if(!set.vib)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const dots=li=>`<span class="dots">${[0,1,2,3,4].map(k=>`<i class="${k<=li?'f':''}"></i>`).join('')}</span>`;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
@@ -638,7 +650,9 @@ function checkWin(){
   if(S.done)return;
   if(S.g.every((v,i)=>v===S.sol[i])){S.done=true;UI.hint=null;UI.lock=0;S.ver=S.ver.map((_,i)=>S.p[i]?0:1);let rec=false,first=false;
     if(!S.relax&&!S.inv){const L=lvStat(S.li);L.w++;L.tot+=S.time;L.errs=(L.errs||0)+S.mist;L.ew=(L.ew||0)+1;first=!L.best;rec=!first&&S.time<L.best;if(first||rec)L.best=S.time;
-      if(!S.hints&&!S.mist)L.clean++}
+      if(!S.hints&&!S.mist)L.clean++;
+      const G=!S.hints&&!S.mist?L.c:L.o;G.n++;G.nt++;G.tot+=S.time;if(!G.best||S.time<G.best)G.best=S.time;
+      if(G===L.o){G.errs+=S.mist;G.en++;G.hints+=S.hints;G.hk++;if(S.mist)G.eg++;if(S.hints)G.hg++}}
     if(S.daily&&!S.inv)st.daily[S.daily]=S.time;save('nove.st',st);persist();render();
     setTimeout(()=>showWin(rec,first),750)}
   else if(!S.g.includes(0))toast(set.verifyAuto?'Griglia piena, ma qualcosa non torna':'Griglia piena: tocca «Verifica» per controllare')}
@@ -701,10 +715,28 @@ function openDaily(){const k=today(),li=dailyLv(),done=st.daily[k],fail=st.dfail
   openSheet(`<h2>Sfida del giorno</h2><p class="mut">${lab} · livello ${LV[li].n}. Il livello segue i tuoi progressi: è sempre un gradino sotto il livello più alto che hai risolto, e si parte da Facile.</p>
   <div class="kpis"><div><b>${streak()}</b><span>giorni di fila</span></div><div><b>${Object.keys(st.daily).length}</b><span>sfide risolte</span></div></div>
   ${done?`<p>Oggi l'hai già risolta in <b>${fmt(done)}</b>. Torna domani.</p><button class="sec" data-act="close">Chiudi</button>`:fail&&!playing?`<p>La sfida di oggi non è valida: hai superato i ${MAXERR} errori. Torna domani per ricominciare la serie.</p><button class="sec" data-act="close">Chiudi</button>`:playing?'<button class="primary" data-act="resume">Continua la sfida</button>':'<button class="primary" data-act="daily">Gioca la sfida di oggi</button>'}`)}
-function openStats(){let rows='';LV.forEach((L,li)=>{const s=lvStat(li);rows+=`<tr><td>${L.n}</td><td>${s.pl}</td><td>${s.w} <small class="pct">${s.pl?Math.round(s.w/s.pl*100):0}%</small></td><td>${s.best?fmt(s.best):'–'}</td><td>${s.w?fmt(Math.round(s.tot/s.w)):'–'}</td><td>${s.ew?(Math.round(s.errs/s.ew*10)/10).toLocaleString('it-IT'):'–'}</td></tr>`});
-  const tw=LV.reduce((a,_,li)=>a+lvStat(li).w,0),tc=LV.reduce((a,_,li)=>a+lvStat(li).clean,0);
-  openSheet(`<h2>Statistiche</h2><p class="mut">Salvate su questo dispositivo.${set.relax?' La modalità relax è attiva: i sudoku giocati così non vengono contati.':''}</p><div class="kpis"><div><b>${tw}</b><span>Risolti</span></div><div><b>${tc} <small class="pct">${tw?Math.round(tc/tw*100):0}%</small></b><span>Senza aiuti né errori</span></div></div>
-  <div><table><thead><tr><th>Livello</th><th>Giocate</th><th>Vinte</th><th>Record</th><th>Tempo<br>medio</th><th>Errori<br>medi</th></tr></thead><tbody>${rows}</tbody></table></div>`)}
+function openStats(){const tab=UI.stTab||'c',A=LV.map((_,li)=>lvStat(li)),sum=f=>A.reduce((x,L)=>x+f(L),0),pct=(a,b)=>b?Math.round(a/b*100):0;
+  const tw=sum(L=>L.w),tc=sum(L=>L.c.n),to=sum(L=>L.o.n),pa=G=>G.n>G.nt?'<sup>*</sup>':'',avg=G=>G.nt?fmt(Math.round(G.tot/G.nt))+pa(G):'–',dec=(a,b)=>b?(Math.round(a/b*10)/10).toLocaleString('it-IT'):'–';
+  // barre per livello: puliti, con errori o aiuti, non finiti o non validi
+  let bars='';LV.forEach((Lv,li)=>{const L=A[li],x=Math.max(0,L.pl-L.w),t=L.pl||1;
+    bars+=`<div class="sbr"><span class="sbn">${Lv.n}</span><span class="sbb">${L.pl?`<i class="bc" style="width:${L.c.n/t*100}%"></i><i class="bo" style="width:${L.o.n/t*100}%"></i><i class="bx" style="width:${x/t*100}%"></i>`:''}</span><span class="sbv">${L.pl?`<b class="tc">${L.c.n}</b> · <b class="to">${L.o.n}</b> · ${x}`:'–'}</span></div>`});
+  let head,rows='',note='',miss=false;
+  if(tab==='c'){head='<th>Livello</th><th>Puliti</th><th>Record</th><th>Tempo<br>medio</th>';
+    A.forEach((L,li)=>{if(L.c.n>L.c.nt)miss=true;rows+=`<tr><td>${LV[li].n}</td><td>${L.c.n} <small class="pct">${pct(L.c.n,L.w)}%</small></td><td>${L.c.best?fmt(L.c.best)+pa(L.c):'–'}</td><td>${avg(L.c)}</td></tr>`});
+    note='<b>Puliti</b>: risolti senza nessun errore e senza usare l\'aiuto. La percentuale è sui sudoku vinti in quel livello.'}
+  else if(tab==='o'){head='<th>Livello</th><th>Vinte</th><th>Record</th><th>Tempo<br>medio</th><th>Errori<br>medi</th><th>Aiuti<br>medi</th>';
+    A.forEach((L,li)=>{if(L.o.n>L.o.nt)miss=true;rows+=`<tr><td>${LV[li].n}</td><td>${L.o.n}</td><td>${L.o.best?fmt(L.o.best)+pa(L.o):'–'}</td><td>${avg(L.o)}</td><td>${dec(L.o.errs,L.o.en)}</td><td>${dec(L.o.hints,L.o.hk)}</td></tr>`});
+    const hk=sum(L=>L.o.hk);note=`<b>Con errori o aiuti</b>: risolti, ma con almeno un errore o un aiuto.${hk?` Di questi (registrati da ora): ${sum(L=>L.o.eg)} con errori, ${sum(L=>L.o.hg)} con aiuti.`:''}`}
+  else{head='<th>Livello</th><th>Giocate</th><th>Vinte</th><th>Record</th><th>Tempo<br>medio</th><th>Errori<br>medi</th>';
+    A.forEach((L,li)=>{rows+=`<tr><td>${LV[li].n}</td><td>${L.pl}</td><td>${L.w} <small class="pct">${pct(L.w,L.pl)}%</small></td><td>${L.best?fmt(L.best):'–'}</td><td>${L.w?fmt(Math.round(L.tot/L.w)):'–'}</td><td>${dec(L.errs||0,L.ew)}</td></tr>`});
+    note='<b>Tutti</b>: ogni sudoku giocato, puliti e no.'}
+  if(miss)note+='<br><sup>*</sup> Record e tempi divisi si registrano da oggi: contano solo i sudoku risolti da adesso. Quelli di prima sono nel numero e, per i tempi, in «Tutti».';
+  const T=(k,l)=>`<button data-act="stt:${k}" class="${tab===k?'on':''}">${l}</button>`;
+  sheetKeep(`<h2>Statistiche</h2><p class="mut">Salvate su questo dispositivo.${set.relax?' La modalità relax è attiva: i sudoku giocati così non vengono contati.':''}</p>
+  <div class="kpis"><div><b>${tw}</b><span>Risolti</span></div><div class="kc"><b>${tc} <small class="pct">${pct(tc,tw)}%</small></b><span>Puliti, senza errori né aiuti</span></div><div class="ko"><b>${to} <small class="pct">${pct(to,tw)}%</small></b><span>Con errori o aiuti</span></div></div>
+  <h3>Per livello</h3><div class="sbars">${bars}</div><p class="sleg"><i class="bc"></i>Puliti <i class="bo"></i>Con errori o aiuti <i class="bx"></i>Non finiti o non validi</p>
+  <div class="seg stabs">${T('c','Puliti')}${T('o','Errori o aiuti')}${T('a','Tutti')}</div>
+  <div><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div><p class="mut" style="font-size:13.5px;margin-top:10px">${note}</p>`)}
 
 // ---- Impostazioni a sezioni ----
 const IC={
@@ -1357,7 +1389,7 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')return closeSheet();
   const sec=e.target.closest('[data-sec]');if(sec)return openSection(sec.dataset.sec);
   const op=e.target.closest('[data-opt]');if(op){const k=op.dataset.opt,v=op.dataset.v;set[k]=typeof DEF[k]==='number'?+v:v;save('nove.set',set);applyTheme();applyLayout();render();openSection(UI.sec);return}
   const b=e.target.closest('[data-new],[data-act]');if(!b)return;
-  if(b.dataset.new!=null)newGame(+b.dataset.new);else if(b.dataset.act==='close')closeSheet();else if(b.dataset.act==='new')openNew();else if(b.dataset.act==='settings')openSettings();else if(b.dataset.act==='train')openTrain();
+  if(b.dataset.act&&b.dataset.act.startsWith('stt:')){UI.stTab=b.dataset.act.slice(4);openStats()}else if(b.dataset.new!=null)newGame(+b.dataset.new);else if(b.dataset.act==='close')closeSheet();else if(b.dataset.act==='new')openNew();else if(b.dataset.act==='settings')openSettings();else if(b.dataset.act==='train')openTrain();
   else if(b.dataset.act==='forget'){save('nove.ink',[]);openSection('pen');toast('Scrittura dimenticata')}
   else if(b.dataset.act==='reset'){if(Date.now()-resetArm<4000){set={...DEF};save('nove.set',set);applyTheme();applyLayout();render();toast('Impostazioni ripristinate');resetArm=0;b.textContent='Ripristina impostazioni'}else{resetArm=Date.now();b.textContent='Tocca di nuovo per confermare'}}
   else if(b.dataset.act==='data')openData();
