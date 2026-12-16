@@ -569,7 +569,7 @@ const $=s=>document.querySelector(s);
 function dailyLv(){let m=-1;LV.forEach((_,li)=>{if(lvStat(li).w>0)m=li});return Math.max(0,m-1)}
 const DEF={
   // Verifica e aiuti
-  relax:false,counts:true,verifyAuto:true,verifyDelay:0,errHi:true,okHi:false,conflicts:true,timer:true,autoFin:true,
+  relax:false,counts:true,verifyAuto:true,verifyDelay:0,errHi:true,okHi:false,lockOk:true,conflicts:true,timer:true,autoFin:true,
   // Note
   autoBtn:true,clean:true,autoAll:false,sameNotes:true,
   // Pennino
@@ -628,6 +628,7 @@ async function newGame(li,daily,opt){if(UI.pend){clearTimeout(UI.pend.timer);UI.
 function retryGame(){if(!S)return;const P=S;enterGame();closeSheet();UI.hint=null;UI.sel=-1;UI.lock=0;UI.notes=false;UI.paused=false;typeof resetZoom==='function'&&resetZoom();
   S={p:P.p,sol:P.sol,g:P.p.slice(),n:new Array(81).fill(0),ver:new Array(81).fill(0),li:P.li,daily:null,time:0,mist:0,hints:0,used:P.used,ids:P.ids||[],tech:P.tech||null,custom:P.custom||null,retry:1,hk:[],done:false,relax:set.relax,hist:[],fut:[]};
   if(!S.relax&&!S.custom){lvStat(S.li).pl++;save('nove.st',st)}persist();render();toast('Stesso sudoku, da capo')}
+function okLock(i){return set.lockOk!==false&&S&&!S.p[i]&&S.g[i]&&S.ver[i]&&S.g[i]===S.sol[i]}
 function snap(){S.hist.push({g:S.g.slice(),n:S.n.slice(),ver:S.ver.slice(),mist:S.mist});if(S.hist.length>200)S.hist.shift();S.fut=[]}
 function canPlay(){return S&&!S.done&&!UI.paused&&!UI.gen&&!UI.fin}
 function cp(){if(UI.pend&&typeof commitPend==='function')commitPend()}
@@ -651,13 +652,15 @@ function placeAt(i,d,fromHint){
 function toggleNote(i,d){if(set.autoAll){toast('Le note sono automatiche: puoi cambiarlo in Impostazioni → Note');return false}snap();S.n[i]^=B(d);return true}
 function input(d){cp();
   if(!canPlay())return;const i=UI.sel;if(i<0||S.p[i])return;
+  // cifra giusta bloccata: il tasto evidenzia soltanto quel numero
+  if(okLock(i)){UI.hl=UI.hl===d&&d!==S.g[i]?0:d;UI.hint=null;render();return}
   if(UI.notes){if(S.g[i]){if(S.g[i]!==d)return;snap();S.g[i]=0}else if(!toggleNote(i,d))return}
   else if(S.g[i]===d){snap();S.g[i]=0}
   else{snap();placeAt(i,d,false)}
   // l'ultima cifra usata resta evidenziata nella griglia
   UI.hl=d;UI.hint=null;after()}
 function after(){persist();render();checkWin()}
-function erase(){cp();if(!canPlay())return;const i=UI.sel;if(i<0||S.p[i]||(!S.g[i]&&!S.n[i]))return;snap();S.g[i]=0;S.n[i]=0;UI.hint=null;after()}
+function erase(){cp();if(!canPlay())return;const i=UI.sel;if(i<0||S.p[i]||okLock(i)||(!S.g[i]&&!S.n[i]))return;snap();S.g[i]=0;S.n[i]=0;UI.hint=null;after()}
 function restore(h){S.g=h.g;S.n=h.n;if(h.ver)S.ver=h.ver}
 function undo(){cp();if(!canPlay()||!S.hist.length)return;S.fut.push({g:S.g.slice(),n:S.n.slice(),ver:S.ver.slice(),mist:S.mist});restore(S.hist.pop());UI.hint=null;persist();render()}
 function redo(){cp();if(!canPlay()||!S.fut||!S.fut.length)return;S.hist.push({g:S.g.slice(),n:S.n.slice(),ver:S.ver.slice(),mist:S.mist});restore(S.fut.pop());UI.hint=null;persist();render();checkWin()}
@@ -898,6 +901,7 @@ function openSection(id){UI.sec=id;const back=`<button class="back" data-act="se
   ${O('verifyDelay','Ritardo della verifica','Quanto aspettare dopo l\'ultima cifra prima di controllarla.',[[0,'Subito'],[1000,'1 s'],[3000,'3 s'],[5000,'5 s']],!set.verifyAuto)}
   ${R('errHi','Evidenzia gli errori','Dopo la verifica, colora di rosso le cifre sbagliate.')}
   ${R('okHi','Evidenzia i valori corretti','Dopo la verifica, colora di verde le cifre giuste.')}
+  ${R('lockOk','Blocca le cifre giuste','Dopo la verifica una cifra giusta non si cambia più per sbaglio: toccando un altro numero lo evidenzi soltanto. «Annulla» funziona sempre.')}
   ${R('conflicts','Mostra i doppioni','Colora subito le cifre ripetute nella stessa riga, colonna o riquadro.')}
   ${R('autoFin','Completamento automatico','Quando restano solo caselle ovvie e non ci sono errori, compare in basso il pulsante che le riempie da solo.')}
   ${R('counts','Mostra contatore','Sotto ogni tasto, quante volte manca ancora la cifra.')}
@@ -1559,9 +1563,10 @@ function flush(){clearTimeout(ink.timer);const strokes=ink.strokes;ink.strokes=[
   const P=UI.pend;
   // Scarabocchio (o riga) sopra una cifra in attesa: annulla e riporta la casella com'era
   if(P&&P.i===i&&(line||scribble)){cancelPend();return}
-  if(line||scribble){commitPend();eraseCell(i);return}
+  if(line||scribble){commitPend();if(S&&okLock(i)){toast('Cifra giusta: è bloccata');return}eraseCell(i);return}
   if(!canPlay())return;
   if(S.p[i]){commitPend();toast('Questa casella fa parte dello schema');return}
+  if(okLock(i)){commitPend();UI.sel=i;toast('Cifra giusta: è bloccata');render();return}
   const r=recognize(strokes,personalT());
   if(r.score>2.3&&r.pn<.6){if(P&&P.i===i){cancelPend();return}toast('Non ho capito la cifra: riprova un po\' più grande');return}
   if(P&&P.i!==i)commitPend();
@@ -1574,13 +1579,13 @@ function flush(){clearTimeout(ink.timer);const strokes=ink.strokes;ink.strokes=[
 // Tocchi un'alternativa: la cifra cambia, viene confermata e l'app impara quella forma
 function pickAlt(d){const P=UI.pend;if(!P)return;inkErr(P.d,d);P.d=d;if(P.cloud)learn(d,P.cloud,1);P.cloud=null;P.top=null;commitPend()}
 function commitPend(){const P=UI.pend;if(!P)return;clearTimeout(P.timer);UI.pend=null;
-  if(!canPlay()||S.p[P.i]){render();return}
+  if(!canPlay()||S.p[P.i]||okLock(P.i)){render();return}
   if(S.g[P.i]===P.d){render();return}
   snap();placeAt(P.i,P.d,false);if(P.cloud&&S.sol&&S.sol[P.i]===P.d)learn(P.d,P.cloud,1);
   // Se la cifra letta è sbagliata e poco dopo nella stessa casella metti quella giusta, l'app impara la correzione
   UI.lastInk=P.cloud&&S.sol[P.i]!==P.d?{i:P.i,d:P.d,cloud:P.cloud,top:P.top||[],t:Date.now()}:null;after()}
 function cancelPend(){const P=UI.pend;if(!P)return;clearTimeout(P.timer);UI.pend=null;render();vib(10)}
-function eraseCell(i){if(!canPlay()||S.p[i]||(!S.g[i]&&!S.n[i]))return;UI.sel=i;snap();S.g[i]=0;S.n[i]=0;S.ver[i]=0;UI.hint=null;after()}
+function eraseCell(i){if(!canPlay()||S.p[i]||okLock(i)||(!S.g[i]&&!S.n[i]))return;UI.sel=i;snap();S.g[i]=0;S.n[i]=0;S.ver[i]=0;UI.hint=null;after()}
 
 // ---- Zoom e spostamento con due dita ----
 const Z={s:1,x:0,y:0};const tps=new Map();let gest=null;
